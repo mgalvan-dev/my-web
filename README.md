@@ -79,7 +79,7 @@ The Home layout provides canonical URLs, reciprocal hreflang (`x-default` → `/
 - Limits: name 2–100, email ≤ 254, company ≤ 120, message 10–2000 characters; `service` is one of the five service ids or `unsure`.
 - Every form load gets a `submissionId`. The Resend idempotency key is a hash of that id plus the content, so a retry of the same inquiry is not delivered twice and an edited inquiry is sent normally.
 - `security.actionBodySizeLimit` is 32 KB and Astro's origin check rejects cross-origin posts.
-- Success is shown only after the Action responds without error. Errors keep the values and offer the email address as an alternative.
+- Success is shown only after the Action responds without error and is announced in a persistent `role="status"` region. Errors keep the values, receive focus and offer the email address as an alternative; a server-reported failure renews the `submissionId` so the retry is not stuck behind a cached idempotent error.
 - A short privacy notice next to the button explains the use of the data and that messages travel through Resend.
 
 The Action reads only `RESEND_API_KEY` and `RESEND_FROM_EMAIL` on the server; the recipient is `CONTACT_EMAIL_ADDRESS` in `src/consts.ts`. The WhatsApp destination is the confirmed commercial number `5493855205726`.
@@ -94,7 +94,7 @@ The Action reads only `RESEND_API_KEY` and `RESEND_FROM_EMAIL` on the server; th
 | `service_cta_click` | “Explore services” and each service card | `locale`, `placement`, `service_id` |
 | `product_click` | Marfen link | `locale`, `placement` |
 | `external_contact_click` | Email, WhatsApp and LinkedIn links | `locale`, `placement`, `channel` |
-| `contact_submit_success` | Action confirmed, once per submission | `locale`, `service_id` |
+| `contact_submit_success` | Action confirmed, once per submission; honeypot submissions are not counted | `locale`, `service_id` |
 | `contact_submit_error` | Validation or delivery error from the Action | `locale` |
 
 No names, emails, companies or messages are sent. Vercel records custom events only on Pro and Enterprise plans; on Hobby these calls are ignored and only page views and Speed Insights are available, so leads are measured in the manual pipeline.
