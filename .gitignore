@@ -38,5 +38,6 @@ docs/superpowers
 .playwright-mcp
 .vercel/
 
-# local QA captures
 .qa/
+docs/business/
+docs/plans/2026-11-10-evolucion-contenido-productos-motion.md
