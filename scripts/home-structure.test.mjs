@@ -106,6 +106,9 @@ test("responsive navigation keeps its viewport sync and closes on internal ancho
   assert.match(navbar, /menu\.open = !mobileViewport\.matches/);
   assert.match(navbar, /mobileViewport\.addEventListener\("change", syncMenuState\)/);
   assert.match(navbar, /if \(mobileViewport\.matches\) menu\.open = false/);
+  assert.match(navbar, /event\.key !== "Escape"/);
+  assert.match(navbar, /menu\.querySelector\("summary"\)\?\.focus\(\)/);
+  assert.match(navbar, /addEventListener\("focusout"/);
   assert.doesNotMatch(navbar, /preventDefault/);
 });
 

@@ -153,6 +153,37 @@ test("keyboard users reach the skip link first and always see the focus", async 
   await context.close();
 });
 
+test("at 200% zoom the keyboard reaches every menu item and Escape closes the menu", async () => {
+  for (const [width, height] of [[640, 330], [683, 384]]) {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, reducedMotion: "reduce" });
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
+    const page = await context.newPage();
+    await page.goto(`${server.baseUrl}/es/`, { waitUntil: "networkidle" });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+
+    await page.focus("[data-navigation-menu] summary");
+    await page.keyboard.press("Enter");
+    const items = await page.locator("[data-navigation-links] a").count();
+    for (let index = 0; index < items; index += 1) {
+      await page.keyboard.press("Tab");
+      const visible = await page.evaluate(() => {
+        const rect = document.activeElement.getBoundingClientRect();
+        return document.activeElement.closest("[data-navigation-links]") !== null && rect.top >= 0 && rect.bottom <= window.innerHeight;
+      });
+      assert.ok(visible, `menu item ${index + 1} is hidden at ${width}x${height}`);
+    }
+
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("[data-navigation-menu]").evaluate((menu) => menu.open), false);
+    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "SUMMARY");
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Shift+Tab");
+    assert.equal(await page.locator("[data-navigation-menu]").evaluate((menu) => menu.open), false);
+    await context.close();
+  }
+});
+
 test("landmarks and headings form a single, ordered outline", async () => {
   for (const path of ["/", "/es/"]) {
     const { page, context } = await openPage(path);

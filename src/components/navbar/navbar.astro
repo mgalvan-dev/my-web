@@ -67,6 +67,19 @@ const language = lang === "en" ? "es" : "en";
                 if (mobileViewport.matches) menu.open = false;
             });
         }
+
+        menu.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || !mobileViewport.matches || !menu.open) return;
+
+            menu.open = false;
+            menu.querySelector("summary")?.focus();
+        });
+
+        menu.addEventListener("focusout", (event) => {
+            if (!mobileViewport.matches || menu.contains(event.relatedTarget)) return;
+
+            menu.open = false;
+        });
     }
 
     document.addEventListener("click", (event) => {
