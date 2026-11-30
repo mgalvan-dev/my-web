@@ -55,6 +55,7 @@ const defaultAlternate = alternates.find(
     (alternate) => alternate.lang === "x-default",
 );
 
+const xHandle = `@${new URL(SOCIAL_LINKS.x).pathname.split("/")[1]}`;
 const personId = `${SITE_URL}/#person`;
 const profilePageId = `${canonicalURL}#profile-page`;
 
@@ -158,8 +159,8 @@ const structuredData = {
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImageURL} />
         <meta name="twitter:image:alt" content={ogImageAlt} />
-        <meta name="twitter:site" content="@MarcoGal4" />
-        <meta name="twitter:creator" content="@MarcoGal4" />
+        <meta name="twitter:site" content={xHandle} />
+        <meta name="twitter:creator" content={xHandle} />
 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link

@@ -174,6 +174,19 @@ test("process keeps its step numbers while sections avoid decorative indexes", a
   assert.doesNotMatch(await read(sectionComponents.services), /class=\{styles\.number\}|padStart\(2, "0"\)/);
 });
 
+test("the X profile link and card handles point to the same account", async () => {
+  const [consts, layout, footer] = await Promise.all([
+    read("src/consts.ts"),
+    read("src/layouts/Layout.astro"),
+    read("src/components/footer/footer.astro"),
+  ]);
+  assert.match(consts, /x: "https:\/\/x\.com\/mgalvan_dev"/);
+  assert.match(layout, /<meta name="twitter:site" content=\{xHandle\} \/>/);
+  assert.match(layout, /<meta name="twitter:creator" content=\{xHandle\} \/>/);
+  assert.doesNotMatch(`${consts}\n${layout}`, /MarcoGal4/);
+  assert.match(footer, /href=\{SOCIAL_LINKS\.x\}/);
+});
+
 test("CV routes stay available without links from the Home journey", async () => {
   const sources = await Promise.all([
     ...Object.values(homeRoutes),

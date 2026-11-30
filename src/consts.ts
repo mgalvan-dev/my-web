@@ -14,5 +14,5 @@ export const getWhatsAppUrl = (message: string) =>
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/mgalvan26/",
   github: "https://github.com/mgalvan-dev",
-  x: "https://x.com/MarcoGal4",
+  x: "https://x.com/mgalvan_dev",
 } as const;
