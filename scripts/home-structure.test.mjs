@@ -223,7 +223,10 @@ test("Home pages keep canonical URLs and reciprocal alternates", async () => {
 test("no page introduces excluded route families or manual API endpoints", async () => {
   const pageFiles = await listFiles("src/pages");
   for (const pageFile of pageFiles) {
-    assert.doesNotMatch(pageFile, /(?:^|[/_.-])(?:servicios?|services?|blogs?|sectors?|pricing|precios)(?=$|[/_.-])/i);
+    assert.doesNotMatch(
+      pageFile,
+      /(?:^|[/_.-])(?:servicios?|services?|blogs?|sectors?|sector|diagn[oó]sticos?|diagnostics?|pricing|precios)(?=$|[/_.-])/i,
+    );
     assert.doesNotMatch(pageFile, /(?:^|\/)api(?:\/|$)/i);
   }
 });

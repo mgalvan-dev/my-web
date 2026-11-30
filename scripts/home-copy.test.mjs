@@ -137,6 +137,23 @@ test("published copy avoids prices, guarantees, invented proof and confidential 
   }
 });
 
+test("Marfen keeps the approved claims about iteration with users and everyday use", () => {
+  assert.deepEqual(dictionaries.es.products.marfen.proof, [
+    "Diseño de producto",
+    "Arquitectura y desarrollo",
+    "Mantenimiento",
+    "Iteración con usuarios",
+  ]);
+  assert.deepEqual(dictionaries.en.products.marfen.proof, [
+    "Product design",
+    "Architecture and development",
+    "Maintenance",
+    "Iteration with users",
+  ]);
+  assert.match(dictionaries.es.products.marfen.body[1], /a partir del uso cotidiano\.$/);
+  assert.match(dictionaries.en.products.marfen.body[1], /informed by everyday use\.$/);
+});
+
 test("Marfen is presented as a live own product without unsupported claims", () => {
   for (const locale of locales) {
     const { marfen } = dictionaries[locale].products;

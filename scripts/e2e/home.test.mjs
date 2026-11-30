@@ -236,6 +236,27 @@ describe("contact form", () => {
     await context.close();
   });
 
+  test("a server error on a field the form does not show falls back to the general error", async () => {
+    const { page, context, actionRequests } = await openPage("/es/");
+    await fillLead(page);
+    await page.locator("[data-submission-id]").evaluate((input) => {
+      input.value = "not-a-uuid";
+    });
+    await page.getByRole("button", { name: "Enviar consulta" }).click();
+    await page.locator("[data-form-error]").waitFor({ state: "visible" });
+
+    assert.equal(actionRequests.length, 1);
+    for (const field of ["name", "email", "company", "service", "message"]) {
+      assert.equal(await page.locator(`#${field}`).getAttribute("aria-invalid"), null, field);
+    }
+    assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-form-error")), true);
+    const events = await analyticsEvents(page);
+    assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), [
+      { name: "contact_submit_error", data: { locale: "es" } },
+    ]);
+    await context.close();
+  });
+
   test("cross-origin form posts to the Action are rejected", async () => {
     const response = await fetch(`${server.baseUrl}/_actions/contact/`, {
       method: "POST",
@@ -247,29 +268,54 @@ describe("contact form", () => {
 });
 
 describe("analytics", () => {
-  test("clicks send the approved events and never include personal data", async () => {
+  test("every call to action sends its approved event, placement and parameters", async () => {
     const { page, context } = await openPage("/es/");
-    await page.getByRole("link", { name: "Hablemos de tu proyecto" }).first().click();
+    const hero = page.locator("#main section").first();
+    await hero.getByRole("link", { name: "Hablemos de tu proyecto" }).click();
+    await hero.getByRole("link", { name: "Explorar servicios" }).click();
+    await page.locator('header a[href="#contact"]').click();
     await page.getByRole("link", { name: "Consultar por este servicio: Sitios web y landing pages" }).click();
+    await page.locator("#services").getByRole("link", { name: "Consultar por un proyecto" }).click();
     await page.getByRole("link", { name: "Conocer Marfen" }).click();
+    await page.locator("#about").getByRole("link", { name: "Hablemos de tu proyecto" }).click();
+    await page.locator("#about").getByRole("link", { name: "Ver LinkedIn" }).click();
+    await page.getByRole("link", { name: "Enviar un email" }).click();
     await page.getByRole("link", { name: "Escribirme por WhatsApp" }).click();
     await page.locator('footer a[href^="mailto:"]').click();
+    await page.locator("footer").getByRole("link", { name: "LinkedIn" }).click();
     await fillLead(page);
-    await page.locator("[data-navigation-links] a[href='#projects']").click();
+    await page.locator('header a[href="#projects"]').click();
+    await page.locator("footer").getByRole("link", { name: "GitHub" }).click();
 
     const events = await analyticsEvents(page);
     assert.deepEqual(
       events.map(({ name, data }) => [name, data]),
       [
         ["contact_cta_click", { locale: "es", placement: "hero" }],
+        ["service_cta_click", { locale: "es", placement: "hero" }],
+        ["contact_cta_click", { locale: "es", placement: "nav" }],
         ["service_cta_click", { locale: "es", placement: "service_card", service_id: "web" }],
+        ["contact_cta_click", { locale: "es", placement: "services" }],
         ["product_click", { locale: "es", placement: "products" }],
+        ["contact_cta_click", { locale: "es", placement: "about" }],
+        ["external_contact_click", { locale: "es", placement: "about", channel: "linkedin" }],
+        ["external_contact_click", { locale: "es", placement: "contact", channel: "email" }],
         ["external_contact_click", { locale: "es", placement: "contact", channel: "whatsapp" }],
         ["external_contact_click", { locale: "es", placement: "footer", channel: "email" }],
+        ["external_contact_click", { locale: "es", placement: "footer", channel: "linkedin" }],
       ],
     );
     const serialized = JSON.stringify(events);
     for (const value of Object.values(lead)) assert.ok(!serialized.includes(value), value);
+    await context.close();
+  });
+
+  test("the English page reports the English locale", async () => {
+    const { page, context } = await openPage("/");
+    await page.locator("#main section").first().getByRole("link", { name: "Let's talk about your project" }).click();
+    assert.deepEqual(await analyticsEvents(page), [
+      { name: "contact_cta_click", data: { locale: "en", placement: "hero" } },
+    ]);
     await context.close();
   });
 });

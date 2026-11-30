@@ -1,9 +1,19 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
+const listFiles = async (directory) => {
+  const entries = await readdir(new URL(directory, root), { withFileTypes: true });
+  const nested = await Promise.all(
+    entries.map((entry) => {
+      const path = `${directory}/${entry.name}`;
+      return entry.isDirectory() ? listFiles(path) : [path];
+    }),
+  );
+  return nested.flat();
+};
 
 const formControl = (source, name) => {
   const match = source.match(new RegExp(`<(?:input|textarea|select)\\b[^>]*\\bname="${name}"[^>]*>`));
@@ -44,6 +54,19 @@ test("the Action sends through Resend with the reply-to and idempotency options"
   for (const args of logs) assert.doesNotMatch(args, /input|payload|email|message|name:\s*input/);
 });
 
+test("only the Action reads mail credentials or talks to the network", async () => {
+  const sources = (await listFiles("src")).filter((path) => /\.(?:astro|[cm]?[jt]s)$/.test(path));
+  assert.ok(sources.length > 20);
+  for (const path of sources) {
+    const source = await read(path);
+    if (path !== "src/actions/index.ts") {
+      assert.doesNotMatch(source, /RESEND_API_KEY|RESEND_FROM_EMAIL|from "resend"/, path);
+    }
+    assert.doesNotMatch(source, /\bfetch\s*\(|https?:\/\/(?:api\.)?resend\.com|XMLHttpRequest/, path);
+    assert.doesNotMatch(source, /\bServerIsland\b|server:\s*defer/, path);
+  }
+});
+
 test("contact secrets stay on the server and no manual endpoint exists", async () => {
   for (const path of [
     "src/components/contact-cta/contact-cta.astro",
@@ -80,6 +103,10 @@ test("the form exposes the approved fields with labels, limits and requiredness"
     if (rules.min) assert.ok(control.includes(`minlength={${rules.min}}`), `${field} minlength`);
     if (rules.max) assert.ok(control.includes(`maxlength={${rules.max}}`), `${field} maxlength`);
   }
+  assert.match(formControl(source, "name"), /type="text"/);
+  assert.match(formControl(source, "name"), /autocomplete="name"/);
+  assert.match(formControl(source, "email"), /autocomplete="email"/);
+  assert.match(formControl(source, "company"), /autocomplete="organization"/);
   assert.match(formControl(source, "email"), /type="email"/);
   assert.match(formControl(source, "message"), /<textarea/);
   assert.match(formControl(source, "service"), /<select/);
@@ -111,6 +138,10 @@ test("the form shows privacy, status and error feedback accessibly", async () =>
   assert.match(source, /form\.errorAlternative\.split\("\{email\}"\)/);
   assert.match(source, /href=\{CONTACT_EMAIL\}/);
   assert.match(source, /getWhatsAppUrl\(dictionary\.whatsappMessage\)/);
+  const directLinks = /<div class=\{styles\.button_group\}>([\s\S]*?)<\/div>/.exec(source)?.[1] ?? "";
+  assert.equal((directLinks.match(/<a\b/g) ?? []).length, 2);
+  assert.match(directLinks, /href=\{CONTACT_EMAIL\}/);
+  assert.match(directLinks, /href=\{whatsappHref\}/);
 });
 
 test("submissions go through the Action and only succeed after the server confirms", async () => {
