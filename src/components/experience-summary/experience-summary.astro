@@ -4,7 +4,7 @@ import type { Dictionary } from "../../models/dictionary.model";
 import styles from "./experience-summary.module.css";
 
 interface Props {
-    dictionary: Dictionary["experienceSummary"];
+    dictionary: Dictionary["about"];
 }
 
 const { dictionary } = Astro.props;
@@ -32,11 +32,21 @@ const { dictionary } = Astro.props;
 
         <div class={styles.actions}>
             <a
+                class={styles.primary_button}
+                href="#contact"
+                data-analytics-event="contact_cta_click"
+                data-analytics-placement="about"
+            >
+                {dictionary.primaryCta}
+            </a>
+            <a
                 class={styles.secondary_button}
                 href={SOCIAL_LINKS.linkedin}
                 target="_blank"
-                data-analytics-event="linkedin_clicked"
                 rel="noopener noreferrer"
+                data-analytics-event="external_contact_click"
+                data-analytics-channel="linkedin"
+                data-analytics-placement="about"
             >
                 {dictionary.linkedinLabel}
             </a>

@@ -9,6 +9,9 @@ export default defineConfig({
   adapter: vercel(),
   site: "https://mgalvan.dev",
   trailingSlash: "always",
+  security: {
+    actionBodySizeLimit: 32 * 1024,
+  },
   redirects: {
     "/en/": "/",
   },

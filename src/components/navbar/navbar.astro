@@ -17,20 +17,27 @@ const language = lang === "en" ? "es" : "en";
     <details class={styles.menu} data-navigation-menu open>
         <summary class={styles.menu_toggle}>{dictionary.menuLabel}</summary>
         <div class={styles.links_container} data-navigation-links>
-            <a class={styles.link} href="#work">{dictionary.work}</a>
-            <a class={styles.link} href="#about">{dictionary.about}</a>
             <a class={styles.link} href="#services">{dictionary.services}</a>
-            <a class={styles.link} href="#contact">{dictionary.contact}</a>
+            <a class={styles.link} href="#projects">{dictionary.projects}</a>
+            <a class={styles.link} href="#products">{dictionary.products}</a>
+            <a class={styles.link} href="#about">{dictionary.about}</a>
             <a
                 class={styles.language_link}
                 href={languageHref}
                 hreflang={language}
-                data-analytics-event="language_changed"
                 aria-label={dictionary.languageLabel}
+                data-language-switch
             >
                 {languageCode}
             </a>
-            <a class={styles.cta_link} href="#contact" data-analytics-event="contact_cta_clicked">{dictionary.cta}</a>
+            <a
+                class={styles.cta_link}
+                href="#contact"
+                data-analytics-event="contact_cta_click"
+                data-analytics-placement="nav"
+            >
+                {dictionary.contact}
+            </a>
         </div>
     </details>
 </nav>
@@ -61,4 +68,17 @@ const language = lang === "en" ? "es" : "en";
             });
         }
     }
+
+    document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const languageLink = target.closest("a[data-language-switch]");
+        if (!(languageLink instanceof HTMLAnchorElement)) return;
+
+        const sectionId = decodeURIComponent(window.location.hash.slice(1));
+        if (sectionId && document.getElementById(sectionId)) {
+            languageLink.hash = sectionId;
+        }
+    });
 </script>

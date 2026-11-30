@@ -31,6 +31,7 @@
     font-size: 1.1rem;
     font-weight: 700;
     letter-spacing: -0.03em;
+    white-space: nowrap;
 }
 
 .role {
@@ -38,12 +39,14 @@
     font-size: 0.8rem;
 }
 
+@media (width <= 1100px) {
+    .role {
+        display: none;
+    }
+}
+
 @media (width <= 560px) {
     .content_container {
         min-height: 4rem;
-    }
-
-    .role {
-        display: none;
     }
 }

@@ -3,21 +3,25 @@ import type { Dictionary } from "../../models/dictionary.model";
 import styles from "./problem.module.css";
 
 interface Props {
-    dictionary: Dictionary["problem"];
+    dictionary: Dictionary["outcomes"];
 }
 
 const { dictionary } = Astro.props;
 ---
 
-<section class={styles.section} aria-labelledby="problem-title">
+<section id="outcomes" class={styles.section} aria-labelledby="outcomes-title">
     <div class={styles.heading}>
-        <h2 id="problem-title" class={styles.title}>{dictionary.title}</h2>
-        <p class={styles.body}>{dictionary.body}</p>
+        <h2 id="outcomes-title" class={styles.title}>{dictionary.title}</h2>
     </div>
 
     <ul class={styles.list}>
-        {dictionary.items.map((item) => <li>{item}</li>)}
+        {
+            dictionary.items.map((item) => (
+                <li class={styles.item}>
+                    <h3 class={styles.item_title}>{item.title}</h3>
+                    <p class={styles.item_description}>{item.description}</p>
+                </li>
+            ))
+        }
     </ul>
-
-    <p class={styles.closing}>{dictionary.closing}</p>
 </section>

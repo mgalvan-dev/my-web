@@ -11,11 +11,18 @@ const HOME_PAGES = {
   "/": {
     file: "index.html",
     lang: "en",
-    title: "Marco Galván — Software Developer & Product Builder",
+    title: "Marco Galván | Independent Software Consulting",
     description:
-      "I'm Marco Galván. I build Marfen, a management system for retail businesses, and develop new products of my own. I also work with companies on software projects.",
+      "I build websites, automate workflows, and develop custom software for businesses, working directly with you from discovery through delivery.",
     ogImageAlt: "Marco Galván — Software Developer",
     role: "Software developer & product builder",
+    knowsAbout: [
+      "Websites and landing pages",
+      "Automation and integrations",
+      "Custom software",
+      "Applied artificial intelligence",
+      "Maintenance and evolution",
+    ],
     canonical: `${SITE_ORIGIN}/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -26,11 +33,18 @@ const HOME_PAGES = {
   "/es/": {
     file: "es/index.html",
     lang: "es",
-    title: "Marco Galván — Desarrollador y creador de productos",
+    title: "Marco Galván | Consultoría tecnológica y desarrollo de software",
     description:
-      "Soy Marco Galván. Desarrollo Marfen, un sistema para comercios, y construyo nuevos productos propios. También colaboro con empresas en proyectos de software.",
+      "Desarrollo sitios web, automatizo procesos y creo software a medida para empresas. Trabajá directamente conmigo desde el diagnóstico hasta la entrega.",
     ogImageAlt: "Marco Galván — Desarrollador de software",
     role: "Desarrollador de software y creador de productos",
+    knowsAbout: [
+      "Sitios web y landing pages",
+      "Automatización e integraciones",
+      "Software a medida",
+      "Inteligencia artificial aplicada",
+      "Mantenimiento y evolución",
+    ],
     canonical: `${SITE_ORIGIN}/es/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -289,6 +303,12 @@ async function verifyPage(staticRoot, route, page, { home = false } = {}) {
   check(structuredData?.inLanguage === page.lang, `${route}: ProfilePage language is incorrect`);
   check(structuredData?.mainEntity?.["@type"] === "Person", `${route}: JSON-LD Person entity is missing`);
   check(structuredData?.mainEntity?.jobTitle === page.role, `${route}: JSON-LD role is not localized`);
+  check(structuredData?.headline === `Marco Galván | ${page.role}`, `${route}: JSON-LD headline is incorrect`);
+  check(
+    JSON.stringify(structuredData?.mainEntity?.knowsAbout) === JSON.stringify(page.knowsAbout),
+    `${route}: JSON-LD knowsAbout does not list the localized services`,
+  );
+  check(structuredData?.mainEntity?.worksFor === undefined, `${route}: JSON-LD must not declare an employer`);
 
   const jsonLdTypes = new Set();
   const visit = (value) => {

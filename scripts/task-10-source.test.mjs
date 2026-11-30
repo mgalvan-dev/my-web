@@ -50,12 +50,13 @@ test("header and footer interactive brands and links keep 44px targets", async (
     );
 });
 
-test("Services V1 module grids retain narrow one-column fallbacks", async () => {
+test("Home section grids retain narrow one-column fallbacks", async () => {
     const files = [
+        "src/components/problem/problem.module.css",
         "src/components/capabilities/capabilities.module.css",
-        "src/components/featured/featured.module.css",
+        "src/components/professional-work/professional-work.module.css",
         "src/components/marfen-case/marfen-case.module.css",
-        "src/components/professional-case/professional-case.module.css",
+        "src/components/faq/faq.module.css",
         "src/components/contact-cta/contact-cta.module.css",
     ];
 

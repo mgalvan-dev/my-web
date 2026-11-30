@@ -1,16 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Header from "../components/header/header.astro";
 import Hero from "../components/hero/hero.astro";
 import ProblemSection from "../components/problem/problem.astro";
 import Capabilities from "../components/capabilities/capabilities.astro";
-import Process from "../components/process/process.astro";
-import Header from "../components/header/header.astro";
-import Footer from "../components/footer/footer.astro";
-import Featured from "../components/featured/featured.astro";
-import ExperienceSummary from "../components/experience-summary/experience-summary.astro";
-import Fit from "../components/fit/fit.astro";
-import ContactCta from "../components/contact-cta/contact-cta.astro";
 import ProfessionalWork from "../components/professional-work/professional-work.astro";
+import Featured from "../components/featured/featured.astro";
+import Process from "../components/process/process.astro";
+import ExperienceSummary from "../components/experience-summary/experience-summary.astro";
+import Faq from "../components/faq/faq.astro";
+import ContactCta from "../components/contact-cta/contact-cta.astro";
+import Footer from "../components/footer/footer.astro";
 import dictionaryJson from "../dictionaries/en.json";
 import type { Dictionary } from "../models/dictionary.model";
 import styles from "./_index.module.css";
@@ -27,23 +27,24 @@ const config = {
     ],
     canonicalPath: "/",
     role: dictionary.footer.role,
+    knowsAbout: dictionary.services.items.map(({ title }) => title),
 };
 ---
 
 <Layout {...config}>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">{dictionary.navigation.skipLink}</a>
     <Header lang={config.lang} dictionary={dictionary.navigation} role={dictionary.footer.role} />
     <main id="main" class={styles.main}>
         <div class={styles.content_container}>
             <Hero dictionary={dictionary.hero} />
-            <Featured dictionary={dictionary.selectedWork} marfenCase={dictionary.marfenCase} />
-            <ExperienceSummary dictionary={dictionary.experienceSummary} />
-            <ProfessionalWork dictionary={dictionary.professionalWork} />
-            <ProblemSection dictionary={dictionary.problem} />
-            <Capabilities dictionary={dictionary.capabilities} />
+            <ProblemSection dictionary={dictionary.outcomes} />
+            <Capabilities dictionary={dictionary.services} />
+            <ProfessionalWork dictionary={dictionary.projects} />
+            <Featured dictionary={dictionary.products} />
             <Process dictionary={dictionary.process} />
-            <Fit dictionary={dictionary.fit} />
-            <ContactCta dictionary={dictionary.contact} lang={config.lang} />
+            <ExperienceSummary dictionary={dictionary.about} />
+            <Faq dictionary={dictionary.faq} />
+            <ContactCta dictionary={dictionary.contact} services={dictionary.services.items} lang={config.lang} />
         </div>
     </main>
     <Footer

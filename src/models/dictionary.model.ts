@@ -1,55 +1,23 @@
-export type ServiceId = "custom-software" | "website" | "automation-ai";
+import type { CONTACT_SERVICE_IDS, SERVICE_IDS } from "../data/service-ids.mjs";
+
+export type Locale = "en" | "es";
+
+export type ServiceId = (typeof SERVICE_IDS)[number];
+
+export type ContactServiceId = (typeof CONTACT_SERVICE_IDS)[number];
+
+export interface OutcomeItem {
+  title: string;
+  description: string;
+}
 
 export interface ServiceItem {
   id: ServiceId;
   title: string;
   description: string;
+  signal: string;
+  example: string;
   cta: string;
-}
-
-export interface ProblemContent {
-  title: string;
-  body: string;
-  items: string[];
-  closing: string;
-}
-
-export interface MarfenCaseContent {
-  eyebrow: string;
-  title: string;
-  body: string[];
-  proof: string[];
-  cta: string;
-}
-
-export interface ProfessionalCaseContent {
-  eyebrow: string;
-  title: string;
-  problem: string;
-  decision: string;
-  solution: string;
-  result: string;
-  cta: string;
-}
-
-export interface FitContent {
-  title: string;
-  items: string[];
-  note?: string;
-}
-
-export interface ContactFormContent {
-  title: string;
-  intro: string;
-  nameLabel: string;
-  emailLabel: string;
-  messageLabel: string;
-  projectTypeLabel: string;
-  projectTypeOptions: { value: string; label: string }[];
-  submitLabel: string;
-  sendingLabel: string;
-  successMessage: string;
-  errorMessage: string;
 }
 
 export interface ProcessStep {
@@ -67,7 +35,7 @@ export type ProjectStatus = "live" | "in-development";
 
 export interface SelectedWorkLabels {
   contexts: Record<ProjectContext, string>;
-  statuses: Partial<Record<ProjectStatus, string>>;
+  statuses: Record<ProjectStatus, string>;
 }
 
 export interface SelectedWorkItem {
@@ -85,6 +53,53 @@ export interface SelectedWorkItem {
   imageAlt?: string;
 }
 
+export interface FeaturedProductLink {
+  name: string;
+  context: ProjectContext;
+  status: ProjectStatus;
+  label: string;
+}
+
+export interface MarfenCaseContent {
+  eyebrow: string;
+  title: string;
+  body: string[];
+  proof: string[];
+  cta: string;
+  url: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ContactValidationMessages {
+  name: string;
+  email: string;
+  company: string;
+  service: string;
+  message: string;
+}
+
+export interface ContactFormContent {
+  nameLabel: string;
+  emailLabel: string;
+  companyLabel: string;
+  serviceLabel: string;
+  messageLabel: string;
+  optionalSuffix: string;
+  serviceEmptyOption: string;
+  unsureOption: string;
+  privacyNotice: string;
+  submitLabel: string;
+  sendingLabel: string;
+  successMessage: string;
+  errorMessage: string;
+  errorAlternative: string;
+  validation: ContactValidationMessages;
+}
+
 export interface Dictionary {
   metadata: {
     title: string;
@@ -93,12 +108,13 @@ export interface Dictionary {
   };
   navigation: {
     services: string;
-    work: string;
+    projects: string;
+    products: string;
     about: string;
     contact: string;
-    cta: string;
     languageLabel: string;
     menuLabel: string;
+    skipLink: string;
   };
   hero: {
     eyebrow: string;
@@ -106,53 +122,59 @@ export interface Dictionary {
     description: string;
     primaryCta: string;
     secondaryCta: string;
-    proof: string;
+    trust: string;
   };
-  problem: ProblemContent;
-  capabilities: {
+  outcomes: {
+    title: string;
+    items: OutcomeItem[];
+  };
+  services: {
+    title: string;
+    labels: {
+      signal: string;
+      example: string;
+    };
+    items: ServiceItem[];
+    cta: string;
+  };
+  projects: {
     title: string;
     intro: string;
-    items: ServiceItem[];
-    iaNote: string;
+    featuredProduct: FeaturedProductLink;
+    labels: SelectedWorkLabels;
+    items: SelectedWorkItem[];
+  };
+  products: {
+    title: string;
+    marfen: MarfenCaseContent;
   };
   process: {
     title: string;
     steps: ProcessStep[];
   };
-  selectedWork: {
-    title: string;
-    labels: SelectedWorkLabels;
-    items: SelectedWorkItem[];
-  };
-  professionalWork: {
-    title: string;
-    labels: SelectedWorkLabels;
-    items: SelectedWorkItem[];
-  };
-  marfenCase: MarfenCaseContent;
-  professionalCase: ProfessionalCaseContent;
-  experienceSummary: {
+  about: {
     title: string;
     paragraphs: string[];
+    primaryCta: string;
     linkedinLabel: string;
   };
-  fit: FitContent;
+  faq: {
+    title: string;
+    items: FaqItem[];
+  };
   contact: {
     title: string;
     text: string;
-    contactLabel: string;
     emailLabel: string;
     whatsappLabel: string;
     whatsappMessage: string;
-    formTitle: string;
     form: ContactFormContent;
-    linkedinLabel: string;
-    emailSubject: string;
   };
   footer: {
     title: string;
     role: string;
     emailLabel: string;
     copyright: string;
+    navigationLabel: string;
   };
 }

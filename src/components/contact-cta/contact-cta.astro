@@ -1,15 +1,23 @@
 ---
-import type { Dictionary } from "../../models/dictionary.model";
-import { CONTACT_EMAIL, getWhatsAppUrl } from "../../consts";
+import { CONTACT_LIMITS } from "../../actions/contact-input.mjs";
+import { CONTACT_EMAIL, CONTACT_EMAIL_ADDRESS, getWhatsAppUrl } from "../../consts";
+import type { Dictionary, Locale, ServiceItem } from "../../models/dictionary.model";
 import styles from "./contact-cta.module.css";
 
 interface Props {
     dictionary: Dictionary["contact"];
-    lang: "en" | "es";
+    services: ServiceItem[];
+    lang: Locale;
 }
 
-const { dictionary, lang } = Astro.props;
+const { dictionary, services, lang } = Astro.props;
+const { form } = dictionary;
 const whatsappHref = getWhatsAppUrl(dictionary.whatsappMessage);
+const [alternativeBefore, alternativeAfter = ""] = form.errorAlternative.split("{email}");
+const serviceOptions = [
+    ...services.map(({ id, title }) => ({ value: id, label: title })),
+    { value: "unsure", label: form.unsureOption },
+];
 ---
 
 <section id="contact" class={styles.main_container} aria-labelledby="contact-title">
@@ -17,227 +25,342 @@ const whatsappHref = getWhatsAppUrl(dictionary.whatsappMessage);
         <h2 id="contact-title" class={styles.title}>{dictionary.title}</h2>
         <p class={styles.text}>{dictionary.text}</p>
         <div class={styles.button_group}>
-            <a class={styles.secondary_button} href={CONTACT_EMAIL} data-analytics-event="email_clicked">
+            <a
+                class={styles.secondary_button}
+                href={CONTACT_EMAIL}
+                data-analytics-event="external_contact_click"
+                data-analytics-channel="email"
+                data-analytics-placement="contact"
+            >
                 {dictionary.emailLabel}
             </a>
             <a
                 class={styles.secondary_button}
                 href={whatsappHref}
                 target="_blank"
-                data-analytics-event="whatsapp_clicked"
                 rel="noopener noreferrer"
+                data-analytics-event="external_contact_click"
+                data-analytics-channel="whatsapp"
+                data-analytics-placement="contact"
             >
                 {dictionary.whatsappLabel}
             </a>
         </div>
 
-        <div class={styles.form_shell}>
-            <h3 id="contact-form-title" class={styles.form_title}>{dictionary.form.title}</h3>
+        <form
+            id="contact-form"
+            class={styles.form}
+            data-state="idle"
+            aria-labelledby="contact-title"
+            novalidate
+        >
+            <input type="hidden" name="locale" value={lang} />
+            <input type="hidden" name="submissionId" value="" data-submission-id />
 
-            <form
-                id="contact-form"
-                data-analytics-form="contact"
-                data-state="idle"
-                aria-labelledby="contact-form-title"
-            >
-                <input type="hidden" name="locale" value={lang} />
-                <p class={styles.form_intro} data-form-idle>{dictionary.form.intro}</p>
-                <div class={styles.field_grid}>
-                    <div class={styles.field}>
-                        <label class={styles.label} for="name">{dictionary.form.nameLabel}</label>
-                        <input
-                            class={styles.input}
-                            id="name"
-                            name="name"
-                            type="text"
-                            required
-                            maxlength="120"
-                            autocomplete="name"
-                        />
-                        <p id="name-error" class={styles.field_error} data-field-error="name" aria-live="polite"></p>
-                    </div>
-
-                    <div class={styles.field}>
-                        <label class={styles.label} for="email">{dictionary.form.emailLabel}</label>
-                        <input
-                            class={styles.input}
-                            id="email"
-                            name="email"
-                            type="email"
-                            required
-                            maxlength="254"
-                            autocomplete="email"
-                        />
-                        <p id="email-error" class={styles.field_error} data-field-error="email" aria-live="polite"></p>
-                    </div>
-
-                    <div class={styles.field_full}>
-                        <label class={styles.label} for="projectType">{dictionary.form.projectTypeLabel}</label>
-                        <select class={styles.input} id="projectType" name="projectType">
-                            <option value="">{lang === "es" ? "Sin especificar" : "Not specified"}</option>
-                            {dictionary.form.projectTypeOptions.map((option) => (
-                                <option value={option.value}>{option.label}</option>
-                            ))}
-                        </select>
-                        <p id="projectType-error" class={styles.field_error} data-field-error="projectType" aria-live="polite"></p>
-                    </div>
-
-                    <div class={styles.field_full}>
-                        <label class={styles.label} for="message">{dictionary.form.messageLabel}</label>
-                        <textarea
-                            class={styles.textarea}
-                            id="message"
-                            name="message"
-                            required
-                            maxlength="4000"
-                            rows="5"
-                        ></textarea>
-                        <p id="message-error" class={styles.field_error} data-field-error="message" aria-live="polite"></p>
-                    </div>
+            <div class={styles.field_grid}>
+                <div class={styles.field}>
+                    <label class={styles.label} for="name">{form.nameLabel}</label>
+                    <input
+                        class={styles.input}
+                        id="name"
+                        name="name"
+                        type="text"
+                        required
+                        minlength={CONTACT_LIMITS.name.min}
+                        maxlength={CONTACT_LIMITS.name.max}
+                        autocomplete="name"
+                        data-validation-message={form.validation.name}
+                    />
+                    <p id="name-error" class={styles.field_error} data-field-error="name"></p>
                 </div>
 
-                <input
-                    id="website"
-                    name="website"
-                    type="text"
-                    tabindex="-1"
-                    autocomplete="off"
-                    aria-hidden="true"
-                    hidden
-                />
-
-                <div class={styles.form_actions}>
-                    <button class={`${styles.primary_button} ${styles.submit_button}`} type="submit">
-                        {dictionary.form.submitLabel}
-                    </button>
+                <div class={styles.field}>
+                    <label class={styles.label} for="email">{form.emailLabel}</label>
+                    <input
+                        class={styles.input}
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        maxlength={CONTACT_LIMITS.email.max}
+                        autocomplete="email"
+                        data-validation-message={form.validation.email}
+                    />
+                    <p id="email-error" class={styles.field_error} data-field-error="email"></p>
                 </div>
 
-                <p class={styles.form_status} data-form-sending aria-live="polite" hidden>{dictionary.form.sendingLabel}</p>
-                <p class={styles.form_status} data-form-success aria-live="polite" tabindex="-1" hidden>{dictionary.form.successMessage}</p>
-                <p class={styles.form_status} data-form-error aria-live="assertive" role="alert" tabindex="-1" hidden>{dictionary.form.errorMessage}</p>
-            </form>
-        </div>
+                <div class={styles.field}>
+                    <label class={styles.label} for="company">
+                        {form.companyLabel} <span class={styles.optional}>{form.optionalSuffix}</span>
+                    </label>
+                    <input
+                        class={styles.input}
+                        id="company"
+                        name="company"
+                        type="text"
+                        maxlength={CONTACT_LIMITS.company.max}
+                        autocomplete="organization"
+                        data-validation-message={form.validation.company}
+                    />
+                    <p id="company-error" class={styles.field_error} data-field-error="company"></p>
+                </div>
+
+                <div class={styles.field}>
+                    <label class={styles.label} for="service">
+                        {form.serviceLabel} <span class={styles.optional}>{form.optionalSuffix}</span>
+                    </label>
+                    <select
+                        class={styles.input}
+                        id="service"
+                        name="service"
+                        data-validation-message={form.validation.service}
+                    >
+                        <option value="">{form.serviceEmptyOption}</option>
+                        {serviceOptions.map((option) => (
+                            <option value={option.value}>{option.label}</option>
+                        ))}
+                    </select>
+                    <p id="service-error" class={styles.field_error} data-field-error="service"></p>
+                </div>
+
+                <div class={styles.field_full}>
+                    <label class={styles.label} for="message">{form.messageLabel}</label>
+                    <textarea
+                        class={styles.textarea}
+                        id="message"
+                        name="message"
+                        required
+                        minlength={CONTACT_LIMITS.message.min}
+                        maxlength={CONTACT_LIMITS.message.max}
+                        rows="6"
+                        data-validation-message={form.validation.message}
+                    ></textarea>
+                    <p id="message-error" class={styles.field_error} data-field-error="message"></p>
+                </div>
+            </div>
+
+            <input
+                id="website"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                hidden
+            />
+
+            <p class={styles.privacy}>{form.privacyNotice}</p>
+
+            <div class={styles.form_actions}>
+                <button class={`${styles.primary_button} ${styles.submit_button}`} type="submit">
+                    {form.submitLabel}
+                </button>
+            </div>
+
+            <p class={styles.form_status} data-form-sending aria-live="polite" hidden>{form.sendingLabel}</p>
+            <p class={styles.form_status} data-form-success aria-live="polite" tabindex="-1" hidden>{form.successMessage}</p>
+            <div class={styles.form_error} data-form-error role="alert" tabindex="-1" hidden>
+                <p>{form.errorMessage}</p>
+                <p>
+                    {alternativeBefore}<a
+                        href={CONTACT_EMAIL}
+                        data-analytics-event="external_contact_click"
+                        data-analytics-channel="email"
+                        data-analytics-placement="contact_error">{CONTACT_EMAIL_ADDRESS}</a
+                    >{alternativeAfter}
+                </p>
+            </div>
+        </form>
     </div>
 </section>
 
 <script>
     import { actions, isInputError } from "astro:actions";
 
+    type FormState = "idle" | "sending" | "success" | "error";
+    type FieldControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+    type FieldErrors = Record<string, unknown>;
+
+    const fieldNames = ["name", "email", "company", "service", "message"];
     const form = document.querySelector<HTMLFormElement>("#contact-form");
     const submit = form?.querySelector<HTMLButtonElement>("button[type=submit]");
-    const fieldNames = ["name", "email", "message", "projectType"];
 
-    const setState = (state: "idle" | "sending" | "error" | "success") => {
-        if (!form) return;
+    const createSubmissionId = () => {
+        if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
 
-        form.dataset.state = state;
-        const idle = form.querySelector<HTMLElement>("[data-form-idle]");
-        const sending = form.querySelector<HTMLElement>("[data-form-sending]");
-        const success = form.querySelector<HTMLElement>("[data-form-success]");
-        const error = form.querySelector<HTMLElement>("[data-form-error]");
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    };
 
-        if (idle) idle.hidden = state !== "idle";
+    const renewSubmissionId = (currentForm: HTMLFormElement) => {
+        const field = currentForm.querySelector<HTMLInputElement>("[data-submission-id]");
+        if (field) field.value = createSubmissionId();
+    };
+
+    const isFieldControl = (control: unknown): control is FieldControl =>
+        control instanceof HTMLInputElement ||
+        control instanceof HTMLTextAreaElement ||
+        control instanceof HTMLSelectElement;
+
+    const getControl = (currentForm: HTMLFormElement, fieldName: string) => {
+        const control = currentForm.elements.namedItem(fieldName);
+        return isFieldControl(control) ? control : null;
+    };
+
+    const setState = (currentForm: HTMLFormElement, state: FormState) => {
+        currentForm.dataset.state = state;
+        const sending = currentForm.querySelector<HTMLElement>("[data-form-sending]");
+        const success = currentForm.querySelector<HTMLElement>("[data-form-success]");
+        const error = currentForm.querySelector<HTMLElement>("[data-form-error]");
+
         if (sending) sending.hidden = state !== "sending";
         if (success) success.hidden = state !== "success";
         if (error) error.hidden = state !== "error";
     };
 
-    const clearActionErrors = (currentForm: HTMLFormElement) => {
-        for (const fieldName of fieldNames) {
-            const control = currentForm.elements.namedItem(fieldName);
-            const fieldError = currentForm.querySelector<HTMLElement>(`[data-field-error="${fieldName}"]`);
+    const clearFieldError = (currentForm: HTMLFormElement, fieldName: string) => {
+        const control = getControl(currentForm, fieldName);
+        const fieldError = currentForm.querySelector<HTMLElement>(`[data-field-error="${fieldName}"]`);
+        if (!control || !fieldError) return;
 
-            if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement) || !fieldError) continue;
-
-            fieldError.textContent = "";
-            control.removeAttribute("aria-invalid");
-            control.removeAttribute("aria-describedby");
-        }
+        fieldError.textContent = "";
+        control.removeAttribute("aria-invalid");
+        control.removeAttribute("aria-describedby");
     };
 
-    const showActionFieldErrors = (currentForm: HTMLFormElement, fields: Record<string, unknown>) => {
-        setState("error");
-        const generalError = currentForm.querySelector<HTMLElement>("[data-form-error]");
-        if (generalError) generalError.hidden = true;
+    const clearFieldErrors = (currentForm: HTMLFormElement) => {
+        for (const fieldName of fieldNames) clearFieldError(currentForm, fieldName);
+    };
 
-        let firstInvalid: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null = null;
-        let hasRecognizedField = false;
+    const isControlValid = (control: FieldControl) => {
+        const value = control.value.trim();
+        const minLength = Number(control.getAttribute("minlength") ?? 0);
+        const maxLength = Number(control.getAttribute("maxlength") ?? Number.POSITIVE_INFINITY);
+
+        if (control.hasAttribute("required") && value.length === 0) return false;
+        if (value.length > 0 && value.length < minLength) return false;
+        if (value.length > maxLength) return false;
+        return control.validity.valid;
+    };
+
+    const collectClientErrors = (currentForm: HTMLFormElement) => {
+        const errors: FieldErrors = {};
+        for (const fieldName of fieldNames) {
+            const control = getControl(currentForm, fieldName);
+            if (control && !isControlValid(control)) {
+                errors[fieldName] = [control.dataset.validationMessage ?? ""];
+            }
+        }
+        return errors;
+    };
+
+    const showFieldErrors = (currentForm: HTMLFormElement, fields: FieldErrors) => {
+        let firstInvalid: FieldControl | null = null;
 
         for (const [fieldName, messages] of Object.entries(fields ?? {})) {
             if (!fieldNames.includes(fieldName)) continue;
 
-            const control = currentForm.elements.namedItem(fieldName);
+            const control = getControl(currentForm, fieldName);
             const fieldError = currentForm.querySelector<HTMLElement>(`[data-field-error="${fieldName}"]`);
-            if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement) || !fieldError) continue;
+            if (!control || !fieldError) continue;
 
-            hasRecognizedField = true;
-            const message = Array.isArray(messages) ? messages.join(" ") : String(messages ?? "");
-            fieldError.textContent = message;
+            fieldError.textContent = Array.isArray(messages) ? messages.join(" ") : String(messages ?? "");
             control.setAttribute("aria-invalid", "true");
             control.setAttribute("aria-describedby", fieldError.id);
             firstInvalid ??= control;
         }
 
-        if (!hasRecognizedField) {
-            if (generalError) {
-                generalError.hidden = false;
-                generalError.focus();
-            }
-            return;
-        }
-
-        firstInvalid?.focus();
+        return firstInvalid;
     };
 
     const showGeneralError = (currentForm: HTMLFormElement) => {
-        setState("error");
-        const generalError = currentForm.querySelector<HTMLElement>("[data-form-error]");
-        generalError?.focus();
+        setState(currentForm, "error");
+        currentForm.querySelector<HTMLElement>("[data-form-error]")?.focus();
     };
 
     const showSuccess = (currentForm: HTMLFormElement) => {
-        setState("success");
+        setState(currentForm, "success");
         currentForm.querySelector<HTMLElement>("[data-form-success]")?.focus();
     };
 
-    form?.addEventListener("submit", async (event) => {
-        if (!form.checkValidity()) return;
+    const reportResult = (status: "success" | "error", serviceId: string, submissionId: string) => {
+        document.dispatchEvent(
+            new CustomEvent("contact:result", { detail: { status, serviceId, submissionId } }),
+        );
+    };
 
-        event.preventDefault();
-        if (!submit || submit.disabled) return;
+    if (form && submit) {
+        renewSubmissionId(form);
 
-        submit.disabled = true;
-        form.setAttribute("aria-busy", "true");
-        setState("sending");
-        clearActionErrors(form);
+        document.addEventListener("click", (event) => {
+            if (!(event.target instanceof Element)) return;
 
-        const formData = new FormData(form);
-        let error: unknown;
+            const serviceId = event.target.closest<HTMLElement>("[data-service]")?.dataset.service;
+            const select = getControl(form, "service");
+            if (!serviceId || !(select instanceof HTMLSelectElement)) return;
 
-        try {
-            const result = await actions.contact(formData);
-            error = result.error;
-        } catch {
-            showGeneralError(form);
-            submit.disabled = false;
-            form.removeAttribute("aria-busy");
-            return;
-        }
-
-        if (error) {
-            if (isInputError(error)) {
-                showActionFieldErrors(form, error.fields);
-            } else {
-                showGeneralError(form);
+            if ([...select.options].some((option) => option.value === serviceId)) {
+                select.value = serviceId;
+                clearFieldError(form, "service");
             }
+        });
+
+        form.addEventListener("input", (event) => {
+            const control = event.target;
+            if (!isFieldControl(control) || !control.hasAttribute("aria-invalid")) return;
+            if (isControlValid(control)) clearFieldError(form, control.name);
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (submit.disabled) return;
+
+            clearFieldErrors(form);
+            const clientErrors = collectClientErrors(form);
+            if (Object.keys(clientErrors).length > 0) {
+                setState(form, "idle");
+                showFieldErrors(form, clientErrors)?.focus();
+                return;
+            }
+
+            submit.disabled = true;
+            form.setAttribute("aria-busy", "true");
+            setState(form, "sending");
+
+            const formData = new FormData(form);
+            const serviceId = String(formData.get("service") ?? "");
+            const submissionId = String(formData.get("submissionId") ?? "");
+            let error: unknown;
+
+            try {
+                const result = await actions.contact(formData);
+                error = result.error;
+            } catch (caught) {
+                error = caught ?? new Error("Contact request failed");
+            }
+
             submit.disabled = false;
             form.removeAttribute("aria-busy");
-            return;
-        }
 
-        form.reset();
-        showSuccess(form);
-        submit.disabled = false;
-        form.removeAttribute("aria-busy");
-    });
+            if (error) {
+                const firstInvalid = isInputError(error) ? showFieldErrors(form, error.fields) : null;
+                if (firstInvalid) {
+                    setState(form, "idle");
+                    firstInvalid.focus();
+                } else {
+                    showGeneralError(form);
+                }
+                reportResult("error", serviceId, submissionId);
+                return;
+            }
+
+            form.reset();
+            renewSubmissionId(form);
+            showSuccess(form);
+            reportResult("success", serviceId, submissionId);
+        });
+    }
 </script>

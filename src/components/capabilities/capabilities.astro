@@ -3,7 +3,7 @@ import type { Dictionary } from "../../models/dictionary.model";
 import styles from "./capabilities.module.css";
 
 interface Props {
-    dictionary: Dictionary["capabilities"];
+    dictionary: Dictionary["services"];
 }
 
 const { dictionary } = Astro.props;
@@ -16,7 +16,6 @@ const { dictionary } = Astro.props;
 >
     <div class={styles.heading}>
         <h2 id="services-title" class={styles.title}>{dictionary.title}</h2>
-        <p class={styles.intro}>{dictionary.intro}</p>
     </div>
 
     <div class={styles.grid}>
@@ -25,13 +24,36 @@ const { dictionary } = Astro.props;
                 <article class={styles.card}>
                     <h3 class={styles.card_title}>{item.title}</h3>
                     <p class={styles.description}>{item.description}</p>
-                    <a class={styles.cta} href="#contact-form" data-analytics-event="services_cta_clicked">
+                    <p class={styles.signal}>
+                        <span class={styles.meta_label}>{dictionary.labels.signal}</span>
+                        {item.signal}
+                    </p>
+                    <p class={styles.example}>
+                        <span class={styles.meta_label}>{dictionary.labels.example}</span>
+                        <span class={styles.pill}>{item.example}</span>
+                    </p>
+                    <a
+                        class={styles.cta}
+                        href="#contact"
+                        data-service={item.id}
+                        data-analytics-event="service_cta_click"
+                        data-analytics-placement="service_card"
+                        data-analytics-service-id={item.id}
+                    >
                         {item.cta}
+                        <span class="visually-hidden">: {item.title}</span>
                     </a>
                 </article>
             ))
         }
     </div>
 
-    <p class={styles.ia_note}>{dictionary.iaNote}</p>
+    <a
+        class={styles.section_cta}
+        href="#contact"
+        data-analytics-event="contact_cta_click"
+        data-analytics-placement="services"
+    >
+        {dictionary.cta}
+    </a>
 </section>

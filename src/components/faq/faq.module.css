@@ -1,0 +1,49 @@
+.section {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.heading {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.title {
+    max-width: 16ch;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+}
+
+.item {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-block: 1.25rem 1.5rem;
+    border-top: 1px solid var(--site-border-strong);
+}
+
+.question {
+    font-size: 1.2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.answer {
+    max-width: 46ch;
+    color: var(--site-text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+@media (width <= 700px) {
+    .list {
+        grid-template-columns: 1fr;
+    }
+}

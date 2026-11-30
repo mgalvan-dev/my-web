@@ -1,26 +1,39 @@
 ---
 import type { Dictionary } from "../../models/dictionary.model";
 import ProductCard from "../product-card/product-card.astro";
-import styles from "../featured/featured.module.css";
+import styles from "./professional-work.module.css";
 
 interface Props {
-    dictionary: Dictionary["professionalWork"];
+    dictionary: Dictionary["projects"];
 }
 
 const { dictionary } = Astro.props;
+const { featuredProduct, labels } = dictionary;
 ---
 
-<section class={styles.main_container} aria-labelledby="professional-work-title">
+<section id="projects" class={styles.section} aria-labelledby="projects-title">
     <div class={styles.heading}>
-        <h2 id="professional-work-title" class={styles.title}>{dictionary.title}</h2>
+        <h2 id="projects-title" class={styles.title}>{dictionary.title}</h2>
+        <p class={styles.intro}>{dictionary.intro}</p>
     </div>
-    <div class={styles.secondary_work}>
-        {dictionary.items.map((item) => (
-            <ProductCard
-                dictionary={item}
-                contextLabel={dictionary.labels.contexts[item.context]}
-                statusLabel={item.status ? dictionary.labels.statuses[item.status] : undefined}
-            />
-        ))}
+
+    <p class={styles.product_link}>
+        <span class={styles.product_context}>
+            {labels.contexts[featuredProduct.context]} · {labels.statuses[featuredProduct.status]}
+        </span>
+        <span class={styles.product_name}>{featuredProduct.name}</span>
+        <a class={styles.product_anchor} href="#products">{featuredProduct.label}</a>
+    </p>
+
+    <div class={styles.grid}>
+        {
+            dictionary.items.map((item) => (
+                <ProductCard
+                    dictionary={item}
+                    contextLabel={labels.contexts[item.context]}
+                    statusLabel={item.status ? labels.statuses[item.status] : undefined}
+                />
+            ))
+        }
     </div>
 </section>

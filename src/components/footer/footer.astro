@@ -24,41 +24,46 @@ const year = new Date().getFullYear();
             <span class={styles.role}>{dictionary.role}</span>
         </a>
 
-        <nav aria-label={dictionary.title}>
+        <nav aria-label={dictionary.navigationLabel}>
             <ul class={styles.navigation}>
-                <li><a href="#work">{navigation.work}</a></li>
-                <li><a href="#about">{navigation.about}</a></li>
                 <li><a href="#services">{navigation.services}</a></li>
+                <li><a href="#projects">{navigation.projects}</a></li>
+                <li><a href="#products">{navigation.products}</a></li>
+                <li><a href="#about">{navigation.about}</a></li>
                 <li><a href="#contact">{navigation.contact}</a></li>
             </ul>
         </nav>
 
         <div class={styles.links}>
-            <a href={CONTACT_EMAIL} data-analytics-event="email_clicked">{dictionary.emailLabel}</a>
+            <a
+                href={CONTACT_EMAIL}
+                data-analytics-event="external_contact_click"
+                data-analytics-channel="email"
+                data-analytics-placement="footer"
+            >
+                {dictionary.emailLabel}
+            </a>
             <a
                 href={SOCIAL_LINKS.linkedin}
                 target="_blank"
-                data-analytics-event="linkedin_clicked"
                 rel="noopener noreferrer"
+                data-analytics-event="external_contact_click"
+                data-analytics-channel="linkedin"
+                data-analytics-placement="footer"
             >
                 LinkedIn
             </a>
-            <a
-                href={SOCIAL_LINKS.github}
-                target="_blank"
-                data-analytics-event="github_clicked"
-                rel="noopener noreferrer"
-            >
+            <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">
                 GitHub
             </a>
-            <a href={SOCIAL_LINKS.x} target="_blank" data-analytics-event="x_clicked" rel="noopener noreferrer">
+            <a href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer">
                 X
             </a>
             <a
                 href={languageHref}
                 hreflang={language}
-                data-analytics-event="language_changed"
                 aria-label={navigation.languageLabel}
+                data-language-switch
             >
                 {languageCode}
             </a>

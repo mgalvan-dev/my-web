@@ -1,0 +1,27 @@
+---
+import type { Dictionary } from "../../models/dictionary.model";
+import styles from "./faq.module.css";
+
+interface Props {
+    dictionary: Dictionary["faq"];
+}
+
+const { dictionary } = Astro.props;
+---
+
+<section id="faq" class={styles.section} aria-labelledby="faq-title">
+    <div class={styles.heading}>
+        <h2 id="faq-title" class={styles.title}>{dictionary.title}</h2>
+    </div>
+
+    <div class={styles.list}>
+        {
+            dictionary.items.map((item) => (
+                <div class={styles.item}>
+                    <h3 class={styles.question}>{item.question}</h3>
+                    <p class={styles.answer}>{item.answer}</p>
+                </div>
+            ))
+        }
+    </div>
+</section>

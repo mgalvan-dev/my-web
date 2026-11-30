@@ -31,12 +31,6 @@
     letter-spacing: -0.05em;
 }
 
-.product_name {
-    color: var(--site-text);
-    font-size: 1.1rem;
-    font-weight: 700;
-}
-
 .body {
     max-width: 62ch;
     color: var(--site-text-muted);

@@ -2,8 +2,13 @@ import { ActionError, defineAction } from "astro:actions";
 import { Resend } from "resend";
 
 import { CONTACT_EMAIL_ADDRESS } from "../consts";
-import { buildContactEmail, contactInputSchema } from "./contact-project-type.mjs";
-import { isHoneypotSubmission } from "./contact-project-type.mjs";
+import { buildSendRequest, contactInputSchema, isHoneypotSubmission } from "./contact-input.mjs";
+
+const deliveryError = () =>
+  new ActionError({
+    code: "INTERNAL_SERVER_ERROR",
+    message: "Unable to send your message right now.",
+  });
 
 export const server = {
   contact: defineAction({
@@ -18,26 +23,18 @@ export const server = {
       const from = import.meta.env.RESEND_FROM_EMAIL;
 
       if (!apiKey || !from) {
-        throw new ActionError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "Unable to send your message right now.",
-        });
+        throw deliveryError();
       }
+
+      const { payload, options } = buildSendRequest(input, { from, to: CONTACT_EMAIL_ADDRESS });
 
       try {
         const resend = new Resend(apiKey);
-        const { error } = await resend.emails.send({
-          from,
-          to: [CONTACT_EMAIL_ADDRESS],
-          ...buildContactEmail(input),
-        });
+        const { error } = await resend.emails.send(payload, options);
 
         if (error) throw new Error("Resend delivery failed");
       } catch {
-        throw new ActionError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "Unable to send your message right now.",
-        });
+        throw deliveryError();
       }
 
       return { ok: true };

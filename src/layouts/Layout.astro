@@ -27,6 +27,7 @@ interface Props {
     ogType?: "website" | "profile";
     alternates?: AlternateLanguage[];
     noindex?: boolean;
+    knowsAbout?: string[];
 }
 
 const {
@@ -38,6 +39,7 @@ const {
     ogType = "profile",
     alternates = [],
     noindex = false,
+    knowsAbout = [],
 }: Props = Astro.props;
 
 const { title, description, ogImageAlt } = metadata;
@@ -62,7 +64,7 @@ const structuredData = {
     "@id": profilePageId,
     url: canonicalURL,
     name: title,
-    headline: "Marco Galván - " + role,
+    headline: "Marco Galván | " + role,
     description,
     inLanguage: lang,
     isPartOf: {
@@ -87,19 +89,7 @@ const structuredData = {
             name: "Santiago del Estero, Argentina",
         },
         knowsLanguage: ["es", "en"],
-        worksFor: {
-            "@type": "Organization",
-            name: "Dam Squad",
-        },
-        knowsAbout: [
-            "Product Development",
-            "Digital Products",
-            "Web and Mobile Software",
-            "SaaS",
-            "Business Process Automation",
-            "Systems Integration",
-            "Applied Artificial Intelligence",
-        ],
+        knowsAbout,
         sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.x],
         mainEntityOfPage: {
             "@id": profilePageId,
@@ -207,6 +197,7 @@ const structuredData = {
         --site-text-muted: #a3a3a3;
         --site-border: #262626;
         --site-border-strong: #404040;
+        --site-border-input: #737373;
         --site-accent: #4ade80;
         --site-container: 1120px;
         --site-radius-sm: 0.65rem;
@@ -270,6 +261,18 @@ const structuredData = {
     button,
     summary {
         -webkit-tap-highlight-color: transparent;
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
     }
 
     .skip-link {
