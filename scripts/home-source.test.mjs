@@ -187,7 +187,7 @@ test("Home uses the localized role in JSON-LD and keeps the CV outside the Home 
     ]);
 
   assert.match(layout, /role:\s*string/);
-  assert.match(layout, /headline:\s*["']Marco Galván — ["']\s*\+\s*role/);
+  assert.match(layout, /headline:\s*["']Marco Galván - ["']\s*\+\s*role/);
   assert.match(layout, /jobTitle:\s*role/);
   assert.match(englishPage, /role:\s*dictionary\.footer\.role/);
   assert.match(spanishPage, /role:\s*dictionary\.footer\.role/);
