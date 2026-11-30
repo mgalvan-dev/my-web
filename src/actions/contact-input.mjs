@@ -94,7 +94,7 @@ export const contactInputSchema = z
     service: formText,
     message: formText,
     locale: z.enum(["en", "es"]),
-    website: z.string().max(200).nullable().optional(),
+    website: formText,
     submissionId: formText,
   })
   .strict()

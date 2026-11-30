@@ -39,6 +39,9 @@ test("the Action sends through Resend with the reply-to and idempotency options"
   assert.match(action, /code:\s*"INTERNAL_SERVER_ERROR"/);
   assert.doesNotMatch(action, /code:\s*"BAD_REQUEST"/);
   assert.doesNotMatch(action, /https?:\/\/[^"]*resend|\bfetch\s*\(|PUBLIC_/);
+  const logs = [...action.matchAll(/console\.error\(([^;]+)\);/g)].map(([, args]) => args);
+  assert.equal(logs.length, 2);
+  for (const args of logs) assert.doesNotMatch(args, /input|payload|email|message|name:\s*input/);
 });
 
 test("contact secrets stay on the server and no manual endpoint exists", async () => {

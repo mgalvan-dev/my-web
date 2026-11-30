@@ -32,8 +32,13 @@ export const server = {
         const resend = new Resend(apiKey);
         const { error } = await resend.emails.send(payload, options);
 
-        if (error) throw new Error("Resend delivery failed");
-      } catch {
+        if (error) {
+          console.error("Contact delivery rejected", { name: error.name, statusCode: error.statusCode });
+          throw deliveryError();
+        }
+      } catch (caught) {
+        if (caught instanceof ActionError) throw caught;
+        console.error("Contact delivery failed", { name: caught instanceof Error ? caught.name : "UnknownError" });
         throw deliveryError();
       }
 

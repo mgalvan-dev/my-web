@@ -106,6 +106,12 @@ test("unknown fields and unsupported locales are rejected", () => {
   assert.equal(parse({ locale: "pt" }).success, false);
 });
 
+test("a long honeypot value still parses so bots get the silent success path", () => {
+  const result = parse({ website: "x".repeat(500) });
+  assert.equal(result.success, true);
+  assert.equal(isHoneypotSubmission(result.data), true);
+});
+
 test("the honeypot is only triggered by a non-blank value", () => {
   assert.equal(isHoneypotSubmission({ website: "" }), false);
   assert.equal(isHoneypotSubmission({ website: "   " }), false);
