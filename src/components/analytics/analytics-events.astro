@@ -3,47 +3,31 @@
 
 <script>
     import { track } from "@vercel/analytics";
+    import { buildClickEvent, createContactResultReporter } from "./analytics-payload.mjs";
 
-    const sendEvent = (eventName: string) => {
+    type AnalyticsEvent = { name: string; properties: Record<string, string | undefined> } | null;
+
+    const locale = document.documentElement.lang;
+    const reportContactResult = createContactResultReporter(locale);
+
+    const sendEvent = (analyticsEvent: AnalyticsEvent) => {
+        if (!analyticsEvent) return;
+
         try {
-            void Promise.resolve(track(eventName)).catch(() => undefined);
+            void Promise.resolve(track(analyticsEvent.name, analyticsEvent.properties)).catch(() => undefined);
         } catch {
-            // Analytics failures must never interrupt the interaction being tracked.
+            return;
         }
     };
 
     document.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
 
-        const trigger = event.target.closest<HTMLElement>(
-            "[data-analytics-event]",
-        );
-        const eventName = trigger?.dataset.analyticsEvent;
-
-        if (eventName) sendEvent(eventName);
+        const trigger = event.target.closest<HTMLElement>("[data-analytics-event]");
+        if (trigger) sendEvent(buildClickEvent(trigger.dataset, locale));
     });
 
-    const contactForm = document.querySelector<HTMLFormElement>(
-        '[data-analytics-form="contact"]',
-    );
-    let formStarted = false;
-    let formSubmitted = false;
-
-    contactForm?.addEventListener("focusin", (event) => {
-        const target = event.target;
-        const isRealField =
-            target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-
-        if (formStarted || !isRealField || target.name === "website") return;
-
-        formStarted = true;
-        sendEvent("form_started");
-    });
-
-    contactForm?.addEventListener("submit", () => {
-        if (formSubmitted || !contactForm.checkValidity()) return;
-
-        formSubmitted = true;
-        sendEvent("form_submitted");
+    document.addEventListener("contact:result", (event) => {
+        if (event instanceof CustomEvent) sendEvent(reportContactResult(event.detail));
     });
 </script>
