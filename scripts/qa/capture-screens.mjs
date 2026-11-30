@@ -81,6 +81,14 @@ try {
       });
 
       await page.goto(baseUrl + route.path, { waitUntil: "networkidle" });
+      await page.evaluate(async () => {
+        for (let offset = 0; offset < document.documentElement.scrollHeight; offset += window.innerHeight) {
+          window.scrollTo(0, offset);
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
       await page.screenshot({ path: `${outputDir}/${route.id}-${width}.png`, fullPage: true });
       const pageReport = await page.evaluate(collectPageReport);
       const entry = { ...pageReport, consoleErrors, failedResponses: responses404 };
