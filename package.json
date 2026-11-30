@@ -8,6 +8,8 @@
     "check": "astro check",
     "test": "node --test scripts/*.test.mjs",
     "verify:seo": "node scripts/verify-services-v1-seo-output.mjs",
+    "qa:screens": "node scripts/qa/capture-screens.mjs",
+    "qa:lab": "node scripts/qa/lab-metrics.mjs",
     "preview": "astro preview",
     "export:cv:en": "node scripts/export-cv.mjs en",
     "export:cv:es": "node scripts/export-cv.mjs es",

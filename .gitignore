@@ -37,3 +37,6 @@ pnpm-debug.log*
 docs/superpowers
 .playwright-mcp
 .vercel/
+
+# local QA captures
+.qa/
