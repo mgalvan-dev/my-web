@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { SERVICE_LABELS, VALIDATION_MESSAGES } from "../src/actions/contact-input.mjs";
-import { SERVICE_IDS } from "../src/data/service-ids.mjs";
+import { CONTACT_SERVICE_IDS, SERVICE_IDS } from "../src/data/service-ids.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"));
 const [english, spanish] = await Promise.all([
@@ -73,4 +73,14 @@ test("server validation messages and email labels match the localized dictionari
 test("language switch labels start with the visible language code", () => {
   assert.match(english.navigation.languageLabel, /^ES\b/);
   assert.match(spanish.navigation.languageLabel, /^EN\b/);
+});
+
+test("the service id type declarations match the runtime lists", async () => {
+  const declarations = await readFile(new URL("../src/data/service-ids.d.mts", import.meta.url), "utf8");
+  const declared = (name) => {
+    const tuple = new RegExp(`${name}: readonly \\[([^\\]]+)\\]`).exec(declarations)?.[1] ?? "";
+    return [...tuple.matchAll(/"([^"]+)"/g)].map(([, id]) => id);
+  };
+  assert.deepEqual(declared("SERVICE_IDS"), [...SERVICE_IDS]);
+  assert.deepEqual(declared("CONTACT_SERVICE_IDS"), [...CONTACT_SERVICE_IDS]);
 });

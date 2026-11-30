@@ -1,10 +1,10 @@
 ---
-import type { Dictionary } from "../../models/dictionary.model";
+import type { Dictionary, Locale } from "../../models/dictionary.model";
 import Navbar from "../navbar/navbar.astro";
 import styles from "./header.module.css";
 
 interface Props {
-    lang: "en" | "es";
+    lang: Locale;
     dictionary: Dictionary["navigation"];
     role: string;
 }

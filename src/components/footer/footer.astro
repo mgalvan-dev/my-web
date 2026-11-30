@@ -1,10 +1,10 @@
 ---
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "../../consts";
-import type { Dictionary } from "../../models/dictionary.model";
+import type { Dictionary, Locale } from "../../models/dictionary.model";
 import styles from "./footer.module.css";
 
 interface Props {
-    lang: "en" | "es";
+    lang: Locale;
     dictionary: Dictionary["footer"];
     navigation: Dictionary["navigation"];
 }

@@ -150,12 +150,9 @@ test("Marfen is presented as a live own product without unsupported claims", () 
 test("projects distinguish own products from team work without exposing client industries", () => {
   for (const locale of locales) {
     const { projects } = dictionaries[locale];
-    assert.deepEqual(projects.featuredProduct, {
-      ...projects.featuredProduct,
-      name: "Marfen",
-      context: "own-product",
-      status: "live",
-    });
+    assert.equal(projects.featuredProduct.name, "Marfen");
+    assert.equal(projects.featuredProduct.context, "own-product");
+    assert.equal(projects.featuredProduct.status, "live");
     const contexts = projects.items.map(({ context }) => context);
     assert.deepEqual(contexts, ["dam-squad", "professional-experience", "own-product"]);
     const practice = projects.items.at(-1);
