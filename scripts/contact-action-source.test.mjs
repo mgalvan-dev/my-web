@@ -105,9 +105,9 @@ test("the form carries locale, a submission id and an inert honeypot", async () 
 test("the form shows privacy, status and error feedback accessibly", async () => {
   const source = await read("src/components/contact-cta/contact-cta.astro");
   assert.match(source, /\{form\.privacyNotice\}/);
-  assert.match(source, /data-form-sending aria-live="polite" hidden/);
-  assert.match(source, /data-form-success aria-live="polite" tabindex="-1" hidden/);
-  assert.match(source, /data-form-error role="alert" tabindex="-1" hidden/);
+  assert.match(source, /data-form-status\s+data-sending-message=\{form\.sendingLabel\}\s+data-success-message=\{form\.successMessage\}\s+role="status"\s+aria-live="polite"\s*><\/p>/);
+  assert.match(source, /data-form-error tabindex="-1" hidden>/);
+  assert.doesNotMatch(source, /aria-busy|role="alert"/);
   assert.match(source, /form\.errorAlternative\.split\("\{email\}"\)/);
   assert.match(source, /href=\{CONTACT_EMAIL\}/);
   assert.match(source, /getWhatsAppUrl\(dictionary\.whatsappMessage\)/);
@@ -126,13 +126,15 @@ test("submissions go through the Action and only succeed after the server confir
     "await actions.contact(formData)",
     "isInputError(error)",
     "form.reset()",
-    "renewSubmissionId(form)",
     "showSuccess(form)",
     'reportResult("success"',
   ].map((marker) => handler.indexOf(marker));
   assert.ok(order.every((position) => position >= 0), "submit handler steps must exist");
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(handler, /reportResult\("error", serviceId, submissionId\)/);
+  assert.match(handler, /if \(!isHoneypot\) reportResult\("success", serviceId, submissionId\)/);
+  assert.match(handler, /if \(serverResponded\) renewSubmissionId\(form\)/);
+  assert.match(handler, /form\.reset\(\);\s+renewSubmissionId\(form\);\s+showSuccess\(form\);/);
   assert.match(source, /new CustomEvent\("contact:result"/);
   assert.match(source, /setAttribute\("aria-invalid", "true"\)/);
   assert.match(source, /removeAttribute\("aria-invalid"\)/);

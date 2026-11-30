@@ -57,6 +57,32 @@ const analyticsEvents = (page) =>
       .map(([, event]) => ({ name: event.name, data: event.data })),
   );
 
+const captureSuccessResponse = async () => {
+  const body = new FormData();
+  for (const [key, value] of Object.entries({
+    ...lead,
+    locale: "es",
+    submissionId: "3f1c2a7e-8b4d-4c1a-9e2f-6d5b4a3c2b1a",
+    website: "automated-check",
+  })) {
+    body.append(key, value);
+  }
+  const response = await fetch(`${server.baseUrl}/_actions/contact/`, {
+    method: "POST",
+    headers: { Origin: server.baseUrl },
+    body,
+  });
+  assert.equal(response.status, 200);
+  return {
+    status: response.status,
+    contentType: response.headers.get("content-type") ?? "application/json",
+    body: await response.text(),
+  };
+};
+
+const waitForState = (page, state) =>
+  page.waitForFunction((expected) => document.querySelector("#contact-form")?.dataset.state === expected, state);
+
 const fillLead = async (page, overrides = {}) => {
   const values = { ...lead, ...overrides };
   await page.fill("#name", values.name);
@@ -139,7 +165,7 @@ describe("contact form", () => {
     await context.close();
   });
 
-  test("a delivery failure keeps the values and offers an alternative channel", async () => {
+  test("a delivery failure keeps the values, offers an alternative channel and renews the submission id", async () => {
     const { page, context, actionRequests } = await openPage("/es/");
     await fillLead(page);
     await page.selectOption("#service", "web");
@@ -154,9 +180,9 @@ describe("contact form", () => {
     assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-form-error")), true);
     assert.equal(await page.locator("#name").inputValue(), lead.name);
     assert.equal(await page.locator("#message").inputValue(), lead.message);
-    assert.equal(await page.locator("[data-submission-id]").inputValue(), submissionId);
+    assert.notEqual(await page.locator("[data-submission-id]").inputValue(), submissionId);
     assert.equal(await page.getByRole("button", { name: "Enviar consulta" }).isEnabled(), true);
-    assert.equal(await page.locator("[data-form-success]").isHidden(), true);
+    assert.equal(await page.locator("[data-form-status]").textContent(), "");
 
     const events = await analyticsEvents(page);
     assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), [
@@ -165,21 +191,25 @@ describe("contact form", () => {
     await context.close();
   });
 
-  test("an accepted submission confirms receipt, resets the form and renews the submission id", async () => {
+  test("a delivered inquiry is announced, resets the form, renews the submission id and counts once", async () => {
+    const success = await captureSuccessResponse();
     const { page, context, actionRequests } = await openPage("/es/");
+    await page.route("**/_actions/contact/**", (route) =>
+      route.fulfill({ status: success.status, contentType: success.contentType, body: success.body }),
+    );
     await fillLead(page);
     await page.selectOption("#service", "ai");
     const submissionId = await page.locator("[data-submission-id]").inputValue();
-    await page.locator("#website").evaluate((input) => {
-      input.value = "automated-check";
-    });
     await page.getByRole("button", { name: "Enviar consulta" }).click();
-    const success = page.locator("[data-form-success]");
-    await success.waitFor({ state: "visible" });
+    await waitForState(page, "success");
 
     assert.equal(actionRequests.length, 1);
-    assert.equal(await success.textContent(), es.success);
-    assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-form-success")), true);
+    const sent = actionRequests[0].postData() ?? "";
+    assert.ok(sent.includes(submissionId) && sent.includes(lead.message));
+    const status = page.locator("[data-form-status]");
+    assert.equal(await status.getAttribute("role"), "status");
+    assert.equal(await status.textContent(), es.success);
+    assert.equal(await page.locator("[data-form-error]").isHidden(), true);
     assert.equal(await page.locator("#name").inputValue(), "");
     assert.notEqual(await page.locator("[data-submission-id]").inputValue(), submissionId);
 
@@ -187,6 +217,22 @@ describe("contact form", () => {
     assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), [
       { name: "contact_submit_success", data: { locale: "es", service_id: "ai" } },
     ]);
+    await context.close();
+  });
+
+  test("a honeypot submission looks successful but is not counted as a conversion", async () => {
+    const { page, context, actionRequests } = await openPage("/es/");
+    await fillLead(page);
+    await page.locator("#website").evaluate((input) => {
+      input.value = "automated-check";
+    });
+    await page.getByRole("button", { name: "Enviar consulta" }).click();
+    await waitForState(page, "success");
+
+    assert.equal(actionRequests.length, 1);
+    assert.equal(await page.locator("[data-form-status]").textContent(), es.success);
+    const events = await analyticsEvents(page);
+    assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), []);
     await context.close();
   });
 

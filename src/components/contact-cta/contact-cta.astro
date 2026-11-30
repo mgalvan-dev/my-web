@@ -1,7 +1,7 @@
 ---
 import { CONTACT_LIMITS } from "../../actions/contact-input.mjs";
 import { CONTACT_EMAIL, CONTACT_EMAIL_ADDRESS, getWhatsAppUrl } from "../../consts";
-import type { Dictionary, Locale, ServiceItem } from "../../models/dictionary.model";
+import type { ContactServiceId, Dictionary, Locale, ServiceItem } from "../../models/dictionary.model";
 import styles from "./contact-cta.module.css";
 
 interface Props {
@@ -14,7 +14,7 @@ const { dictionary, services, lang } = Astro.props;
 const { form } = dictionary;
 const whatsappHref = getWhatsAppUrl(dictionary.whatsappMessage);
 const [alternativeBefore, alternativeAfter = ""] = form.errorAlternative.split("{email}");
-const serviceOptions = [
+const serviceOptions: { value: ContactServiceId; label: string }[] = [
     ...services.map(({ id, title }) => ({ value: id, label: title })),
     { value: "unsure", label: form.unsureOption },
 ];
@@ -157,9 +157,15 @@ const serviceOptions = [
                 </button>
             </div>
 
-            <p class={styles.form_status} data-form-sending aria-live="polite" hidden>{form.sendingLabel}</p>
-            <p class={styles.form_status} data-form-success aria-live="polite" tabindex="-1" hidden>{form.successMessage}</p>
-            <div class={styles.form_error} data-form-error role="alert" tabindex="-1" hidden>
+            <p
+                class={styles.form_status}
+                data-form-status
+                data-sending-message={form.sendingLabel}
+                data-success-message={form.successMessage}
+                role="status"
+                aria-live="polite"
+            ></p>
+            <div class={styles.form_error} data-form-error tabindex="-1" hidden>
                 <p>{form.errorMessage}</p>
                 <p>
                     {alternativeBefore}<a
@@ -212,12 +218,16 @@ const serviceOptions = [
 
     const setState = (currentForm: HTMLFormElement, state: FormState) => {
         currentForm.dataset.state = state;
-        const sending = currentForm.querySelector<HTMLElement>("[data-form-sending]");
-        const success = currentForm.querySelector<HTMLElement>("[data-form-success]");
+        const status = currentForm.querySelector<HTMLElement>("[data-form-status]");
         const error = currentForm.querySelector<HTMLElement>("[data-form-error]");
 
-        if (sending) sending.hidden = state !== "sending";
-        if (success) success.hidden = state !== "success";
+        if (status) {
+            const messages: Partial<Record<FormState, string | undefined>> = {
+                sending: status.dataset.sendingMessage,
+                success: status.dataset.successMessage,
+            };
+            status.textContent = messages[state] ?? "";
+        }
         if (error) error.hidden = state !== "error";
     };
 
@@ -283,7 +293,6 @@ const serviceOptions = [
 
     const showSuccess = (currentForm: HTMLFormElement) => {
         setState(currentForm, "success");
-        currentForm.querySelector<HTMLElement>("[data-form-success]")?.focus();
     };
 
     const reportResult = (status: "success" | "error", serviceId: string, submissionId: string) => {
@@ -327,23 +336,24 @@ const serviceOptions = [
             }
 
             submit.disabled = true;
-            form.setAttribute("aria-busy", "true");
             setState(form, "sending");
 
             const formData = new FormData(form);
             const serviceId = String(formData.get("service") ?? "");
             const submissionId = String(formData.get("submissionId") ?? "");
+            const isHoneypot = String(formData.get("website") ?? "").trim().length > 0;
             let error: unknown;
+            let serverResponded = false;
 
             try {
                 const result = await actions.contact(formData);
                 error = result.error;
+                serverResponded = true;
             } catch (caught) {
                 error = caught ?? new Error("Contact request failed");
             }
 
             submit.disabled = false;
-            form.removeAttribute("aria-busy");
 
             if (error) {
                 const firstInvalid = isInputError(error) ? showFieldErrors(form, error.fields) : null;
@@ -351,6 +361,7 @@ const serviceOptions = [
                     setState(form, "idle");
                     firstInvalid.focus();
                 } else {
+                    if (serverResponded) renewSubmissionId(form);
                     showGeneralError(form);
                 }
                 reportResult("error", serviceId, submissionId);
@@ -360,7 +371,7 @@ const serviceOptions = [
             form.reset();
             renewSubmissionId(form);
             showSuccess(form);
-            reportResult("success", serviceId, submissionId);
+            if (!isHoneypot) reportResult("success", serviceId, submissionId);
         });
     }
 </script>

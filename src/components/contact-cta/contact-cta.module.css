@@ -14,13 +14,6 @@
     background: linear-gradient(135deg, var(--site-surface), var(--site-surface-raised));
 }
 
-.kicker {
-    color: var(--site-accent);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
 .title {
     max-width: 15ch;
     font-size: clamp(2.25rem, 6vw, 5rem);
@@ -196,7 +189,7 @@
     line-height: 1.55;
 }
 
-.form_status[data-form-sending] {
+.form[data-state="sending"] .form_status {
     color: var(--site-text-muted);
 }
 
