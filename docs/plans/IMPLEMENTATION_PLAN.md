@@ -1,7 +1,7 @@
 # mgalvan.dev — Plan de implementación V1 comercial
 
 **Versión:** 1.1 · 30 de noviembre de 2026
-**Estado:** F0–F6 implementadas y verificadas en `main` local, sin push. Repositorio listo para el preview en la rama local `preview-consulting-v1` (§17). F7 (preview, validación con personas del ICP y publicación) queda en manos de Marco.
+**Estado:** publicado en producción el 30/11/2026 (`a0b2662`, §17.9). Pendientes posteriores en §17.9.
 **Fuente de verdad:** `docs/product/WEBSITE_SPEC.md` v1.1 (prevalece sobre el copy anterior) y los documentos de negocio internos `BUSINESS_STRATEGY.md`, `SERVICES.md` y `POSITIONING.md`, que se mantienen fuera de este repositorio público (`docs/business/` está en `.gitignore`).
 **Baseline:** commit `6952e974070dd477bfae6bd13442261072bc10bc` (`main` = `origin/main`).
 
@@ -61,9 +61,9 @@
 | T6.5 | Revisión de código y seguridad | T6.4 | — | hecha | Hallazgos y resoluciones en §16.6 |
 | CP6 | Checkpoint: release candidate | T6.1–T6.5 | — | pendiente | |
 | T7.1 | Validación con 3–5 personas del ICP | CP6 | — | pendiente | |
-| T7.2 | Preview y prueba real de contacto | CP6 | D10, D02 | preparada | Rama local `preview-consulting-v1` (§17.8); push a cargo de Marco |
-| T7.3 | Aprobación y publicación | T7.1, T7.2 | D10 | pendiente | |
-| T7.4 | Verificación posterior a la publicación | T7.3 | — | pendiente | |
+| T7.2 | Preview y prueba real de contacto | CP6 | D10, D02 | hecha | Preview desplegado (protegido con Vercel Authentication); la prueba real se hizo en producción (§17.9) |
+| T7.3 | Aprobación y publicación | T7.1, T7.2 | D10 | hecha | Marco ordenó publicar el 30/11; `origin/main` 6952e97 → a0b2662. T7.1 queda como validación posterior |
+| T7.4 | Verificación posterior a la publicación | T7.3 | — | hecha | §17.9; falta confirmar la recepción del email de prueba |
 
 ---
 
@@ -1027,6 +1027,28 @@ Riesgos pendientes:
 6. Validación con 3–5 personas del ICP (T7.1).
 7. Lighthouse móvil en pagespeed.web.dev sobre el preview o producción.
 8. Historial público con la información anterior (§17.6).
+
+### 17.9 Publicación (30/11/2026)
+
+- Preview: rama `preview-consulting-v1` en `a0b2662`, deployment de Vercel exitoso y protegido con Vercel Authentication (`noindex`).
+- Producción: fast-forward de `origin/main` de `6952e97` a `a0b2662` por pedido de Marco; deployment de Vercel exitoso.
+- Verificación en producción:
+  - `/` y `/es/` en 200 con titles, descriptions, canonical, hreflang, H1 y anclas nuevos;
+  - JSON-LD sin `worksFor`, con `knowsAbout` localizado y X `@mgalvan_dev`;
+  - redirecciones `/en`, `/en/`, `/es` y `www` en 308, CV en 200, `X-Robots-Tag` en los PDF, robots y sitemap en 200;
+  - sin el handle anterior ni el rubro del cliente en el HTML;
+  - `qa:screens` contra producción sin hallazgos;
+  - POST de otro origen a la Action → 403;
+  - payload inválido del mismo origen → 400 con mensajes en español.
+- Envío real controlado con el formulario nuevo (18:02 UTC, servicio “Sitios web”): Action 200 y estado de éxito. Falta que Marco confirme la recepción (asunto “Nueva consulta: Sitios web y landing pages”, responder a apunta a `test@example.com`).
+- Rollback: Instant Rollback en Vercel al deployment de producción anterior (commit `6952e97`), o `git revert --no-edit 6952e97..a0b2662` y push.
+- Pendientes posteriores:
+  - regla de rate limiting del WAF (§17.3);
+  - lector de pantalla y dispositivo móvil reales;
+  - validación con 3–5 personas del ICP (T7.1);
+  - Lighthouse móvil en pagespeed.web.dev;
+  - Core Web Vitals de campo en Speed Insights después de 28 días;
+  - la rama remota `preview-consulting-v1` se puede borrar cuando ya no se use.
 
 ---
 
