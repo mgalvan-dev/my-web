@@ -1,107 +1,103 @@
-# Marco Galván — Product Builder
+# Marco Galván — Independent Software Consulting
 
-Personal website for Marco Galván, a Product Builder who designs and builds digital products, automations, and integrations for real business problems.
+Commercial website for Marco Galván, an independent technology partner who builds websites, automates workflows and develops custom software for businesses. It also presents Marfen, his own retail management product.
 
-The site is a static bilingual Astro project deployed to Vercel.
+The site is a static bilingual Astro project deployed to Vercel. The approved content and acceptance criteria live in `docs/product/WEBSITE_SPEC.md` (v1.1) and the execution plan in `docs/plans/IMPLEMENTATION_PLAN.md`.
 
 ## Routes
 
 | Route | Content |
 | :--- | :--- |
-| `/` | English commercial Home |
-| `/es/` | Spanish commercial Home |
+| `/` | English Home |
+| `/es/` | Spanish Home (share this URL with Spanish-speaking prospects) |
 | `/cv/en/` | English CV |
 | `/cv/es/` | Spanish CV |
-| `/en` | Redirect to `/` for compatibility |
+| `/en`, `/en/` | Permanent redirect to `/` |
 
-The bilingual Home keeps the approved Services V1 order:
+Both Homes follow the WEBSITE_SPEC v1.1 order, with the same anchors in both languages:
 
-`Hero → Problem → Services → Selected work (Marfen first) → anonymized professional case → Process → About → Fit → Contact`
+`Hero → #outcomes → #services → #projects → #products → #process → #about → #faq → #contact`
 
-Header/navigation and footer remain shared framing. The Home navigation keeps the `#services`, `#work`, `#about`, and `#contact` anchors; CV routes remain available but are not part of the Home conversion journey. `/es/` is preserved as the Spanish route; there are no individual service or Marfen routes in P0. Journal content is intentionally not rendered until real entries exist.
+Navigation: Services · Projects · Products · About · Contact. The language switch keeps the current section when the URL has one of those anchors. CV routes remain available but are not linked from the Home.
 
 ## Architecture
 
 ```text
 /
-├── public/
-│   ├── favicon.ico and favicon-*.png
-│   ├── profile.jpg
-│   ├── og-image.svg      # editable social card source
-│   ├── og-image.png      # published social card
-│   ├── robots.txt
-│   ├── Marco-Galvan-CV-EN.pdf
-│   ├── Marco-Galvan-CV-ES.pdf
-│   └── logos/
+├── public/                    # favicons, profile.jpg, og-image.{svg,png}, robots.txt, CV PDFs, logos
 ├── scripts/
-│   ├── home-source.test.mjs
-│   ├── services-v1-source.test.mjs
-│   ├── contact-action-source.test.mjs
+│   ├── fixtures/website-spec.mjs   # approved ES/EN copy used by the contract tests
+│   ├── *.test.mjs                  # Node contract and unit tests (pnpm test)
+│   ├── e2e/                        # Playwright browser tests against astro dev (pnpm test:e2e)
+│   ├── qa/                         # responsive captures and lab metrics (pnpm qa:screens, qa:lab)
 │   ├── verify-services-v1-seo-output.mjs
-│   ├── cv-source.test.mjs
-│   ├── cv-localization.test.mjs
 │   └── export-cv.mjs
 ├── src/
-│   ├── consts.ts
-│   ├── actions/index.ts       # contact Astro Action
-│   ├── components/
-│   │   ├── analytics/
-│   │   ├── capabilities/
-│   │   ├── contact-cta/
-│   │   ├── cv/
-│   │   ├── experience-summary/
-│   │   ├── featured/
-│   │   ├── fit/
-│   │   ├── footer/
-│   │   ├── header/
-│   │   ├── hero/
-│   │   ├── marfen-case/
-│   │   ├── navbar/
-│   │   ├── problem/
-│   │   ├── process/
-│   │   ├── professional-case/
-│   │   └── product-card/
-│   ├── data/cv/              # CV-only source data
+│   ├── actions/
+│   │   ├── index.ts           # contact Astro Action (Resend)
+│   │   └── contact-input.mjs  # schema, localized validation, email and idempotency helpers
+│   ├── components/            # one folder per section; faq/ is the only new component
+│   ├── data/
+│   │   ├── cv/                # CV-only source data
+│   │   └── service-ids.mjs    # shared service ids for UI, Action and analytics
 │   ├── dictionaries/          # Home content: en.json and es.json
-│   ├── layouts/               # Home and CV layouts
-│   ├── models/                # Home dictionary contracts
-│   └── pages/
-│       ├── index.astro
-│       ├── es/index.astro
-│       ├── cv/en.astro
-│       └── cv/es.astro
+│   ├── layouts/               # Home and CV layouts (tokens, SEO, analytics)
+│   ├── models/                # dictionary contract
+│   └── pages/                 # index.astro, es/index.astro, cv/en.astro, cv/es.astro
 └── package.json
 ```
 
-Home dictionaries have explicit `navigation`, `hero`, `problem`, `capabilities`, `marfenCase`, `professionalCase`, `process`, `selectedWork`, `experienceSummary`, `fit`, `contact`, and `footer` sections. CV content remains isolated under `src/data/cv/`.
+Section components keep their historical folder names. The dictionary keys follow the spec ids:
+
+| Spec id | Component | Dictionary key |
+| :--- | :--- | :--- |
+| home | `hero/` | `hero` |
+| outcomes | `problem/` | `outcomes` |
+| services | `capabilities/` | `services` |
+| projects | `professional-work/` + `product-card/` | `projects` |
+| products | `featured/` + `marfen-case/` | `products` |
+| process | `process/` | `process` |
+| about | `experience-summary/` | `about` |
+| faq | `faq/` | `faq` |
+| contact | `contact-cta/` | `contact` |
 
 ## Stack and infrastructure
 
-- Astro 7 with static output.
-- TypeScript and CSS Modules.
-- English and Spanish Home and CV routes.
-- `@astrojs/sitemap` and `public/robots.txt` for SEO discovery.
-- `@vercel/analytics` and `@vercel/speed-insights` in the shared Home layout.
-- A small delegated Analytics listener tracks the approved home interactions without framework hydration.
-- `@astrojs/vercel` is present only to expose Astro's server-backed Action boundary while `output: "static"` remains enabled. Vercel receives static HTML for `/`, `/es/`, `/cv/en/`, and `/cv/es/`; the adapter emits one internal `_render.func` for Actions and framework fallback handling.
-- Vercel deployment uses the static build; `vercel.json` contains PDF cache headers.
+- Astro 7 with static output and TypeScript, CSS Modules and global tokens in `Layout.astro`.
+- `@astrojs/vercel` only exposes Astro's Action boundary; pages are prerendered.
+- `@astrojs/sitemap` and `public/robots.txt` for discovery.
+- `@vercel/analytics` and `@vercel/speed-insights` in the Home layout.
+- Node 22 (`.nvmrc`); Astro requires Node ≥ 22.12.
+- The `Dockerfile`/`nginx.conf` path is not supported: it copies `dist/`, but the adapter writes pages to `dist/client/` and the contact Action needs the Vercel function.
 
-The shared Home layout provides canonical URLs, reciprocal hreflang links, Open Graph/Twitter metadata, and `Person`/`ProfilePage` JSON-LD. The Home and CV layouts use the shared 1200 × 630 `public/og-image.png` for Open Graph and Twitter previews, sourced from the editable `public/og-image.svg`.
+The Home layout provides canonical URLs, reciprocal hreflang (`x-default` → `/`), Open Graph/Twitter metadata and `ProfilePage`/`Person` JSON-LD with the localized services as `knowsAbout`. It does not declare an employer.
 
 ## Contact runtime
 
-`ContactCta.astro` contains the prerendered HTML form. Its small client script builds `FormData` and calls `actions.contact(formData)`; it does not bind a form action, create `/api/contact`, or navigate to a thank-you page. `src/actions/index.ts` validates the strict form with Astro's Zod API and sends through the official `resend` SDK.
+`contact-cta.astro` renders the form (name, email, optional company, optional service, message) with `novalidate`: its script validates on the client with the localized messages from the dictionary, then sends `FormData` to `actions.contact`. The Action validates again with `contactInputSchema` (same limits and localized messages), ignores honeypot submissions and sends through Resend with `replyTo` set to the lead's email.
 
-The Action reads these private server variables only:
+- Limits: name 2–100, email ≤ 254, company ≤ 120, message 10–2000 characters; `service` is one of the five service ids or `unsure`.
+- Every form load gets a `submissionId`. The Resend idempotency key is a hash of that id plus the content, so a retry of the same inquiry is not delivered twice and an edited inquiry is sent normally.
+- `security.actionBodySizeLimit` is 32 KB and Astro's origin check rejects cross-origin posts.
+- Success is shown only after the Action responds without error. Errors keep the values and offer the email address as an alternative.
+- A short privacy notice next to the button explains the use of the data and that messages travel through Resend.
 
-- `RESEND_API_KEY`
-- `RESEND_FROM_EMAIL`
+The Action reads only `RESEND_API_KEY` and `RESEND_FROM_EMAIL` on the server; the recipient is `CONTACT_EMAIL_ADDRESS` in `src/consts.ts`. The WhatsApp destination is the confirmed commercial number `5493855205726`.
 
-`CONTACT_EMAIL_ADDRESS` remains the existing recipient configuration. No sender value is committed or invented. Configure both Resend variables in the Vercel environment using a sender from a verified domain before release. The current P0 protection is a hidden honeypot plus strict payload size limits; Vercel rate limiting is a follow-up unless an existing trivial rule is enabled.
+## Analytics
 
-The WhatsApp destination is the approved `5493855205726`, centralized in `WHATSAPP_PHONE_NUMBER` and used by `getWhatsAppUrl`. Before release, confirm the destination and prefilled message in the deployed environment.
+`analytics-events.astro` sends Vercel custom events from `data-analytics-*` attributes and the contact result. Events and parameters are whitelisted in `analytics-payload.mjs`:
 
-Analytics keeps the approved conversion taxonomy: `services_cta_clicked`, `case_clicked`, `marfen_clicked`, `contact_cta_clicked`, `whatsapp_clicked`, `form_started`, and `form_submitted`. Form analytics contains no lead fields or other PII.
+| Event | Trigger | Parameters |
+| :--- | :--- | :--- |
+| `contact_cta_click` | Hero, navigation, services and about calls to contact | `locale`, `placement` |
+| `service_cta_click` | “Explore services” and each service card | `locale`, `placement`, `service_id` |
+| `product_click` | Marfen link | `locale`, `placement` |
+| `external_contact_click` | Email, WhatsApp and LinkedIn links | `locale`, `placement`, `channel` |
+| `contact_submit_success` | Action confirmed, once per submission | `locale`, `service_id` |
+| `contact_submit_error` | Validation or delivery error from the Action | `locale` |
+
+No names, emails, companies or messages are sent. Vercel records custom events only on Pro and Enterprise plans; on Hobby these calls are ignored and only page views and Speed Insights are available, so leads are measured in the manual pipeline.
 
 ## Commands
 
@@ -110,32 +106,32 @@ Analytics keeps the approved conversion taxonomy: `services_cta_clicked`, `case_
 | `pnpm install` | Install dependencies |
 | `pnpm dev` | Start the Astro development server |
 | `pnpm check` | Run `astro check` |
-| `pnpm test` | Run all Node source tests, including Home and CV contracts |
-| `pnpm build` | Generate the static site and sitemap in `dist/` |
-| `pnpm verify:seo` | Validate generated metadata, canonical, hreflang, JSON-LD, sitemap, robots, and the Vercel static/Action boundary |
-| `git diff --check` | Check tracked changes for whitespace errors |
-| `pnpm dev --host 127.0.0.1 --port 4321` | Run interactive bilingual/browser QA locally |
-| `python3 -m http.server 4322 --directory .vercel/output/static` | Serve the built Vercel static artifact for HTML-only QA |
-| `pnpm astro dev stop` | Stop the Astro dev server after QA |
-| `pnpm export:cv` | Generate printable CV PDF variants with the existing exporter |
+| `pnpm test` | Run Node contract and unit tests |
+| `pnpm test:e2e` | Run Playwright browser tests against a temporary `astro dev` without mail credentials |
+| `pnpm build` | Generate the static site, sitemap and Vercel output |
+| `pnpm verify:seo` | Validate generated metadata, canonical, hreflang, JSON-LD, sitemap, robots and the Vercel static/Action boundary |
+| `pnpm qa:screens <url> <dir>` | Capture `/` and `/es/` at seven widths and report overflow, anchors, headings and touch targets |
+| `pnpm qa:lab <url> <dir> [runs]` | Measure throttled mobile FCP, LCP, CLS, TBT and transfer size |
+| `pnpm export:cv` | Generate printable CV PDF variants |
 
-Run the release validation set as:
+Release validation:
 
 ```sh
 pnpm test
+pnpm test:e2e
 pnpm check
 pnpm build
 pnpm verify:seo
 git diff --check
 ```
 
-Do not commit generated output from `dist/` or `.vercel/`, and do not commit a local `.env`. Static pages need no page-level runtime server in production; only the adapter's internal Action boundary handles contact submissions.
+For local captures serve the build with `python3 -m http.server 4322 --bind 127.0.0.1 --directory .vercel/output/static`. Captures go to `.qa/`, which is not versioned.
 
-Before publishing, configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL`, confirm the existing recipient, confirm `5493855205726`, and perform one production-like Action smoke test with synthetic data. A real Resend submission is intentionally not part of local QA without those private variables.
+Do not commit `dist/`, `.vercel/`, `.qa/` or a local `.env`. After each deployment, send one controlled inquiry with synthetic data and confirm it reaches the inbox.
 
 ## Assets
 
-Use the assets that exist in `public/`: `profile.jpg`, `og-image.svg`, `og-image.png`, favicons, social logos, and the two linked CV PDFs. Marfen is the featured own product and links to its public landing page at https://marfen.com.ar. The site does not publish metrics, customer counts, revenue, or screenshots for the product.
+Use the assets that exist in `public/`. Marfen links to https://marfen.com.ar/. The site does not publish prices, metrics, customer counts, testimonials or client names.
 
 ## License
 
