@@ -25,7 +25,7 @@
 | T0.3 | Baseline de tests en verde | T0.1 | — | hecha | `616db44`; 83/83 |
 | T0.4 | Herramienta de capturas y baseline visual | T0.1 | — | hecha | `e043263`, `29f7e6a`; baseline en `.qa/baseline-6952e97/` |
 | T0.5 | Baseline Lighthouse | T0.4 | D09 | sustituida | Cuota anónima de PSI agotada; baseline de laboratorio propio (`pnpm qa:lab`), ver §16 |
-| T0.6 | Verificación del contacto en producción | — | D02 | hecha | 30/11 15:51 UTC: Action 200 y estado de éxito. Falta que Marco confirme la recepción en la bandeja |
+| T0.6 | Verificación del contacto en producción | — | D02 | hecha | 30/11 15:51 UTC: Action 200, estado de éxito y recepción confirmada por Marco |
 | CP0 | Checkpoint: decisiones y baseline | T0.1–T0.6 | — | hecho | Respuestas de Marco y fallbacks en §13.1 |
 | T1.1 | Fixtures de la spec y paridad de diccionarios | CP0 | — | hecha | `0ef0f80` |
 | T1.2 | Orden de secciones e IDs | T1.1 | — | hecha | `0ef0f80` |
@@ -727,7 +727,7 @@ Checkpoints con el usuario: **CP0** (decisiones y baseline), **CP2** (contenido 
 | ID | Resolución |
 |---|---|
 | D01 | Marco confirmó que `5493855205726` es su WhatsApp comercial: se mantiene junto al formulario y el email |
-| D02 | Prueba real autorizada y hecha en producción (versión anterior) el 30/11/2026 a las 15:51 UTC: la Action respondió 200 y mostró éxito, así que Resend aceptó el envío. **Falta que Marco confirme la recepción** (asunto “Nueva consulta de proyecto”). Repetir tras publicar |
+| D02 | Prueba real autorizada y hecha en producción (versión anterior) el 30/11/2026 a las 15:51 UTC: la Action respondió 200 y mostró éxito, así que Resend aceptó el envío. Marco confirmó la recepción del email. Repetir con el código nuevo en el preview y tras publicar |
 | D03 | Aprobada la opción conservadora: sin `worksFor` en el JSON-LD; Dam Squad mencionado como trabajo en equipo, sin datos de clientes. `home-copy.test.mjs` impide reintroducirlos |
 | D04 | Fallback: consultorio como “Producto propio · En desarrollo” en Proyectos |
 | D05 | Fallback: `/` EN y `/es/` ES; compartir `/es/` en prospección |
@@ -851,7 +851,7 @@ Presupuesto G5: JS empaquetado 15.1 KB (≤ 15 KB con margen mínimo), CSS 23.1 
 
 ### 16.5 Pendientes para Marco
 
-1. Confirmar que llegó el email de la prueba del 30/11 (D02).
+1. ~~Confirmar que llegó el email de la prueba del 30/11 (D02)~~: confirmado.
 2. ~~Decidir D03~~: aprobada la opción conservadora.
 3. ~~Confirmar las afirmaciones de Marfen~~: aprobadas y protegidas por `home-copy.test.mjs`.
 4. Revisar la ubicación de “ES/EN” después del botón “Contacto” y el rol del header oculto por debajo de 1100 px.
@@ -1019,7 +1019,7 @@ Ejecutados sobre el código final, Node 24.14.0:
 Rama local `preview-consulting-v1` creada desde el `HEAD` final de `main`, sin push. Para publicar el preview: `git push origin preview-consulting-v1` (Vercel crea un deployment de preview si la integración con Git está activa para ramas). No pushear `main` hasta aprobar el preview.
 
 Riesgos pendientes:
-1. Confirmación de la recepción del email de prueba del 30/11 (D02) y de un envío real con el código nuevo en el preview. **Bloquea producción.**
+1. Envío real con el código nuevo desde el preview y confirmación de su recepción. **Bloquea producción.** (La prueba del 30/11 con la versión anterior llegó correctamente.)
 2. Variables `RESEND_API_KEY` y `RESEND_FROM_EMAIL` en el entorno **Preview** de Vercel: se resuelven en el build, así que sin ellas el formulario del preview siempre falla.
 3. `checkOrigin` detrás del proxy de Vercel: verificar en el preview que un POST con origen ajeno da 403 y uno legítimo da 200.
 4. Regla de rate limiting del WAF (§17.3), recomendada antes de producción.
