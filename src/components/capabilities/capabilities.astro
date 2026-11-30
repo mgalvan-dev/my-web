@@ -39,9 +39,9 @@ const { dictionary } = Astro.props;
                         data-analytics-event="service_cta_click"
                         data-analytics-placement="service_card"
                         data-analytics-service-id={item.id}
+                        aria-label={`${item.cta}: ${item.title}`}
                     >
                         {item.cta}
-                        <span class="visually-hidden">: {item.title}</span>
                     </a>
                 </article>
             ))

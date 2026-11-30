@@ -129,10 +129,8 @@ test("service cards offer a contextual inquiry that preselects the service", asy
   const services = await read("src/components/capabilities/capabilities.astro");
   assert.match(services, /dictionary\.items\.map/);
   assert.match(services, /href="#contact"\s+data-service=\{item\.id\}/);
-  assert.match(services, /<span class="visually-hidden">: \{item\.title\}<\/span>/);
+  assert.match(services, /aria-label=\{`\$\{item\.cta\}: \$\{item\.title\}`\}/);
   assert.match(services, /class=\{styles\.section_cta\}\s+href="#contact"/);
-  const layout = await read("src/layouts/Layout.astro");
-  assert.match(layout, /\.visually-hidden\s*\{/);
 });
 
 test("projects link Marfen to the products section instead of repeating it", async () => {

@@ -1,0 +1,229 @@
+import assert from "node:assert/strict";
+import { after, before, describe, test } from "node:test";
+import { chromium } from "playwright";
+
+import { startDevServer } from "./server.mjs";
+
+const es = {
+  name: "Ingresá tu nombre (entre 2 y 100 caracteres).",
+  message: "Contame un poco más (entre 10 y 2000 caracteres).",
+  success: "Recibí tu consulta. Gracias por contarme sobre tu proyecto.",
+  error: "No se pudo enviar tu consulta. Intentá nuevamente.",
+};
+const lead = {
+  name: "Ada Lovelace",
+  email: "ada@example.com",
+  company: "Acme",
+  message: "Necesito automatizar la carga de pedidos de mis clientes.",
+};
+
+let server;
+let browser;
+
+before(async () => {
+  server = await startDevServer();
+  browser = await chromium.launch();
+});
+
+after(async () => {
+  await browser?.close();
+  await server?.stop();
+});
+
+const openPage = async (path, { width = 1280, height = 900 } = {}) => {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
+  await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
+  await context.addInitScript(() => {
+    window.__analytics = [];
+    window.va = (...call) => window.__analytics.push(call);
+    window.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (link && (link.protocol === "mailto:" || link.target === "_blank")) event.preventDefault();
+    });
+  });
+  const page = await context.newPage();
+  const actionRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/_actions/contact")) actionRequests.push(request);
+  });
+  await page.goto(server.baseUrl + path, { waitUntil: "networkidle" });
+  return { page, context, actionRequests };
+};
+
+const analyticsEvents = (page) =>
+  page.evaluate(() =>
+    window.__analytics
+      .filter(([type]) => type === "event")
+      .map(([, event]) => ({ name: event.name, data: event.data })),
+  );
+
+const fillLead = async (page, overrides = {}) => {
+  const values = { ...lead, ...overrides };
+  await page.fill("#name", values.name);
+  await page.fill("#email", values.email);
+  await page.fill("#company", values.company);
+  await page.fill("#message", values.message);
+};
+
+describe("navigation", () => {
+  test("sections follow the specification and every navigation link resolves", async () => {
+    const { page, context } = await openPage("/es/");
+    const sections = await page.$$eval("main section[id]", (elements) => elements.map(({ id }) => id));
+    assert.deepEqual(sections, ["outcomes", "services", "projects", "products", "process", "about", "faq", "contact"]);
+    const targets = await page.$$eval('header a[href^="#"], footer a[href^="#"]', (links) =>
+      links.map((link) => [link.getAttribute("href"), Boolean(document.getElementById(link.hash.slice(1)))]),
+    );
+    assert.ok(targets.length >= 10);
+    for (const [href, exists] of targets) assert.ok(exists, href);
+    assert.equal(await page.locator("h1").count(), 1);
+    await context.close();
+  });
+
+  test("hero calls to action lead to contact and services", async () => {
+    const { page, context } = await openPage("/");
+    await page.locator("#main section").first().getByRole("link", { name: "Let's talk about your project" }).click();
+    assert.equal(new URL(page.url()).hash, "#contact");
+    await page.getByRole("link", { name: "Explore services" }).click();
+    assert.equal(new URL(page.url()).hash, "#services");
+    await context.close();
+  });
+
+  test("switching language keeps the current section", async () => {
+    const { page, context } = await openPage("/");
+    await page.locator('header a[href="#about"]').click();
+    await page.locator("header a[data-language-switch]").click();
+    await page.waitForURL(/\/es\/#about$/);
+    assert.equal(await page.locator("html").getAttribute("lang"), "es");
+
+    await page.goto(`${server.baseUrl}/es/`);
+    await page.locator("footer a[data-language-switch]").click();
+    await page.waitForURL(`${server.baseUrl}/`);
+    await context.close();
+  });
+
+  test("the mobile menu opens and closes after choosing a section", async () => {
+    const { page, context } = await openPage("/es/", { width: 375, height: 800 });
+    const menu = page.locator("[data-navigation-menu]");
+    assert.equal(await menu.evaluate((element) => element.open), false);
+    await page.locator("[data-navigation-menu] summary").click();
+    assert.equal(await menu.evaluate((element) => element.open), true);
+    await page.locator('[data-navigation-links] a[href="#services"]').click();
+    assert.equal(await menu.evaluate((element) => element.open), false);
+    assert.equal(new URL(page.url()).hash, "#services");
+    await context.close();
+  });
+});
+
+describe("contact form", () => {
+  test("client validation explains each invalid field without sending", async () => {
+    const { page, context, actionRequests } = await openPage("/es/");
+    await page.getByRole("button", { name: "Enviar consulta" }).click();
+    assert.equal(await page.locator("#name-error").textContent(), es.name);
+    assert.equal(await page.locator("#name").getAttribute("aria-invalid"), "true");
+    assert.equal(await page.locator("#name").getAttribute("aria-describedby"), "name-error");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "name");
+
+    await fillLead(page, { message: "corto" });
+    await page.getByRole("button", { name: "Enviar consulta" }).click();
+    assert.equal(await page.locator("#name-error").textContent(), "");
+    assert.equal(await page.locator("#message-error").textContent(), es.message);
+    assert.equal(actionRequests.length, 0);
+    await context.close();
+  });
+
+  test("a service call to action preselects the service", async () => {
+    const { page, context } = await openPage("/es/");
+    await page.getByRole("link", { name: "Consultar por este servicio: Automatización e integraciones" }).click();
+    assert.equal(new URL(page.url()).hash, "#contact");
+    assert.equal(await page.locator("#service").inputValue(), "automation");
+    await context.close();
+  });
+
+  test("a delivery failure keeps the values and offers an alternative channel", async () => {
+    const { page, context, actionRequests } = await openPage("/es/");
+    await fillLead(page);
+    await page.selectOption("#service", "web");
+    const submissionId = await page.locator("[data-submission-id]").inputValue();
+    await page.getByRole("button", { name: "Enviar consulta" }).dblclick();
+    const error = page.locator("[data-form-error]");
+    await error.waitFor({ state: "visible" });
+
+    assert.equal(actionRequests.length, 1);
+    assert.match(await error.textContent(), new RegExp(es.error.replace(".", "\\.")));
+    assert.equal(await error.locator('a[href^="mailto:"]').count(), 1);
+    assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-form-error")), true);
+    assert.equal(await page.locator("#name").inputValue(), lead.name);
+    assert.equal(await page.locator("#message").inputValue(), lead.message);
+    assert.equal(await page.locator("[data-submission-id]").inputValue(), submissionId);
+    assert.equal(await page.getByRole("button", { name: "Enviar consulta" }).isEnabled(), true);
+    assert.equal(await page.locator("[data-form-success]").isHidden(), true);
+
+    const events = await analyticsEvents(page);
+    assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), [
+      { name: "contact_submit_error", data: { locale: "es" } },
+    ]);
+    await context.close();
+  });
+
+  test("an accepted submission confirms receipt, resets the form and renews the submission id", async () => {
+    const { page, context, actionRequests } = await openPage("/es/");
+    await fillLead(page);
+    await page.selectOption("#service", "ai");
+    const submissionId = await page.locator("[data-submission-id]").inputValue();
+    await page.locator("#website").evaluate((input) => {
+      input.value = "automated-check";
+    });
+    await page.getByRole("button", { name: "Enviar consulta" }).click();
+    const success = page.locator("[data-form-success]");
+    await success.waitFor({ state: "visible" });
+
+    assert.equal(actionRequests.length, 1);
+    assert.equal(await success.textContent(), es.success);
+    assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-form-success")), true);
+    assert.equal(await page.locator("#name").inputValue(), "");
+    assert.notEqual(await page.locator("[data-submission-id]").inputValue(), submissionId);
+
+    const events = await analyticsEvents(page);
+    assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), [
+      { name: "contact_submit_success", data: { locale: "es", service_id: "ai" } },
+    ]);
+    await context.close();
+  });
+
+  test("cross-origin form posts to the Action are rejected", async () => {
+    const response = await fetch(`${server.baseUrl}/_actions/contact/`, {
+      method: "POST",
+      headers: { Origin: "https://attacker.example", "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ ...lead, locale: "es" }),
+    });
+    assert.equal(response.status, 403);
+  });
+});
+
+describe("analytics", () => {
+  test("clicks send the approved events and never include personal data", async () => {
+    const { page, context } = await openPage("/es/");
+    await page.getByRole("link", { name: "Hablemos de tu proyecto" }).first().click();
+    await page.getByRole("link", { name: "Consultar por este servicio: Sitios web y landing pages" }).click();
+    await page.getByRole("link", { name: "Conocer Marfen" }).click();
+    await page.getByRole("link", { name: "Escribirme por WhatsApp" }).click();
+    await page.locator('footer a[href^="mailto:"]').click();
+    await fillLead(page);
+    await page.locator("[data-navigation-links] a[href='#projects']").click();
+
+    const events = await analyticsEvents(page);
+    assert.deepEqual(
+      events.map(({ name, data }) => [name, data]),
+      [
+        ["contact_cta_click", { locale: "es", placement: "hero" }],
+        ["service_cta_click", { locale: "es", placement: "service_card", service_id: "web" }],
+        ["product_click", { locale: "es", placement: "products" }],
+        ["external_contact_click", { locale: "es", placement: "contact", channel: "whatsapp" }],
+        ["external_contact_click", { locale: "es", placement: "footer", channel: "email" }],
+      ],
+    );
+    const serialized = JSON.stringify(events);
+    for (const value of Object.values(lead)) assert.ok(!serialized.includes(value), value);
+    await context.close();
+  });
+});
