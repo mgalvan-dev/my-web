@@ -121,7 +121,7 @@ test("approach, founder and FAQ keep the approved content and four useful object
       copy.approachTitle,
       copy.approachIntro,
       copy.founderTitle,
-      copy.founderBody,
+      ...copy.founderBody,
       copy.faqTitle,
       ...copy.steps.flat(),
       ...copy.questions.flat(),
@@ -192,6 +192,8 @@ test("the approved studio assets exist and are non-empty", async () => {
     "public/studio/marfen-pos.webp",
     "public/studio/marfen-inventory.webp",
     "public/studio/marfen-mobile.webp",
+    ...["pos", "inventory", "report"].flatMap((name) => [720, 1440].map((width) => `public/studio/marfen-${name}-${width}.webp`)),
+    "public/studio/marfen-mobile-390.webp",
   ]) {
     assert.equal(await exists(path), true, path);
     const minimum = path.endsWith(".svg") ? 200 : 1024;

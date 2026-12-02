@@ -2,6 +2,7 @@
 import "@fontsource/geist-sans/400.css";
 import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-sans/700.css";
+import "../styles/motion.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import AnalyticsEvents from "../components/analytics/analytics-events.astro";
@@ -42,6 +43,12 @@ const {
 }: Props = Astro.props;
 
 const { title, description, ogImageAlt } = metadata;
+const stagingBuild = process.env.VERCEL_ENV === "preview";
+const robotsContent = stagingBuild
+    ? "noindex, nofollow, noarchive"
+    : noindex
+      ? "noindex, follow"
+      : "index, follow, max-image-preview:large";
 
 const canonicalURL = new URL(canonicalPath, SITE_URL).href;
 const ogImageURL = new URL(ogImage, SITE_URL).href;
@@ -113,13 +120,15 @@ const structuredData = {
         <meta name="author" content="Marco Galván" />
         <meta
             name="robots"
-            content={
-                noindex
-                    ? "noindex, follow"
-                    : "index, follow, max-image-preview:large"
-            }
+            content={robotsContent}
         />
         <meta name="theme-color" content="#f6f4ee" />
+        <script is:inline>
+            document.documentElement.classList.add("js");
+            setTimeout(function () {
+                if (!document.documentElement.hasAttribute("data-motion")) document.documentElement.classList.add("rev-all");
+            }, 4000);
+        </script>
 
         <link rel="canonical" href={canonicalURL} />
 

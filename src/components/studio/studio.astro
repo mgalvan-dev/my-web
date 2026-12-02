@@ -1,44 +1,195 @@
 ---
+import "../../styles/arcos.css";
 import type { Dictionary, Locale } from "../../models/dictionary.model";
 import ContactCta from "../contact-cta/contact-cta.astro";
-import styles from "./studio.module.css";
+import ServiceGraphics from "./service-graphics.astro";
+import Split from "./split.astro";
+import HeroArches from "./hero-arches.astro";
 
 interface Props { dictionary: Dictionary; lang: Locale }
 const { dictionary: d, lang } = Astro.props;
 const es = lang === "es";
 const t = es ? {
-  role: "Estudio de software", work: "Trabajo", services: "Servicios", studio: "Estudio", contact: "Contacto", talk: "Hablemos", eyebrow: "Estudio de software · Argentina", title: "Construimos software para hacer crecer negocios.", description: "Diseñamos y desarrollamos productos digitales, plataformas web y soluciones tecnológicas para empresas.", primary: "Hablemos de tu proyecto", secondary: "Conocé nuestro trabajo", workTitle: "Nuestro trabajo.", workIntro: "Ideas que toman forma en productos digitales, pensados para necesidades concretas.", product: "Producto propio · En producción", productDescription: "Ventas, stock, caja y reportes reunidos en un sistema para el trabajo diario de un comercio.", case: "Ver caso de estudio", visit: "Visitar marfen.com.ar", synthetic: "Capturas del entorno de demostración con datos sintéticos.", serviceTitle: "Soluciones para lo que sigue.", serviceIntro: "Cuatro formas de abordar los desafíos digitales de tu empresa, con una mirada puesta en el negocio.", consult: "Consultar", continuity: "Las soluciones también necesitan continuidad.", maintenance: "Mantenimiento, infraestructura y evolución con alcance y condiciones acordados.", approach: "Nuestro enfoque", approachTitle: "Primero entendemos. Después construimos.", approachIntro: "Partimos del problema, evaluamos las opciones y construimos con un alcance acordado.", steps: [["Entender", "Conocemos tu contexto, tus procesos y tus objetivos."], ["Definir", "Evaluamos alternativas y acordamos alcance y entregables."], ["Construir", "Desarrollamos con revisiones acordadas."], ["Evolucionar", "Entregamos y acordamos el acompañamiento necesario."]], behind: "Detrás del estudio", founderTitle: "Ingeniería con mirada de producto.", founderBody: "mgalvan.dev es un estudio dirigido por Marco Galván. Su trabajo combina ingeniería de software, arquitectura y desarrollo de productos para abordar problemas de negocio.", faq: "Preguntas frecuentes", faqTitle: "Las preguntas importan.", questions: [["¿Necesito desarrollar todo desde cero?", "No necesariamente. Primero evaluamos si una herramienta existente o una integración puede resolver la necesidad."], ["¿Cómo se define el alcance?", "Conversamos sobre el problema, evaluamos alternativas y acordamos los entregables antes de comenzar."], ["¿Quién es dueño del software?", "La propuesta establece los derechos sobre los entregables, el código y los componentes de terceros o reutilizables."], ["¿Ofrecen mantenimiento?", "Sí. Podemos acordar soporte y evolución con alcance y condiciones definidos."]], nav: "Navegación principal", langLabel: "Switch to English", rights: "Todos los derechos reservados.", imageAlt: ["Punto de venta de Marfen", "Inventario de Marfen", "Reportes de Marfen"], aiPrinciple: "No recomendamos IA cuando una solución convencional es más adecuada."
+  role: "Estudio de software", work: "Trabajo", services: "Servicios", studio: "Estudio", contact: "Contacto", talk: "Hablemos", menu: "Menú", eyebrow: "Estudio de software · Argentina", title: "Construimos software para hacer crecer negocios.", description: "Diseñamos y desarrollamos productos digitales, plataformas web y soluciones tecnológicas para empresas.", primary: "Hablemos de tu proyecto", secondary: "Conocé nuestro trabajo", workTitle: "Nuestro trabajo.", workIntro: "Ideas que toman forma en productos digitales, pensados para necesidades concretas.", product: "Producto propio · En producción", productDescription: "Ventas, stock, caja y reportes reunidos en un sistema para el trabajo diario de un comercio.", case: "Ver caso de estudio", visit: "Visitar marfen.com.ar", synthetic: "Capturas del entorno de demostración con datos sintéticos.", syntheticNote: "Las cifras no son resultados de clientes.", lensTag: "Detalle · datos de demostración", skipToServices: "Continuar a servicios", stepsLabel: "Capturas de Marfen", marfenSteps: [["Venta", "Armá la venta y avanzá al cobro."], ["Inventario", "Existencias actuales y movimientos de stock."], ["Reportes", "Ventas, costos y resultados del período."]], serviceTitle: "Soluciones para lo que sigue.", serviceIntro: "Cuatro formas de abordar los desafíos digitales de tu empresa, con una mirada puesta en el negocio.", consult: "Consultar", continuity: "Las soluciones también necesitan continuidad.", maintenance: "Mantenimiento, infraestructura y evolución con alcance y condiciones acordados.", approach: "Nuestro enfoque", approachTitle: "Primero entendemos. Después construimos.", approachIntro: "Partimos del problema, evaluamos las opciones y construimos con un alcance acordado.", steps: [["Entender", "Conocemos tu contexto, tus procesos y tus objetivos."], ["Definir", "Evaluamos alternativas y acordamos alcance y entregables."], ["Construir", "Desarrollamos con revisiones acordadas."], ["Evolucionar", "Entregamos y acordamos el acompañamiento necesario."]], behind: "Detrás del estudio", founderTitle: "Ingeniería con mirada de producto.", founderBody: ["Soy Marco Galván, fundador de mgalvan.dev. Combino ingeniería de software, arquitectura y desarrollo de producto para construir soluciones que tengan sentido para las empresas y las personas que las utilizan.", "Creo en entender bien los problemas, construir con criterio y desarrollar software pensado para evolucionar."], faqTitle: "Las preguntas importan.", questions: [["¿Necesito desarrollar todo desde cero?", "No necesariamente. Primero evaluamos si una herramienta existente o una integración puede resolver la necesidad."], ["¿Cómo se define el alcance?", "Conversamos sobre el problema, evaluamos alternativas y acordamos los entregables antes de comenzar."], ["¿Quién es dueño del software?", "La propuesta establece los derechos sobre los entregables, el código y los componentes de terceros o reutilizables."], ["¿Ofrecen mantenimiento?", "Sí. Podemos acordar soporte y evolución con alcance y condiciones definidos."]], nav: "Navegación principal", langLabel: "Switch to English", rights: "Todos los derechos reservados.", connect: "Conectemos", imageAlt: ["Punto de venta de Marfen", "Inventario de Marfen", "Reportes de Marfen"], mobileAlt: "Marfen en el móvil", aiPrinciple: "No recomendamos IA cuando una solución convencional es más adecuada."
 } : {
-  role: "Software Studio", work: "Work", services: "Services", studio: "Studio", contact: "Contact", talk: "Let's talk", eyebrow: "Software Studio · Argentina", title: "We build software that moves businesses forward.", description: "We design and develop digital products, web platforms, and technology solutions for businesses.", primary: "Let's talk about your project", secondary: "Explore our work", workTitle: "Our work.", workIntro: "Ideas shaped into digital products for specific needs.", product: "Our product · Live", productDescription: "Sales, inventory, cash management and reports together in a system for everyday retail operations.", case: "View case study", visit: "Visit marfen.com.ar", synthetic: "Screenshots from a demonstration environment with synthetic data.", serviceTitle: "Solutions for what's next.", serviceIntro: "Four ways to address your company's digital challenges, with a focus on the business.", consult: "Discuss", continuity: "Solutions need continuity too.", maintenance: "Maintenance, infrastructure and ongoing improvements under agreed terms.", approach: "Our approach", approachTitle: "Understand first. Build with purpose.", approachIntro: "We start with the problem, assess the options and build within an agreed scope.", steps: [["Understand", "We learn about your context, processes and goals."], ["Define", "We assess alternatives and agree on scope and deliverables."], ["Build", "We develop with agreed review points."], ["Evolve", "We deliver and agree on the support you need."]], behind: "Behind the studio", founderTitle: "Engineering with a product perspective.", founderBody: "mgalvan.dev is a studio led by Marco Galván. His work brings together software engineering, architecture and product development to address business problems.", faq: "Frequently asked questions", faqTitle: "Questions matter.", questions: [["Do I need to build everything from scratch?", "Not necessarily. We first consider whether an existing tool or integration can meet the need."], ["How do you define the scope?", "We discuss the problem, assess options and agree on deliverables before work begins."], ["Who owns the software?", "The proposal sets out the rights to deliverables, source code and any third-party or reusable components."], ["Do you offer maintenance?", "Yes. We can agree on ongoing support and improvements with a defined scope and terms."]], nav: "Main navigation", langLabel: "Cambiar a español", rights: "All rights reserved.", imageAlt: ["Marfen point of sale", "Marfen inventory", "Marfen reports"], aiPrinciple: "We do not recommend AI when a conventional solution is more suitable."
+  role: "Software Studio", work: "Work", services: "Services", studio: "Studio", contact: "Contact", talk: "Let's talk", menu: "Menu", eyebrow: "Software Studio · Argentina", title: "We build software that moves businesses forward.", description: "We design and develop digital products, web platforms, and technology solutions for businesses.", primary: "Let's talk about your project", secondary: "Explore our work", workTitle: "Our work.", workIntro: "Ideas shaped into digital products for specific needs.", product: "Our product · Live", productDescription: "Sales, inventory, cash management and reports together in a system for everyday retail operations.", case: "View case study", visit: "Visit marfen.com.ar", synthetic: "Screenshots from a demonstration environment with synthetic data.", syntheticNote: "Figures are not customer results.", lensTag: "Detail · demonstration data", skipToServices: "Continue to services", stepsLabel: "Marfen screenshots", marfenSteps: [["Sales", "Build a sale and move on to payment."], ["Inventory", "Current stock and stock movements."], ["Reports", "Sales, costs and results for the period."]], serviceTitle: "Solutions for what's next.", serviceIntro: "Four ways to address your company's digital challenges, with a focus on the business.", consult: "Discuss", continuity: "Solutions need continuity too.", maintenance: "Maintenance, infrastructure and ongoing improvements under agreed terms.", approach: "Our approach", approachTitle: "Understand first. Build with purpose.", approachIntro: "We start with the problem, assess the options and build within an agreed scope.", steps: [["Understand", "We learn about your context, processes and goals."], ["Define", "We assess alternatives and agree on scope and deliverables."], ["Build", "We develop with agreed review points."], ["Evolve", "We deliver and agree on the support you need."]], behind: "Behind the studio", founderTitle: "Engineering with a product perspective.", founderBody: ["I'm Marco Galván, founder of mgalvan.dev. I combine software engineering, architecture, and product development to build solutions that make sense for the businesses and people who use them.", "I believe in understanding problems thoroughly, building with purpose, and developing software designed to evolve."], faqTitle: "Questions matter.", questions: [["Do I need to build everything from scratch?", "Not necessarily. We first consider whether an existing tool or integration can meet the need."], ["How do you define the scope?", "We discuss the problem, assess options and agree on deliverables before work begins."], ["Who owns the software?", "The proposal sets out the rights to deliverables, source code and any third-party or reusable components."], ["Do you offer maintenance?", "Yes. We can agree on ongoing support and improvements with a defined scope and terms."]], nav: "Main navigation", langLabel: "Cambiar a español", rights: "All rights reserved.", connect: "Connect", imageAlt: ["Marfen point of sale", "Marfen inventory", "Marfen reports"], mobileAlt: "Marfen on a phone", aiPrinciple: "We do not recommend AI when a conventional solution is more suitable."
 };
 const descriptions = es ? ["Sitios, landing pages y plataformas que presentan tu empresa y facilitan el contacto con tus clientes.", "Sistemas y herramientas adaptados a tus procesos para organizar información y acompañar tu operación.", "Conectamos herramientas y automatizamos tareas para reducir el trabajo manual repetitivo.", "Diseñamos e implementamos soluciones de inteligencia artificial para resolver necesidades concretas de tu negocio."] : ["Websites, landing pages and platforms that present your business and make it easier for customers to get in touch.", "Systems and tools designed around your processes to organize information and support your operations.", "We connect tools and automate tasks to reduce repetitive manual work.", "We design and implement AI solutions to address specific business needs."];
 const names = es ? ["Desarrollo web", "Software a medida", "Automatización e integraciones", "Inteligencia artificial aplicada"] : ["Web development", "Custom software", "Automation and integrations", "Applied artificial intelligence"];
-const ids = ["web", "software", "automation", "ai"];
+const ids = ["web", "software", "automation", "ai"] as const;
 const home = es ? "/es/" : "/";
+const caseHref = es ? "/es/trabajos/marfen/" : "/work/marfen/";
+const lensFor = (natural: [number, number], region: [number, number, number]) => {
+  const [width, height] = natural;
+  const [x, y, w] = region;
+  return `--lw:${((width / w) * 100).toFixed(2)}%;--lx:${((-x / width) * 100).toFixed(2)}%;--ly:${((-y / height) * 100).toFixed(2)}%`;
+};
+const shots = [
+  { base: "/studio/marfen-pos", natural: [2880, 1800] as [number, number], region: 880, lens: lensFor([2880, 1800], [2040, 150, 880]) },
+  { base: "/studio/marfen-inventory", natural: [2880, 2114] as [number, number], region: 1100, lens: lensFor([2880, 2114], [560, 540, 1100]) },
+  { base: "/studio/marfen-report", natural: [2880, 1800] as [number, number], region: 1100, lens: lensFor([2880, 1800], [600, 540, 1100]) },
+];
+const shotSizes = "(min-width: 1000px) 62vw, 100vw";
+const srcset = (base: string) => `${base}-720.webp 720w, ${base}-1440.webp 1440w, ${base}.webp 2880w`;
+const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1 ${i * 100 + 88} 68V100Z`).join("");
 ---
-<div class={styles.site}>
-  <a class={styles.skip} href="#main">{d.navigation.skipLink}</a>
-  <header class={`${styles.header} ${styles.shell}`} id="top">
-    <a class={styles.brand} href={home}><span class={styles.mark} aria-hidden="true"></span><span>mgalvan<span class={styles.accent}>.</span>dev<small>{t.role}</small></span></a>
-    <nav class={styles.nav} aria-label={t.nav}><a href="#projects">{t.work}</a><a href="#services">{t.services}</a><a href="#about">{t.studio}</a><a class={styles.navContact} href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="nav">{t.talk} ↗</a><a href={es ? "/" : "/es/"} hreflang={es ? "en" : "es"} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a></nav>
+<div class="ar" data-site>
+  <a class="skip" href="#main">{d.navigation.skipLink}</a>
+  <div class="progress" aria-hidden="true" data-progress></div>
+  <header class="hdr shell" id="top">
+    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
+    <nav aria-label={t.nav}>
+      <details class="menu" open>
+        <summary>{t.menu}</summary>
+        <div class="menu__links">
+          <a href="#projects">{t.work}</a><a href="#services">{t.services}</a><a href="#about">{t.studio}</a><a class="nav-cta" href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="nav">{t.talk} <span aria-hidden="true">↗</span></a><a class="lang" href={es ? "/" : "/es/"} hreflang={es ? "en" : "es"} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a>
+        </div>
+      </details>
+      <script is:inline>if (matchMedia("(max-width: 760px)").matches) document.currentScript.previousElementSibling.removeAttribute("open");</script>
+    </nav>
   </header>
   <main id="main">
-    <section class={`${styles.hero} ${styles.shell}`}>
-      <div><p class={styles.eyebrow}>● &nbsp;{t.eyebrow}</p><h1>{t.title}</h1><div class={styles.heroBottom}><p>{t.description}</p><div class={styles.actions}><a class={styles.button} href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="hero">{t.primary} <span aria-hidden="true">↗</span></a><a href="#projects">{t.secondary} ↓</a></div></div></div>
-      <div class={styles.heroAside} aria-hidden="true"><div class={styles.orbit}><div><span class={styles.orbitMark}></span></div></div><p>IDEA <span>01 — 04</span> PRODUCT</p></div>
-      <div class={styles.heroIndex}><span>STRATEGY / PRODUCT / ENGINEERING</span><span>↓</span></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow" data-hero style="--d:0ms"><span class="dot" aria-hidden="true"></span><span>{t.eyebrow}</span></p>
+          <h1 id="hero-title"><Split text={t.title} /></h1>
+          <div class="hero__row" data-hero style="--d:650ms">
+            <p>{t.description}</p>
+            <div class="actions">
+              <a class="btn" href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="hero">{t.primary} <span aria-hidden="true">↗</span></a>
+              <a class="lnk" href="#projects">{t.secondary} <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="spans" aria-hidden="true" data-spans>
+          <div class="sp sp--a" data-depth="0.5"><div class="span span--a" style="--d:250ms"><i class="mk"></i></div></div>
+          <div class="sp sp--b" data-depth="1.2"><div class="span span--b" style="--d:420ms"><HeroArches /></div></div>
+          <div class="sp sp--c" data-depth="0.8"><div class="span span--c" style="--d:590ms"></div></div>
+        </div>
+      </div>
     </section>
-    <section class={styles.work} id="projects"><div class={styles.shell}><div class={styles.topline}><p>01 / {t.work}</p><span>PRODUCT / 01</span></div><div class={styles.sectionHeading}><h2>{t.workTitle}</h2><p>{t.workIntro}</p></div><article id="products" class={styles.project}><div class={styles.projectMeta}>{t.product}</div><div class={styles.projectLayout}><div><h3>Marfen<span class={styles.lightAccent}>.</span></h3><p>{t.productDescription}</p><div class={styles.projectLinks}><a href={es ? "/es/trabajos/marfen/" : "/work/marfen/"}>{t.case} ↗</a><a href="https://marfen.com.ar/">{t.visit} ↗</a></div></div><div><div class={styles.productImages}><img src="/studio/marfen-report.webp" alt={t.imageAlt[2]} width="2880" height="1800" loading="lazy" /><div><img src="/studio/marfen-pos.webp" alt={t.imageAlt[0]} width="2880" height="1800" loading="lazy" /><img src="/studio/marfen-inventory.webp" alt={t.imageAlt[1]} width="2880" height="2114" loading="lazy" /></div></div><p class={styles.caption}>{t.synthetic}</p></div></div></article></div></section>
-    <section class={`${styles.services} ${styles.shell}`} id="services"><span id="outcomes" aria-hidden="true"></span><div class={styles.topline}><p>02 / {t.services}</p><span>01 — 04</span></div><div class={styles.sectionHeading}><h2>{t.serviceTitle}</h2><p>{t.serviceIntro}</p></div><div class={styles.serviceGrid}>{ids.map((id, i) => <article class={styles.service}><div class={styles.serviceTop}><span>0{i + 1} / {id.toUpperCase()}</span><span class={`${styles.glyph} ${styles[`glyph_${id}`]}`} aria-hidden="true"><i></i><i></i><i></i></span></div><h3>{names[i]}</h3><p>{descriptions[i]}</p><a href="#contact" data-service={id} data-analytics-event="service_cta_click" data-analytics-placement="service_card" data-analytics-service-id={id} aria-label={`${t.consult}: ${names[i]}`}>{t.consult} ↗</a></article>)}</div><div class={styles.serviceFoot}><strong>↗ &nbsp; {t.continuity}</strong><p>{t.maintenance}</p></div><p class={styles.principle}>{t.aiPrinciple}</p></section>
-    <section class={styles.approach} id="process"><div class={styles.shell}><div class={styles.topline}><p>03 / {t.approach}</p></div><div class={styles.sectionHeading}><h2>{t.approachTitle}</h2><p>{t.approachIntro}</p></div><div class={styles.steps}>{t.steps.map(([title, body], i) => <article><span>0{i + 1} ─────────</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
-    <section class={`${styles.founder} ${styles.shell}`} id="about"><div class={styles.photo}><img src="/studio/founder-800.webp" srcset="/studio/founder-400.webp 400w, /studio/founder-800.webp 800w" sizes="(max-width: 700px) 100vw, 430px" width="1122" height="1402" alt="Marco Galván" loading="lazy" /><span>MARCO GALVÁN / FOUNDER</span></div><div><p class={styles.eyebrow}>04 / {t.behind}</p><h2>{t.founderTitle}</h2><p>{t.founderBody}</p><div class={styles.founderName}><strong>Marco Galván</strong><span>Founder &amp; Software Engineer</span></div><div class={styles.socials}><a href="https://www.linkedin.com/in/mgalvan26/">LinkedIn ↗</a><a href="https://github.com/mgalvan-dev">GitHub ↗</a><a href="https://x.com/mgalvan_dev">X ↗</a></div></div></section>
-    <section class={`${styles.faq} ${styles.shell}`} id="faq"><p class={styles.eyebrow}>05 / {t.faq}</p><div class={styles.faqLayout}><h2>{t.faqTitle}</h2><div>{t.questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+
+    <section class="work" id="projects" aria-labelledby="work-title" data-work>
+      <div class="shell work__head">
+        <h2 id="work-title" data-split><Split text={t.workTitle} /></h2>
+        <div class="work__meta" data-reveal>
+          <p>{t.workIntro}</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>{t.product}</span></p>
+        </div>
+      </div>
+      <article id="products" class="work__track" data-track>
+        <div class="shell stage" data-stage>
+          <div class="stage__txt">
+            <h3 data-split data-vt="title"><Split text="Marfen." /></h3>
+            <p class="work__desc" data-reveal>{t.productDescription}</p>
+            <ol class="steps" aria-label={t.stepsLabel}>
+              {t.marfenSteps.map(([title, body], i) => <li><button class="step" type="button" data-step={i} aria-current={i === 0 ? "step" : undefined}><span class="step__n" aria-hidden="true">0{i + 1}</span><span class="step__t">{title}</span><span class="step__c">{body}</span></button></li>)}
+            </ol>
+            <div class="work__links" data-reveal>
+              <a class="lnk lnk--out" href={caseHref}>{t.case} <span aria-hidden="true">↗</span></a>
+              <a class="lnk lnk--out" href="https://marfen.com.ar/">{t.visit} <span aria-hidden="true">↗</span></a>
+              <a class="cta-skip" href="#services">{t.skipToServices} <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="notice">{t.synthetic} {t.syntheticNote}</p>
+          </div>
+          <div class="shots" data-shots data-step="0">
+            <img class="peek" src="/studio/marfen-report-1440.webp" srcset={`/studio/marfen-report-720.webp 720w, /studio/marfen-report-1440.webp 1440w`} sizes={shotSizes} alt="" aria-hidden="true" width="1440" height="900" loading="lazy" decoding="async" />
+            {shots.map((shot, i) => (
+              <figure class={i === 0 ? "shot is-on" : "shot"}>
+                <img src={`${shot.base}-1440.webp`} srcset={srcset(shot.base)} sizes={shotSizes} alt={t.imageAlt[i]} width={shot.natural[0]} height={shot.natural[1]} loading="lazy" decoding="async" data-stage-img data-vt={i === 0 ? "shot" : undefined} />
+                <figcaption>{t.marfenSteps[i][1]}</figcaption>
+              </figure>
+            ))}
+            <figure class="mob"><img src="/studio/marfen-mobile-390.webp" srcset="/studio/marfen-mobile-390.webp 390w, /studio/marfen-mobile.webp 780w" sizes="(min-width: 1000px) 164px, 150px" alt={t.mobileAlt} width="780" height="1688" loading="lazy" decoding="async" data-stage-img /></figure>
+            <div class="lens" aria-hidden="true" data-lens>
+              {shots.map((shot, i) => <span class={i === 0 ? "lens__i is-on" : "lens__i"} style={shot.lens}><img src={`${shot.base}-1440.webp`} srcset={`${shot.base}-1440.webp 1440w, ${shot.base}.webp 2880w`} sizes={`(min-resolution: 1.5dppx) ${Math.round((shot.natural[0] / shot.region) * 520)}px, 1000px`} alt="" width={shot.natural[0]} height={shot.natural[1]} loading="lazy" decoding="async" data-stage-img /></span>)}
+              <span class="lens__tag">{t.lensTag}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="svcs" id="services" aria-labelledby="svc-title">
+      <span id="outcomes" aria-hidden="true"></span>
+      <div class="shell">
+        <div class="sechead">
+          <h2 id="svc-title" data-split><Split text={t.serviceTitle} /></h2>
+          <p data-reveal>{t.serviceIntro}</p>
+        </div>
+        <ul class="svc" data-services>
+          {ids.map((id, i) => (
+            <li class={i === 0 ? "svc__row is-active" : "svc__row"}>
+              <button class="svc__btn" type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`svc-panel-${id}`}><span class="svc__n" aria-hidden="true">0{i + 1}</span><span class="svc__t">{names[i]}</span><span class="svc__a" aria-hidden="true">→</span></button>
+              <div class="svc__d" id={`svc-panel-${id}`}>
+                <ServiceGraphics id={id} />
+                <p>{descriptions[i]}</p>
+                <div class="svc__cta"><a class="lnk lnk--out" href="#contact" data-service={id} data-analytics-event="service_cta_click" data-analytics-placement="service_card" data-analytics-service-id={id} aria-label={`${t.consult}: ${names[i]}`}>{t.consult} <span aria-hidden="true">↗</span></a></div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="svc__note" data-reveal>
+          <strong>{t.continuity}</strong>
+          <div><p>{t.maintenance}</p><p class="principle">{t.aiPrinciple}</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="appr" id="process" aria-labelledby="appr-title">
+      <div class="shell">
+        <div class="sechead">
+          <div><p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>{t.approach}</span></p><h2 id="appr-title" data-split style="margin-top:22px"><Split text={t.approachTitle} /></h2></div>
+          <p data-reveal>{t.approachIntro}</p>
+        </div>
+        <div class="arcade" data-io aria-hidden="true">
+          <svg viewBox="0 0 400 100" preserveAspectRatio="none" focusable="false"><path class="wall" fill-rule="evenodd" d={`M0 100V28H400V100Z${bridgeHoles}`} /><path class="deck" d="M0 28H400" /></svg>
+          <div class="arcade__n">{[1, 2, 3, 4].map((n, i) => <b style={`--i:${i}`}>0{n}</b>)}</div>
+        </div>
+        <div class="steps4" data-io>
+          {t.steps.map(([title, body], i) => <div style={`--i:${i}`}><h3>{title}</h3><p>{body}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="shell who" id="about" aria-labelledby="who-title">
+      <div class="portrait" data-io>
+        <span class="portrait__ring" aria-hidden="true"></span>
+        <div class="portrait__arch"><img src="/studio/founder-800.webp" srcset="/studio/founder-400.webp 400w, /studio/founder-800.webp 800w" sizes="(max-width: 999px) 90vw, 470px" width="1122" height="1402" alt="Marco Galván" loading="lazy" decoding="async" /></div>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>{t.behind}</span></p>
+        <h2 id="who-title" data-split><Split text={t.founderTitle} /></h2>
+        {t.founderBody.map((paragraph) => <p class="who__p" data-reveal>{paragraph}</p>)}
+        <div class="who__name" data-reveal><strong>Marco Galván</strong><span>Founder &amp; Software Engineer</span></div>
+        <div class="socials" data-reveal><a class="lnk lnk--out" href="https://www.linkedin.com/in/mgalvan26/">LinkedIn <span aria-hidden="true">↗</span></a><a class="lnk lnk--out" href="https://github.com/mgalvan-dev">GitHub <span aria-hidden="true">↗</span></a><a class="lnk lnk--out" href="https://x.com/mgalvan_dev">X <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="shell faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{t.faqTitle}</h2>
+      <div class="faq__list">{t.questions.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </section>
+
     <ContactCta dictionary={d.contact} services={d.services.items} lang={lang} />
   </main>
-  <footer class={`${styles.footer} ${styles.shell}`}><div><a class={styles.brand} href={home}><span class={styles.mark} aria-hidden="true"></span><span>mgalvan<span class={styles.accent}>.</span>dev<small>{t.role}</small></span></a><p>Santiago del Estero, Argentina</p></div><nav aria-label={d.footer.navigationLabel}><a href="#projects">{t.work}</a><a href="#services">{t.services}</a><a href="#about">{t.studio}</a><a href="#contact">{t.contact}</a><a href={es ? "/" : "/es/"} hreflang={es ? "en" : "es"} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a></nav><div><a href="mailto:elmacro11@gmail.com" data-analytics-event="external_contact_click" data-analytics-channel="email" data-analytics-placement="footer">Email ↗</a><a href="https://www.linkedin.com/in/mgalvan26/">LinkedIn ↗</a><a href="https://github.com/mgalvan-dev">GitHub ↗</a><a href="https://x.com/mgalvan_dev">X ↗</a></div><p>© mgalvan.dev<br />{t.rights}</p></footer>
+  <footer class="foot" data-io>
+    <div class="shell">
+      <div class="foot__g">
+        <div><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><p style="margin-top:18px">Santiago del Estero, Argentina</p></div>
+        <nav aria-label={d.footer.navigationLabel}><ul><li><a href="#projects">{t.work}</a></li><li><a href="#services">{t.services}</a></li><li><a href="#about">{t.studio}</a></li><li><a href="#contact">{t.contact}</a></li><li><a href={es ? "/" : "/es/"} hreflang={es ? "en" : "es"} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a></li></ul></nav>
+        <div><h3>{t.connect}</h3><ul><li><a href="mailto:elmacro11@gmail.com" data-analytics-event="external_contact_click" data-analytics-channel="email" data-analytics-placement="footer">Email ↗</a></li><li><a href="https://www.linkedin.com/in/mgalvan26/">LinkedIn ↗</a></li><li><a href="https://github.com/mgalvan-dev">GitHub ↗</a></li><li><a href="https://x.com/mgalvan_dev">X ↗</a></li></ul></div>
+        <div><p>© mgalvan.dev<br />{t.rights}</p></div>
+      </div>
+      <span class="foot__w" aria-hidden="true">mgalvan.dev</span>
+    </div>
+  </footer>
 </div>
 
 <script>
+  import "../../scripts/motion";
+
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>("a[data-language-switch]");

@@ -22,9 +22,10 @@ const listFiles = async (directory) => {
 const homeRoutes = { en: "src/pages/index.astro", es: "src/pages/es/index.astro" };
 const caseRoutes = { en: "src/pages/work/marfen/index.astro", es: "src/pages/es/trabajos/marfen/index.astro" };
 const studio = await read("src/components/studio/studio.astro");
-const studioCss = await read("src/components/studio/studio.module.css");
+const arcos = await read("src/styles/arcos.css");
+const motionCss = await read("src/styles/motion.css");
+const motionScript = await read("src/scripts/motion.ts");
 const studioCase = await read("src/components/studio-case/studio-case.astro");
-const studioCaseCss = await read("src/components/studio-case/studio-case.module.css");
 const contact = await read("src/components/contact-cta/contact-cta.astro");
 
 test("both homes render the shared Studio component inside the localized layout", async () => {
@@ -55,7 +56,7 @@ test("the home exposes the historical anchors plus the contact target", () => {
   const about = studio.indexOf('id="about"');
   const contactCta = studio.indexOf("<ContactCta");
   assert.ok(projects > 0 && projects < services && services < about && about < contactCta);
-  assert.match(studio, /<h2>\{t\.workTitle\}<\/h2>/);
+  assert.match(studio, /<h2 id="work-title" data-split><Split text=\{t\.workTitle\} \/><\/h2>/);
 });
 
 test("only the hero renders an h1 and the case study keeps one top-level heading", async () => {
@@ -64,8 +65,8 @@ test("only the hero renders an h1 and the case study keeps one top-level heading
   for (const path of [...Object.values(homeRoutes), ...Object.values(caseRoutes)]) {
     assert.doesNotMatch(await read(path), /<h1\b/, path);
   }
-  assert.match(studio, /<h1>\{t\.title\}<\/h1>/);
-  assert.match(studioCase, /<h1>\{content\.title\}/);
+  assert.match(studio, /<h1 id="hero-title"><Split text=\{t\.title\} \/><\/h1>/);
+  assert.match(studioCase, /<h1 data-vt="title"[^>]*>\{content\.title\}/);
 });
 
 test("header and footer navigation keep the institutional order and language switch", () => {
@@ -74,7 +75,7 @@ test("header and footer navigation keep the institutional order and language swi
   assert.match(studio, /href=\{es \? "\/" : "\/es\/"\} hreflang=\{es \? "en" : "es"\} data-language-switch/);
   assert.match(studio, /document\.getElementById\(id\)/);
   assert.match(studio, /link\.hash = id/);
-  assert.match(studio, /<nav aria-label=\{d\.footer\.navigationLabel\}><a href="#projects">\{t\.work\}<\/a><a href="#services">\{t\.services\}<\/a><a href="#about">\{t\.studio\}<\/a><a href="#contact">\{t\.contact\}<\/a>/);
+  assert.match(studio, /<nav aria-label=\{d\.footer\.navigationLabel\}><ul><li><a href="#projects">\{t\.work\}<\/a><\/li><li><a href="#services">\{t\.services\}<\/a><\/li><li><a href="#about">\{t\.studio\}<\/a><\/li><li><a href="#contact">\{t\.contact\}<\/a><\/li>/);
 });
 
 test("the four service cards keep their ids, order and contextual inquiry", () => {
@@ -89,12 +90,17 @@ test("the four service cards keep their ids, order and contextual inquiry", () =
 });
 
 test("Marfen links to the equivalent case page and its official product", () => {
-  assert.match(studio, /href=\{es \? "\/es\/trabajos\/marfen\/" : "\/work\/marfen\/"\}/);
+  assert.match(studio, /const caseHref = es \? "\/es\/trabajos\/marfen\/" : "\/work\/marfen\/"/);
+  assert.match(studio, /href=\{caseHref\}/);
   assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
+  assert.match(studio, /href="#services">\{t\.skipToServices\}/);
   assert.doesNotMatch(studio, /target="_blank"/);
-  for (const path of ["/studio/marfen-report.webp", "/studio/marfen-pos.webp", "/studio/marfen-inventory.webp"]) {
-    assert.match(studio, new RegExp(`src="${path}"[^>]*width="2880"`), path);
+  for (const base of ["/studio/marfen-pos", "/studio/marfen-inventory", "/studio/marfen-report"]) {
+    assert.ok(studio.includes(`base: "${base}"`), base);
   }
+  assert.match(studio, /srcset=\{srcset\(shot\.base\)\} sizes=\{shotSizes\}/);
+  assert.match(studio, /loading="lazy" decoding="async" data-stage-img/);
+  assert.doesNotMatch(studio, /fetchpriority="high"/);
   assert.match(studio, /src="\/studio\/founder-800\.webp" srcset="\/studio\/founder-400\.webp 400w, \/studio\/founder-800\.webp 800w"/);
   assert.match(studio, /width="1122" height="1402"/);
 });
@@ -115,8 +121,8 @@ test("both case routes declare reciprocal asymmetric alternates and the shared c
   assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
   assert.match(studioCase, /href="https:\/\/marfen\.com\.ar\/"/);
-  assert.match(studioCase, /src="\/studio\/marfen-report\.webp"[^>]*fetchpriority="high"/);
-  assert.match(studioCase, /src="\/studio\/marfen-mobile\.webp"[^>]*width="780" height="1688"[^>]*loading="lazy"/);
+  assert.match(studioCase, /src="\/studio\/marfen-pos-1440\.webp"[^>]*fetchpriority="high"/);
+  assert.match(studioCase, /src="\/studio\/marfen-mobile-390\.webp"[^>]*width="780" height="1688"[^>]*loading="lazy"/);
   assert.match(studioCase, /aria-label=\{labels\.experience\}/);
 });
 
@@ -166,23 +172,70 @@ test("the layout declares the studio organization, site, founder and Marfen appl
   assert.match(layout, /<link rel="icon" type="image\/svg\+xml" href="\/studio\/bridge\.svg" \/>/);
 });
 
-test("motion stays CSS-only, reduced-motion aware and never hides content", async () => {
+test("motion is token-driven, reduced-motion aware, passive and never hides content without JavaScript", async () => {
   assert.doesNotMatch(studio, /IntersectionObserver|requestAnimationFrame|setTimeout/);
   assert.doesNotMatch(studioCase, /IntersectionObserver|requestAnimationFrame|setTimeout/);
-  assert.doesNotMatch(studioCss, /animation:|@keyframes/);
-  assert.doesNotMatch(studioCaseCss, /animation:|@keyframes/);
+  assert.match(motionCss, /--ease-out:/);
+  assert.match(motionCss, /--t-hero:/);
+  assert.match(motionCss, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*@view-transition[\s\S]*navigation: auto/);
+  assert.doesNotMatch(arcos, /--ease-out:|--t-hero:/);
+  assert.match(arcos, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(arcos, /@media \(prefers-reduced-motion: no-preference\)/);
+  assert.doesNotMatch(arcos, /(^|\n)\s*\[data-reveal\]\s*\{/);
+  assert.doesNotMatch(arcos, /(^|\n)\s*\.w > span\s*\{[^}]*translateY/);
+  assert.match(arcos, /html:not\(\.js\) \.svc__d/);
+  assert.match(motionScript, /IntersectionObserver/);
+  assert.match(motionScript, /requestAnimationFrame/);
+  assert.match(motionScript, /\{ passive: true, signal \}/);
+  assert.match(motionScript, /AbortController/);
+  assert.doesNotMatch(motionScript, /preventDefault|["']wheel["']|["']touchmove["']|setTimeout/);
+  const layout = await read("src/layouts/Layout.astro");
+  assert.match(layout, /classList\.add\("js"\)/);
+  assert.match(layout, /rev-all/);
+  assert.match(layout, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(await read("src/components/contact-cta/contact-cta.module.css"), /@media \(prefers-reduced-motion: reduce\)/);
-  assert.match(await read("src/layouts/Layout.astro"), /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-test("responsive navigation and grids keep narrow fallbacks and touch targets", () => {
-  assert.match(studioCss, /@media\(max-width:1024px\)/);
-  assert.match(studioCss, /@media\(max-width:700px\)/);
-  assert.match(studioCss, /\.serviceGrid\{grid-template-columns:repeat\(2,1fr\)\}/);
-  assert.match(studioCss, /\.serviceGrid\{grid-template-columns:1fr\}/);
-  assert.match(studioCss, /\.nav\{gap:17px;flex-wrap:wrap;font-size:12px\}/);
-  assert.match(studioCss, /\.nav a,\.footer a:not\(\.brand\)\{display:inline-flex;align-items:center;min-width:44px;min-height:44px\}/);
-  assert.match(studioCss, /\.shell\{width:calc\(100% - 40px\)\}/);
+test("the sticky Marfen chapter keeps native scroll, a short track and an escape to services", () => {
+  const trackRule = arcos.match(/\.stage-on \.work__track \{ height: (\d+)vh; \}/);
+  assert.ok(trackRule, "sticky track height is declared");
+  assert.ok(Number(trackRule[1]) >= 230 && Number(trackRule[1]) <= 260, `track ${trackRule[1]}vh`);
+  assert.match(arcos, /\.stage-on \.stage \{ position: sticky;/);
+  assert.match(studio, /class="cta-skip" href="#services"/);
+  assert.match(motionScript, /syncStage/);
+  assert.match(motionScript, /wide\.matches && !reduce\.matches/);
+  assert.match(motionScript, /image\.loading = "eager"/);
+});
+
+test("responsive navigation and layouts keep narrow fallbacks and touch targets", () => {
+  assert.match(arcos, /@media \(max-width: 999px\)/);
+  assert.match(arcos, /@media \(max-width: 760px\)/);
+  assert.match(arcos, /@media \(max-width: 480px\)/);
+  assert.match(arcos, /\.menu__links a \{[^}]*min-height: 44px/);
+  assert.match(arcos, /\.foot a:not\(\.brand\) \{[^}]*min-height: 44px/);
+  assert.match(studio, /matchMedia\("\(max-width: 760px\)"\)/);
+  assert.match(arcos, /\.svc__btn \{[^}]*min-height: 96px/);
+});
+
+test("the founder copy matches the approved bilingual text", () => {
+  assert.ok(studio.includes("Soy Marco Galván, fundador de mgalvan.dev."));
+  assert.ok(studio.includes("Creo en entender bien los problemas, construir con criterio y desarrollar software pensado para evolucionar."));
+  assert.ok(studio.includes("I'm Marco Galván, founder of mgalvan.dev."));
+  assert.ok(studio.includes("I believe in understanding problems thoroughly, building with purpose, and developing software designed to evolve."));
+});
+
+test("staging is noindexed through the host header and the preview build, production stays indexable", async () => {
+  const vercelConfig = await readJson("vercel.json");
+  const staging = vercelConfig.headers.find(({ has }) => has?.some(({ type, value }) => type === "host" && value === "dev.mgalvan.dev"));
+  assert.ok(staging, "host-scoped header rule");
+  assert.equal(staging.source, "/(.*)");
+  assert.deepEqual(staging.headers, [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
+  const production = vercelConfig.headers.filter(({ has }) => !has);
+  assert.deepEqual(production.map(({ source }) => source), ["/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf"]);
+  const layout = await read("src/layouts/Layout.astro");
+  assert.match(layout, /process\.env\.VERCEL_ENV === "preview"/);
+  assert.match(layout, /"noindex, nofollow, noarchive"/);
+  assert.match(layout, /"index, follow, max-image-preview:large"/);
 });
 
 test("no page introduces excluded route families or manual API endpoints", async () => {

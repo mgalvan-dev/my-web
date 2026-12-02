@@ -71,8 +71,10 @@ export const studioCopy = {
       ["Evolucionar", "Entregamos y acordamos el acompañamiento necesario."],
     ],
     founderTitle: "Ingeniería con mirada de producto.",
-    founderBody:
-      "mgalvan.dev es un estudio dirigido por Marco Galván. Su trabajo combina ingeniería de software, arquitectura y desarrollo de productos para abordar problemas de negocio.",
+    founderBody: [
+      "Soy Marco Galván, fundador de mgalvan.dev. Combino ingeniería de software, arquitectura y desarrollo de producto para construir soluciones que tengan sentido para las empresas y las personas que las utilizan.",
+      "Creo en entender bien los problemas, construir con criterio y desarrollar software pensado para evolucionar.",
+    ],
     faqTitle: "Las preguntas importan.",
     questions: [
       ["¿Necesito desarrollar todo desde cero?", "No necesariamente. Primero evaluamos si una herramienta existente o una integración puede resolver la necesidad."],
@@ -126,8 +128,10 @@ export const studioCopy = {
       ["Evolve", "We deliver and agree on the support you need."],
     ],
     founderTitle: "Engineering with a product perspective.",
-    founderBody:
-      "mgalvan.dev is a studio led by Marco Galván. His work brings together software engineering, architecture and product development to address business problems.",
+    founderBody: [
+      "I'm Marco Galván, founder of mgalvan.dev. I combine software engineering, architecture, and product development to build solutions that make sense for the businesses and people who use them.",
+      "I believe in understanding problems thoroughly, building with purpose, and developing software designed to evolve.",
+    ],
     faqTitle: "Questions matter.",
     questions: [
       ["Do I need to build everything from scratch?", "Not necessarily. We first consider whether an existing tool or integration can meet the need."],

@@ -1,0 +1,58 @@
+---
+interface Props { id: "web" | "software" | "automation" | "ai" }
+const { id } = Astro.props;
+const stones = [
+    { d: "M26 126A74 74 0 0 1 37.2 86.8L62.7 102.7A44 44 0 0 0 56 126Z", x: -25, y: -7 },
+    { d: "M40.1 82.5A74 74 0 0 1 72.3 57.4L83.5 85.2A44 44 0 0 0 64.4 100.1Z", x: -16, y: -20 },
+    { d: "M77.1 55.6A74 74 0 0 1 122.9 55.6L113.6 84.2A44 44 0 0 0 86.4 84.2Z", x: 0, y: -26 },
+    { d: "M127.7 57.4A74 74 0 0 1 159.9 82.5L135.6 100.1A44 44 0 0 0 116.5 85.2Z", x: 16, y: -20 },
+    { d: "M162.8 86.8A74 74 0 0 1 174 126L144 126A44 44 0 0 0 137.3 102.7Z", x: 25, y: -7 },
+];
+---
+{id === "web" && (
+    <svg class="svc__g" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+        <path class="sv-s d" pathLength="1" style="--i:0" d="M30 148V76A70 70 0 0 1 170 76V148Z" />
+        <rect class="sv-s d" pathLength="1" style="--i:2" x="62" y="46" width="76" height="12" rx="6" />
+        <path class="sv-s d" pathLength="1" style="--i:3" d="M54 80H116M54 94H146M54 108H98" />
+        <circle class="sv-g blk" style="--i:4" cx="100" cy="34" r="3.5" />
+        <rect class="sv-s press" x="108" y="114" width="44" height="22" rx="11" />
+        <path class="sv-k cursor" d="M150 84V102L154.5 97.5L158.5 106.5L162 104.8L158 96H164.5Z" />
+    </svg>
+)}
+{id === "software" && (
+    <svg class="svc__g" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+        {stones.map((stone, index) => (
+            <path
+                class={index === 2 ? "sv-g vou" : "sv-f vou"}
+                style={`--i:${index};--tx:${stone.x}px;--ty:${stone.y}px`}
+                d={stone.d}
+            />
+        ))}
+        <path class="sv-s d" pathLength="1" style="--i:6" d="M18 126H182" />
+        <path class="sv-m d" pathLength="1" style="--i:7" d="M26 142H174" />
+    </svg>
+)}
+{id === "automation" && (
+    <svg class="svc__g" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+        <g class="fade"><path class="sv-s sv-d march" d="M36 112H164" /></g>
+        <path class="sv-s d" pathLength="1" style="--i:0" d="M36 112A64 64 0 0 1 164 112" />
+        <circle class="sv-g blk" style="--i:2" cx="36" cy="112" r="11" />
+        <circle class="sv-f blk" style="--i:3" cx="100" cy="48" r="11" />
+        <circle class="sv-g blk" style="--i:4" cx="164" cy="112" r="11" />
+        <path class="sv-s d" pathLength="1" style="--i:5" d="M95 48H105M100 43V53" />
+        <circle class="pulse" cx="0" cy="0" r="5" />
+        <circle class="pulse pulse--2" cx="0" cy="0" r="5" />
+    </svg>
+)}
+{id === "ai" && (
+    <svg class="svc__g" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
+        <path class="sv-m d" pathLength="1" style="--i:0" d="M40 148V96A60 60 0 0 1 160 96V148" />
+        <circle class="sv-g blk" style="--i:1" cx="100" cy="42" r="9" />
+        <path class="sv-s d" pathLength="1" style="--i:2" d="M100 51V72M100 72L64 106M100 72L136 106" />
+        <circle class="sv-g blk" style="--i:4" cx="64" cy="116" r="13" />
+        <path class="sv-k d" style="--i:5;fill:none;stroke:#fff;stroke-width:2" pathLength="1" d="M57.5 116L62.5 121L71 111" />
+        <path class="sv-s sv-d march" d="M136 106V120" />
+        <circle class="sv-s sv-d march" cx="136" cy="130" r="13" />
+        <circle class="sv-g blk" style="--i:6" cx="136" cy="130" r="3.5" />
+    </svg>
+)}

@@ -196,3 +196,14 @@ test("no client framework or extra mail dependency is introduced", async () => {
     assert.equal(manifest.dependencies[forbidden], undefined, forbidden);
   }
 });
+
+test("preview deployments validate the form but never reach the mail provider", async () => {
+  const action = await read("src/actions/index.ts");
+  const honeypot = action.indexOf("if (isHoneypotSubmission(input))");
+  const preview = action.indexOf('if (process.env.VERCEL_ENV === "preview")');
+  const apiKey = action.indexOf("import.meta.env.RESEND_API_KEY");
+  const client = action.indexOf("new Resend(");
+  assert.ok(honeypot >= 0 && honeypot < preview && preview < apiKey && apiKey < client);
+  assert.match(action.slice(preview, apiKey), /return \{ ok: true \}/);
+  assert.equal((action.match(/new Resend\(/g) ?? []).length, 1);
+});

@@ -19,6 +19,10 @@ export const server = {
         return { ok: true };
       }
 
+      if (process.env.VERCEL_ENV === "preview") {
+        return { ok: true };
+      }
+
       const apiKey = import.meta.env.RESEND_API_KEY;
       const from = import.meta.env.RESEND_FROM_EMAIL;
 

@@ -212,6 +212,8 @@ describe("contact form", () => {
     for (const route of HOME_ROUTES) {
       const { page, context, actionRequests } = await openPage(route.path);
       for (const id of SERVICE_IDS) {
+        await page.locator(`.svc__btn[aria-controls="svc-panel-${id}"]`).click();
+        assert.equal(await page.locator(`.svc__btn[aria-controls="svc-panel-${id}"]`).getAttribute("aria-expanded"), "true", `${route.lang} ${id} panel`);
         await page.locator(`a[data-service="${id}"]`).click();
         assert.equal(new URL(page.url()).hash, "#contact", `${route.lang} ${id}`);
         assert.equal(await page.locator("#service").inputValue(), id, `${route.lang} ${id}`);

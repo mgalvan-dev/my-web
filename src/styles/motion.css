@@ -1,0 +1,29 @@
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+    --t-micro: 160ms;
+    --t-ui: 320ms;
+    --t-reveal: 900ms;
+    --t-hero: 1100ms;
+    --t-wipe: 1000ms;
+    --stagger: 60ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 420ms;
+        animation-timing-function: var(--ease-out);
+    }
+
+    ::view-transition-group(marfen-title),
+    ::view-transition-group(marfen-shot) {
+        animation-duration: 640ms;
+        animation-timing-function: var(--ease-io);
+    }
+}

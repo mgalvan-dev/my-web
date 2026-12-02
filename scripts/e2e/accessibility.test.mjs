@@ -164,6 +164,10 @@ test("at 200% zoom the navigation stays reachable without horizontal overflow", 
       const { page, context } = await openPage(route.path, width, height);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
 
+      await page.evaluate(() => {
+        const menu = document.querySelector("header details.menu");
+        if (menu) menu.open = true;
+      });
       const links = await page.locator("header nav a").count();
       assert.ok(links >= 4, route.path);
       for (let index = 0; index < links; index += 1) {
