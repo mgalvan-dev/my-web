@@ -1,0 +1,1477 @@
+{
+  "baseUrl": "http://127.0.0.1:4327",
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "report": {
+    "home-en": {
+      "320": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/",
+        "horizontalOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "pageHeight": 8355,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 We build software that moves businesses forward.",
+          "H2 Our work.",
+          "H3 Marfen.",
+          "H2 Solutions for what's next.",
+          "H3 Web development",
+          "H3 Custom software",
+          "H3 Automation and integrations",
+          "H3 Applied artificial intelligence",
+          "H2 Understand first. Build with purpose.",
+          "H3 Understand",
+          "H3 Define",
+          "H3 Build",
+          "H3 Evolve",
+          "H2 Engineering with a product perspective.",
+          "H2 Questions matter.",
+          "H2 Let's build something together."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 320
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio",
+          "A Explore our work ↓",
+          "A View case study ↗",
+          "A Visit marfen.com.ar ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY How do you define the scope?",
+          "SUMMARY Who owns the software?",
+          "SUMMARY Do you offer maintenance?",
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "390": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/",
+        "horizontalOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "pageHeight": 8142,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 We build software that moves businesses forward.",
+          "H2 Our work.",
+          "H3 Marfen.",
+          "H2 Solutions for what's next.",
+          "H3 Web development",
+          "H3 Custom software",
+          "H3 Automation and integrations",
+          "H3 Applied artificial intelligence",
+          "H2 Understand first. Build with purpose.",
+          "H3 Understand",
+          "H3 Define",
+          "H3 Build",
+          "H3 Evolve",
+          "H2 Engineering with a product perspective.",
+          "H2 Questions matter.",
+          "H2 Let's build something together."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 390
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio",
+          "A Explore our work ↓",
+          "A View case study ↗",
+          "A Visit marfen.com.ar ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY How do you define the scope?",
+          "SUMMARY Who owns the software?",
+          "SUMMARY Do you offer maintenance?",
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "768": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/",
+        "horizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "pageHeight": 6273,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 We build software that moves businesses forward.",
+          "H2 Our work.",
+          "H3 Marfen.",
+          "H2 Solutions for what's next.",
+          "H3 Web development",
+          "H3 Custom software",
+          "H3 Automation and integrations",
+          "H3 Applied artificial intelligence",
+          "H2 Understand first. Build with purpose.",
+          "H3 Understand",
+          "H3 Define",
+          "H3 Build",
+          "H3 Evolve",
+          "H2 Engineering with a product perspective.",
+          "H2 Questions matter.",
+          "H2 Let's build something together."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 429
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio",
+          "A Explore our work ↓",
+          "A View case study ↗",
+          "A Visit marfen.com.ar ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY How do you define the scope?",
+          "SUMMARY Who owns the software?",
+          "SUMMARY Do you offer maintenance?",
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1024": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "pageHeight": 6066,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 We build software that moves businesses forward.",
+          "H2 Our work.",
+          "H3 Marfen.",
+          "H2 Solutions for what's next.",
+          "H3 Web development",
+          "H3 Custom software",
+          "H3 Automation and integrations",
+          "H3 Applied artificial intelligence",
+          "H2 Understand first. Build with purpose.",
+          "H3 Understand",
+          "H3 Define",
+          "H3 Build",
+          "H3 Evolve",
+          "H2 Engineering with a product perspective.",
+          "H2 Questions matter.",
+          "H2 Let's build something together."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 429
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio",
+          "A Explore our work ↓",
+          "A View case study ↗",
+          "A Visit marfen.com.ar ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY Do I need to build everything from scrat",
+          "SUMMARY How do you define the scope?",
+          "SUMMARY Who owns the software?",
+          "SUMMARY Do you offer maintenance?",
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1440": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "pageHeight": 5991,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 We build software that moves businesses forward.",
+          "H2 Our work.",
+          "H3 Marfen.",
+          "H2 Solutions for what's next.",
+          "H3 Web development",
+          "H3 Custom software",
+          "H3 Automation and integrations",
+          "H3 Applied artificial intelligence",
+          "H2 Understand first. Build with purpose.",
+          "H3 Understand",
+          "H3 Define",
+          "H3 Build",
+          "H3 Evolve",
+          "H2 Engineering with a product perspective.",
+          "H2 Questions matter.",
+          "H2 Let's build something together."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 429
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio",
+          "A Explore our work ↓",
+          "A View case study ↗",
+          "A Visit marfen.com.ar ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A Discuss ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY Do I need to build everything from scrat",
+          "SUMMARY How do you define the scope?",
+          "SUMMARY Who owns the software?",
+          "SUMMARY Do you offer maintenance?",
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      }
+    },
+    "home-es": {
+      "320": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/",
+        "horizontalOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "pageHeight": 8596,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Construimos software para hacer crecer negocios.",
+          "H2 Nuestro trabajo.",
+          "H3 Marfen.",
+          "H2 Soluciones para lo que sigue.",
+          "H3 Desarrollo web",
+          "H3 Software a medida",
+          "H3 Automatización e integraciones",
+          "H3 Inteligencia artificial aplicada",
+          "H2 Primero entendemos. Después construimos.",
+          "H3 Entender",
+          "H3 Definir",
+          "H3 Construir",
+          "H3 Evolucionar",
+          "H2 Ingeniería con mirada de producto.",
+          "H2 Las preguntas importan.",
+          "H2 Construyamos algo juntos."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 320
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software",
+          "A Conocé nuestro trabajo ↓",
+          "A Ver caso de estudio ↗",
+          "A Visitar marfen.com.ar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY ¿Cómo se define el alcance?",
+          "SUMMARY ¿Quién es dueño del software?",
+          "SUMMARY ¿Ofrecen mantenimiento?",
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "390": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/",
+        "horizontalOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "pageHeight": 8252,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Construimos software para hacer crecer negocios.",
+          "H2 Nuestro trabajo.",
+          "H3 Marfen.",
+          "H2 Soluciones para lo que sigue.",
+          "H3 Desarrollo web",
+          "H3 Software a medida",
+          "H3 Automatización e integraciones",
+          "H3 Inteligencia artificial aplicada",
+          "H2 Primero entendemos. Después construimos.",
+          "H3 Entender",
+          "H3 Definir",
+          "H3 Construir",
+          "H3 Evolucionar",
+          "H2 Ingeniería con mirada de producto.",
+          "H2 Las preguntas importan.",
+          "H2 Construyamos algo juntos."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 390
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software",
+          "A Conocé nuestro trabajo ↓",
+          "A Ver caso de estudio ↗",
+          "A Visitar marfen.com.ar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY ¿Necesito desarrollar todo desde cero?",
+          "SUMMARY ¿Cómo se define el alcance?",
+          "SUMMARY ¿Quién es dueño del software?",
+          "SUMMARY ¿Ofrecen mantenimiento?",
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "768": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/",
+        "horizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "pageHeight": 6352,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Construimos software para hacer crecer negocios.",
+          "H2 Nuestro trabajo.",
+          "H3 Marfen.",
+          "H2 Soluciones para lo que sigue.",
+          "H3 Desarrollo web",
+          "H3 Software a medida",
+          "H3 Automatización e integraciones",
+          "H3 Inteligencia artificial aplicada",
+          "H2 Primero entendemos. Después construimos.",
+          "H3 Entender",
+          "H3 Definir",
+          "H3 Construir",
+          "H3 Evolucionar",
+          "H2 Ingeniería con mirada de producto.",
+          "H2 Las preguntas importan.",
+          "H2 Construyamos algo juntos."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 429
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software",
+          "A Conocé nuestro trabajo ↓",
+          "A Ver caso de estudio ↗",
+          "A Visitar marfen.com.ar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY ¿Necesito desarrollar todo desde cero?",
+          "SUMMARY ¿Cómo se define el alcance?",
+          "SUMMARY ¿Quién es dueño del software?",
+          "SUMMARY ¿Ofrecen mantenimiento?",
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1024": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "pageHeight": 6233,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Construimos software para hacer crecer negocios.",
+          "H2 Nuestro trabajo.",
+          "H3 Marfen.",
+          "H2 Soluciones para lo que sigue.",
+          "H3 Desarrollo web",
+          "H3 Software a medida",
+          "H3 Automatización e integraciones",
+          "H3 Inteligencia artificial aplicada",
+          "H2 Primero entendemos. Después construimos.",
+          "H3 Entender",
+          "H3 Definir",
+          "H3 Construir",
+          "H3 Evolucionar",
+          "H2 Ingeniería con mirada de producto.",
+          "H2 Las preguntas importan.",
+          "H2 Construyamos algo juntos."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 429
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software",
+          "A Conocé nuestro trabajo ↓",
+          "A Ver caso de estudio ↗",
+          "A Visitar marfen.com.ar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY ¿Necesito desarrollar todo desde cero?",
+          "SUMMARY ¿Cómo se define el alcance?",
+          "SUMMARY ¿Quién es dueño del software?",
+          "SUMMARY ¿Ofrecen mantenimiento?",
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1440": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "pageHeight": 6164,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Construimos software para hacer crecer negocios.",
+          "H2 Nuestro trabajo.",
+          "H3 Marfen.",
+          "H2 Soluciones para lo que sigue.",
+          "H3 Desarrollo web",
+          "H3 Software a medida",
+          "H3 Automatización e integraciones",
+          "H3 Inteligencia artificial aplicada",
+          "H2 Primero entendemos. Después construimos.",
+          "H3 Entender",
+          "H3 Definir",
+          "H3 Construir",
+          "H3 Evolucionar",
+          "H2 Ingeniería con mirada de producto.",
+          "H2 Las preguntas importan.",
+          "H2 Construyamos algo juntos."
+        ],
+        "sections": [
+          "(unnamed)",
+          "projects",
+          "services",
+          "process",
+          "about",
+          "faq",
+          "contact"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-report.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/founder-800.webp",
+            "complete": true,
+            "naturalWidth": 429
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software",
+          "A Conocé nuestro trabajo ↓",
+          "A Ver caso de estudio ↗",
+          "A Visitar marfen.com.ar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A Consultar ↗",
+          "A LinkedIn ↗",
+          "A GitHub ↗",
+          "A X ↗",
+          "SUMMARY ¿Necesito desarrollar todo desde cero?",
+          "SUMMARY ¿Cómo se define el alcance?",
+          "SUMMARY ¿Quién es dueño del software?",
+          "SUMMARY ¿Ofrecen mantenimiento?",
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      }
+    },
+    "case-en": {
+      "320": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/work/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "pageHeight": 8676,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 A business needs connected information.",
+          "H2 A tool for everyday work.",
+          "H2 Capabilities",
+          "H3 Point of sale",
+          "H3 Products and inventory",
+          "H3 Cash and payments",
+          "H3 Purchases and suppliers",
+          "H3 Customers and accounts",
+          "H3 Reporting and locations",
+          "H2 From a sale to the bigger picture.",
+          "H2 Decisions behind the product.",
+          "H3 An explicit path for every request",
+          "H3 The organization as an access boundary",
+          "H3 Branches with their own context",
+          "H3 Business rules in a service layer",
+          "H3 Documented technology choices",
+          "H3 Testing across layers",
+          "H2 Have a project in mind?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "390": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/work/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "pageHeight": 7912,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 A business needs connected information.",
+          "H2 A tool for everyday work.",
+          "H2 Capabilities",
+          "H3 Point of sale",
+          "H3 Products and inventory",
+          "H3 Cash and payments",
+          "H3 Purchases and suppliers",
+          "H3 Customers and accounts",
+          "H3 Reporting and locations",
+          "H2 From a sale to the bigger picture.",
+          "H2 Decisions behind the product.",
+          "H3 An explicit path for every request",
+          "H3 The organization as an access boundary",
+          "H3 Branches with their own context",
+          "H3 Business rules in a service layer",
+          "H3 Documented technology choices",
+          "H3 Testing across layers",
+          "H2 Have a project in mind?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "768": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/work/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "pageHeight": 6552,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 A business needs connected information.",
+          "H2 A tool for everyday work.",
+          "H2 Capabilities",
+          "H3 Point of sale",
+          "H3 Products and inventory",
+          "H3 Cash and payments",
+          "H3 Purchases and suppliers",
+          "H3 Customers and accounts",
+          "H3 Reporting and locations",
+          "H2 From a sale to the bigger picture.",
+          "H2 Decisions behind the product.",
+          "H3 An explicit path for every request",
+          "H3 The organization as an access boundary",
+          "H3 Branches with their own context",
+          "H3 Business rules in a service layer",
+          "H3 Documented technology choices",
+          "H3 Testing across layers",
+          "H2 Have a project in mind?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1024": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/work/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "pageHeight": 6399,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 A business needs connected information.",
+          "H2 A tool for everyday work.",
+          "H2 Capabilities",
+          "H3 Point of sale",
+          "H3 Products and inventory",
+          "H3 Cash and payments",
+          "H3 Purchases and suppliers",
+          "H3 Customers and accounts",
+          "H3 Reporting and locations",
+          "H2 From a sale to the bigger picture.",
+          "H2 Decisions behind the product.",
+          "H3 An explicit path for every request",
+          "H3 The organization as an access boundary",
+          "H3 Branches with their own context",
+          "H3 Business rules in a service layer",
+          "H3 Documented technology choices",
+          "H3 Testing across layers",
+          "H2 Have a project in mind?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1440": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/work/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "pageHeight": 7130,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 A business needs connected information.",
+          "H2 A tool for everyday work.",
+          "H2 Capabilities",
+          "H3 Point of sale",
+          "H3 Products and inventory",
+          "H3 Cash and payments",
+          "H3 Purchases and suppliers",
+          "H3 Customers and accounts",
+          "H3 Reporting and locations",
+          "H2 From a sale to the bigger picture.",
+          "H2 Decisions behind the product.",
+          "H3 An explicit path for every request",
+          "H3 The organization as an access boundary",
+          "H3 Branches with their own context",
+          "H3 Business rules in a service layer",
+          "H3 Documented technology choices",
+          "H3 Testing across layers",
+          "H2 Have a project in mind?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devSoftware Studio"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      }
+    },
+    "case-es": {
+      "320": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/trabajos/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "pageHeight": 9123,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 La operación necesita información conectada.",
+          "H2 Una herramienta para el trabajo de todos los días.",
+          "H2 Capacidades",
+          "H3 Punto de venta",
+          "H3 Productos y stock",
+          "H3 Caja y cobros",
+          "H3 Compras y proveedores",
+          "H3 Clientes y cuentas",
+          "H3 Reportes y sucursales",
+          "H2 De la venta a la información.",
+          "H2 Decisiones detrás del producto.",
+          "H3 Un recorrido explícito para cada solicitud",
+          "H3 La organización como límite de acceso",
+          "H3 Sucursales con contexto propio",
+          "H3 Reglas de negocio en una capa de servicios",
+          "H3 Tecnologías documentadas",
+          "H3 Pruebas en distintas capas",
+          "H2 ¿Tenés un proyecto en mente?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "390": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/trabajos/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "pageHeight": 8149,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 La operación necesita información conectada.",
+          "H2 Una herramienta para el trabajo de todos los días.",
+          "H2 Capacidades",
+          "H3 Punto de venta",
+          "H3 Productos y stock",
+          "H3 Caja y cobros",
+          "H3 Compras y proveedores",
+          "H3 Clientes y cuentas",
+          "H3 Reportes y sucursales",
+          "H2 De la venta a la información.",
+          "H2 Decisiones detrás del producto.",
+          "H3 Un recorrido explícito para cada solicitud",
+          "H3 La organización como límite de acceso",
+          "H3 Sucursales con contexto propio",
+          "H3 Reglas de negocio en una capa de servicios",
+          "H3 Tecnologías documentadas",
+          "H3 Pruebas en distintas capas",
+          "H2 ¿Tenés un proyecto en mente?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "768": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/trabajos/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "pageHeight": 6609,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 La operación necesita información conectada.",
+          "H2 Una herramienta para el trabajo de todos los días.",
+          "H2 Capacidades",
+          "H3 Punto de venta",
+          "H3 Productos y stock",
+          "H3 Caja y cobros",
+          "H3 Compras y proveedores",
+          "H3 Clientes y cuentas",
+          "H3 Reportes y sucursales",
+          "H2 De la venta a la información.",
+          "H2 Decisiones detrás del producto.",
+          "H3 Un recorrido explícito para cada solicitud",
+          "H3 La organización como límite de acceso",
+          "H3 Sucursales con contexto propio",
+          "H3 Reglas de negocio en una capa de servicios",
+          "H3 Tecnologías documentadas",
+          "H3 Pruebas en distintas capas",
+          "H2 ¿Tenés un proyecto en mente?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1024": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/trabajos/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "pageHeight": 6690,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 La operación necesita información conectada.",
+          "H2 Una herramienta para el trabajo de todos los días.",
+          "H2 Capacidades",
+          "H3 Punto de venta",
+          "H3 Productos y stock",
+          "H3 Caja y cobros",
+          "H3 Compras y proveedores",
+          "H3 Clientes y cuentas",
+          "H3 Reportes y sucursales",
+          "H2 De la venta a la información.",
+          "H2 Decisiones detrás del producto.",
+          "H3 Un recorrido explícito para cada solicitud",
+          "H3 La organización como límite de acceso",
+          "H3 Sucursales con contexto propio",
+          "H3 Reglas de negocio en una capa de servicios",
+          "H3 Tecnologías documentadas",
+          "H3 Pruebas en distintas capas",
+          "H2 ¿Tenés un proyecto en mente?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      },
+      "1440": {
+        "status": 200,
+        "url": "http://127.0.0.1:4327/es/trabajos/marfen/",
+        "horizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "pageHeight": 7376,
+        "h1Count": 1,
+        "mainCount": 1,
+        "headings": [
+          "H1 Marfen.",
+          "H2 La operación necesita información conectada.",
+          "H2 Una herramienta para el trabajo de todos los días.",
+          "H2 Capacidades",
+          "H3 Punto de venta",
+          "H3 Productos y stock",
+          "H3 Caja y cobros",
+          "H3 Compras y proveedores",
+          "H3 Clientes y cuentas",
+          "H3 Reportes y sucursales",
+          "H2 De la venta a la información.",
+          "H2 Decisiones detrás del producto.",
+          "H3 Un recorrido explícito para cada solicitud",
+          "H3 La organización como límite de acceso",
+          "H3 Sucursales con contexto propio",
+          "H3 Reglas de negocio en una capa de servicios",
+          "H3 Tecnologías documentadas",
+          "H3 Pruebas en distintas capas",
+          "H2 ¿Tenés un proyecto en mente?"
+        ],
+        "sections": [
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)",
+          "(unnamed)"
+        ],
+        "brokenAnchors": [],
+        "lazyImages": [
+          {
+            "src": "/studio/marfen-pos.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-inventory.webp",
+            "complete": true,
+            "naturalWidth": 2880
+          },
+          {
+            "src": "/studio/marfen-mobile.webp",
+            "complete": true,
+            "naturalWidth": 780
+          }
+        ],
+        "unlabeledControls": [],
+        "smallTargets": [
+          "A mgalvan.devEstudio de software"
+        ],
+        "overflowingElements": [],
+        "consoleErrors": []
+      }
+    }
+  },
+  "findings": []
+}

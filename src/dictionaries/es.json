@@ -1,107 +1,107 @@
 {
   "metadata": {
-    "title": "Marco Galván | Consultoría tecnológica y desarrollo de software",
-    "description": "Desarrollo sitios web, automatizo procesos y creo software a medida para empresas. Trabajá directamente conmigo desde el diagnóstico hasta la entrega.",
-    "ogImageAlt": "Marco Galván — Desarrollador de software"
+    "title": "mgalvan.dev | Estudio de software",
+    "description": "Sitios web, automatización de procesos y software a medida para empresas, desde el diagnóstico hasta la entrega.",
+    "ogImageAlt": "mgalvan.dev — Estudio de software"
   },
   "navigation": {
     "services": "Servicios",
-    "projects": "Proyectos",
+    "projects": "Trabajo",
     "products": "Productos",
-    "about": "Sobre mí",
+    "about": "Estudio",
     "contact": "Contacto",
     "languageLabel": "EN, cambiar a inglés",
     "menuLabel": "Menú",
     "skipLink": "Saltar al contenido"
   },
   "hero": {
-    "eyebrow": "Socio tecnológico independiente",
-    "title": "Más oportunidades de negocio. Menos trabajo manual.",
-    "description": "Desarrollo sitios web, automatizo procesos y construyo software a medida para empresas que quieren vender mejor y simplificar sus operaciones.",
+    "eyebrow": "Estudio de software · Argentina",
+    "title": "Construimos software para hacer crecer negocios.",
+    "description": "Diseñamos y desarrollamos productos digitales, plataformas web y soluciones tecnológicas para empresas.",
     "primaryCta": "Hablemos de tu proyecto",
-    "secondaryCta": "Explorar servicios",
-    "trust": "Trato directo, soluciones a medida y acompañamiento desde el diagnóstico hasta la entrega."
+    "secondaryCta": "Conocé nuestro trabajo",
+    "trust": "Partimos del problema, evaluamos las opciones y construimos con un alcance acordado."
   },
   "outcomes": {
-    "title": "Tecnología al servicio de tu negocio",
+    "title": "Cómo trabajamos",
     "items": [
       {
-        "title": "Vender mejor",
-        "description": "Presentá tu oferta con claridad y facilitá el contacto de potenciales clientes."
+        "title": "Entender primero",
+        "description": "Partimos del problema, el contexto y los objetivos antes de proponer una solución."
       },
       {
-        "title": "Ahorrar tiempo",
-        "description": "Reducí tareas manuales y conectá herramientas que hoy funcionan por separado."
+        "title": "Definir el alcance",
+        "description": "Evaluamos alternativas y acordamos alcance y entregables antes de construir."
       },
       {
-        "title": "Operar mejor",
-        "description": "Organizá información y procesos con herramientas adaptadas a tu operación."
+        "title": "Acompañar la evolución",
+        "description": "La continuidad se acuerda con alcance y condiciones definidos."
       }
     ]
   },
   "services": {
-    "title": "Soluciones para las necesidades de tu empresa",
+    "title": "Soluciones para lo que sigue.",
     "labels": {
-      "signal": "Situación habitual",
-      "example": "Ejemplo"
+      "signal": "Cuándo aplica",
+      "example": "Enfoque"
     },
     "items": [
       {
         "id": "web",
-        "title": "Sitios web y landing pages",
-        "description": "Presentá tu negocio con claridad y facilitá que potenciales clientes se pongan en contacto.",
-        "signal": "Tu negocio depende de las redes sociales para mostrar su oferta.",
-        "example": "Landing comercial",
+        "title": "Desarrollo web",
+        "description": "Sitios, landing pages y plataformas que presentan tu empresa y facilitan el contacto con tus clientes.",
+        "signal": "Tu empresa necesita presentar su oferta y facilitar el contacto.",
+        "example": "Sitio institucional o landing page.",
         "cta": "Consultar por este servicio"
       },
       {
         "id": "automation",
         "title": "Automatización e integraciones",
-        "description": "Conectá tus herramientas y reducí las tareas manuales que ocupan tiempo de tu equipo.",
-        "signal": "Tu equipo copia datos entre herramientas.",
-        "example": "Integración de APIs",
+        "description": "Conectamos herramientas y automatizamos tareas para reducir el trabajo manual repetitivo.",
+        "signal": "Tu equipo repite tareas manuales entre herramientas.",
+        "example": "Integración de sistemas y flujos.",
         "cta": "Consultar por este servicio"
       },
       {
         "id": "software",
         "title": "Software a medida",
-        "description": "Construí sistemas de gestión, portales y herramientas internas adaptados a tus procesos.",
-        "signal": "Las planillas ya no alcanzan para organizar tus procesos.",
-        "example": "Portal de clientes",
+        "description": "Sistemas y herramientas adaptados a tus procesos para organizar información y acompañar tu operación.",
+        "signal": "Tus procesos necesitan una herramienta construida a medida.",
+        "example": "Sistema de gestión o portal.",
         "cta": "Consultar por este servicio"
       },
       {
         "id": "ai",
         "title": "Inteligencia artificial aplicada",
-        "description": "Incorporá asistentes y flujos inteligentes cuando aporten valor real a tu operación.",
-        "signal": "Procesás muchas consultas o documentos manualmente.",
-        "example": "Clasificación de documentos",
+        "description": "Diseñamos e implementamos soluciones de inteligencia artificial para resolver necesidades concretas de tu negocio.",
+        "signal": "Hay una necesidad concreta que puede resolverse con IA.",
+        "example": "Asistente o clasificación de información.",
         "cta": "Consultar por este servicio"
       },
       {
         "id": "maintenance",
         "title": "Mantenimiento y evolución",
-        "description": "Mantené tus soluciones actualizadas y acompañá nuevas necesidades con soporte acordado.",
-        "signal": "Necesitás mantener y evolucionar tus sistemas.",
-        "example": "Actualizaciones y mejoras",
+        "description": "Mantenimiento, infraestructura y evolución con alcance y condiciones acordados.",
+        "signal": "Tu solución necesita continuidad.",
+        "example": "Soporte y mejoras acordadas.",
         "cta": "Consultar por este servicio"
       }
     ],
     "cta": "Consultar por un proyecto"
   },
   "projects": {
-    "title": "Experiencia aplicada a problemas reales",
-    "intro": "Diseño y desarrollo soluciones de software con foco en su uso real, desde la definición del problema hasta la implementación.",
+    "title": "Nuestro trabajo.",
+    "intro": "Ideas que toman forma en productos digitales, pensados para necesidades concretas.",
     "featuredProduct": {
       "name": "Marfen",
       "context": "own-product",
       "status": "live",
-      "label": "Ver Marfen en Productos"
+      "label": "Ver caso de estudio"
     },
     "labels": {
       "contexts": {
         "own-product": "Producto propio",
-        "dam-squad": "Trabajo en el equipo de Dam Squad",
+        "dam-squad": "Trabajo anterior",
         "professional-experience": "Experiencia profesional"
       },
       "statuses": {
@@ -109,97 +109,57 @@
         "in-development": "En desarrollo"
       }
     },
-    "items": [
-      {
-        "name": "Desarrollo de producto en Dam Squad",
-        "category": "Producto e integraciones",
-        "context": "dam-squad",
-        "title": "Desarrollo de software dentro de un equipo",
-        "description": "Como parte del equipo de Dam Squad, participo en aplicaciones móviles, servicios backend, herramientas internas, integraciones y automatizaciones.",
-        "role": "Contribución a decisiones de producto, arquitectura, desarrollo e integración de sistemas dentro del equipo.",
-        "tags": [
-          "React Native",
-          "Next.js",
-          "Payload CMS"
-        ]
-      },
-      {
-        "name": "Helmcode Cloud Products",
-        "category": "Productos cloud",
-        "context": "professional-experience",
-        "title": "Infraestructura y herramientas para desarrollo",
-        "description": "En Helmcode participé en Andulia, HelmCloud y Coderun, productos y servicios relacionados con infraestructura, despliegue de contenedores y herramientas para equipos de desarrollo.",
-        "role": "Participación en arquitectura, desarrollo full-stack y evolución de producto como miembro del equipo.",
-        "tags": [
-          "React",
-          "Next.js",
-          "IA",
-          "AWS",
-          "Kubernetes",
-          "SaaS"
-        ]
-      },
-      {
-        "name": "Gestión de consultorios",
-        "category": "Software para consultorios",
-        "context": "own-product",
-        "status": "in-development",
-        "title": "Un nuevo producto en construcción",
-        "description": "Estoy desarrollando un sistema de gestión para consultorios. Todavía no tiene lanzamiento comercial.",
-        "role": "Diseño de producto, arquitectura y desarrollo.",
-        "tags": []
-      }
-    ]
+    "items": []
   },
   "products": {
-    "title": "Productos que construyo y evoluciono",
+    "title": "Nuestro trabajo.",
     "marfen": {
       "eyebrow": "Producto propio · En producción",
       "title": "Marfen",
       "body": [
-        "Software de gestión para comercios que centraliza ventas, stock y caja.",
-        "Me ocupo del diseño, la arquitectura, el desarrollo y su evolución a partir del uso cotidiano."
+        "Ventas, stock, caja y reportes reunidos en un sistema para el trabajo diario de un comercio.",
+        "Diseñado y desarrollado por mgalvan.dev."
       ],
       "proof": [
-        "Diseño de producto",
-        "Arquitectura y desarrollo",
-        "Mantenimiento",
-        "Iteración con usuarios"
+        "Ventas",
+        "Stock",
+        "Caja",
+        "Reportes"
       ],
-      "cta": "Conocer Marfen",
+      "cta": "Ver caso de estudio",
       "url": "https://marfen.com.ar/"
     }
   },
   "process": {
-    "title": "Del problema a una solución concreta",
+    "title": "Primero entendemos. Después construimos.",
     "steps": [
       {
         "number": "01",
-        "title": "Entendemos tu negocio",
-        "description": "Conversamos sobre tus procesos, problemas y objetivos."
+        "title": "Entender",
+        "description": "Conocemos tu contexto, tus procesos y tus objetivos."
       },
       {
         "number": "02",
-        "title": "Encontramos la solución adecuada",
-        "description": "Evalúo integrar herramientas existentes, automatizar o desarrollar software; defino alcance, inversión y criterios de aceptación."
+        "title": "Definir",
+        "description": "Evaluamos alternativas y acordamos alcance y entregables."
       },
       {
         "number": "03",
-        "title": "Construimos e implementamos",
-        "description": "Trabajo directamente con vos, con alcance y revisiones acordadas."
+        "title": "Construir",
+        "description": "Desarrollamos con revisiones acordadas."
       },
       {
         "number": "04",
-        "title": "Evolucionamos la solución",
-        "description": "Entrego la solución y documentación; podemos acordar mantenimiento continuo."
+        "title": "Evolucionar",
+        "description": "Entregamos y acordamos el acompañamiento necesario."
       }
     ]
   },
   "about": {
-    "title": "Sobre mí",
+    "title": "Detrás del estudio",
     "paragraphs": [
-      "Soy Marco Galván, desarrollador de software y creador de productos. Trabajo de manera independiente con empresas para entender sus necesidades y construir soluciones tecnológicas que tengan sentido para su negocio.",
-      "Vas a tratar directamente conmigo durante el diagnóstico, la implementación y la entrega."
+      "mgalvan.dev es un estudio dirigido por Marco Galván.",
+      "Su trabajo combina ingeniería de software, arquitectura y desarrollo de productos para abordar problemas de negocio."
     ],
     "primaryCta": "Hablemos de tu proyecto",
     "linkedinLabel": "Ver LinkedIn"
@@ -208,33 +168,29 @@
     "title": "Preguntas frecuentes",
     "items": [
       {
-        "question": "¿Cuánto cuesta un proyecto?",
-        "answer": "Depende del alcance y la complejidad. Después de conocer tu necesidad, preparo una propuesta con inversión y entregables definidos."
-      },
-      {
-        "question": "¿Cuánto demora?",
-        "answer": "Defino el cronograma según el alcance, las dependencias y mi disponibilidad, antes de comenzar."
-      },
-      {
         "question": "¿Necesito desarrollar todo desde cero?",
-        "answer": "No. Primero evalúo si una herramienta existente o una integración puede resolver el problema."
+        "answer": "No necesariamente. Primero evaluamos si una herramienta existente o una integración puede resolver la necesidad."
       },
       {
-        "question": "¿De quién es el software?",
+        "question": "¿Cómo se define el alcance?",
+        "answer": "Conversamos sobre el problema, evaluamos alternativas y acordamos los entregables antes de comenzar."
+      },
+      {
+        "question": "¿Quién es dueño del software?",
         "answer": "La propuesta establece los derechos sobre los entregables, el código y los componentes de terceros o reutilizables."
       },
       {
-        "question": "¿Ofrecés mantenimiento?",
-        "answer": "Sí, podemos acordar soporte y evolución con alcance y condiciones definidos."
+        "question": "¿Ofrecen mantenimiento?",
+        "answer": "Sí. Podemos acordar soporte y evolución con alcance y condiciones definidos."
       }
     ]
   },
   "contact": {
-    "title": "Hablemos de tu negocio",
-    "text": "Contame qué necesitás resolver. Podemos conversar sobre tu situación y evaluar qué solución tiene sentido para tu empresa.",
-    "emailLabel": "Enviar un email",
-    "whatsappLabel": "Escribirme por WhatsApp",
-    "whatsappMessage": "Hola Marco, me gustaría conversar sobre un proyecto.",
+    "title": "Construyamos algo juntos.",
+    "text": "Contanos sobre tu negocio y tu proyecto. Evaluaremos qué solución tiene sentido para vos.",
+    "emailLabel": "Enviar un correo",
+    "whatsappLabel": "Escribir por WhatsApp",
+    "whatsappMessage": "Hola, me gustaría conversar sobre un proyecto.",
     "form": {
       "nameLabel": "Nombre",
       "emailLabel": "Correo electrónico",
@@ -244,12 +200,12 @@
       "optionalSuffix": "(opcional)",
       "serviceEmptyOption": "Sin especificar",
       "unsureOption": "Otro / todavía no lo sé",
-      "privacyNotice": "Uso estos datos solo para responder tu consulta. El mensaje me llega por email a través de Resend, un servicio de envío de correos.",
+      "privacyNotice": "Usamos tus datos para responder tu consulta. El mensaje se envía mediante Resend.",
       "submitLabel": "Enviar consulta",
       "sendingLabel": "Enviando consulta…",
-      "successMessage": "Recibí tu consulta. Gracias por contarme sobre tu proyecto.",
+      "successMessage": "Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.",
       "errorMessage": "No se pudo enviar tu consulta. Intentá nuevamente.",
-      "errorAlternative": "También podés escribirme a {email}.",
+      "errorAlternative": "También podés escribirnos a {email}.",
       "validation": {
         "name": "Ingresá tu nombre (entre 2 y 100 caracteres).",
         "email": "Ingresá un correo electrónico válido.",
@@ -260,8 +216,8 @@
     }
   },
   "footer": {
-    "title": "Marco Galván",
-    "role": "Desarrollador de software y creador de productos",
+    "title": "mgalvan.dev",
+    "role": "Estudio de software",
     "emailLabel": "Email",
     "copyright": "Todos los derechos reservados.",
     "navigationLabel": "Navegación del pie de página"

@@ -11,18 +11,10 @@ const HOME_PAGES = {
   "/": {
     file: "index.html",
     lang: "en",
-    title: "Marco Galván | Independent Software Consulting",
+    title: "mgalvan.dev | Software Studio",
     description:
-      "I build websites, automate workflows, and develop custom software for businesses, working directly with you from discovery through delivery.",
-    ogImageAlt: "Marco Galván — Software Developer",
-    role: "Software developer & product builder",
-    knowsAbout: [
-      "Websites and landing pages",
-      "Automation and integrations",
-      "Custom software",
-      "Applied artificial intelligence",
-      "Maintenance and evolution",
-    ],
+      "Websites, workflow automation and custom software for businesses, from discovery through delivery.",
+    ogImageAlt: "mgalvan.dev — software studio",
     canonical: `${SITE_ORIGIN}/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -33,18 +25,10 @@ const HOME_PAGES = {
   "/es/": {
     file: "es/index.html",
     lang: "es",
-    title: "Marco Galván | Consultoría tecnológica y desarrollo de software",
+    title: "mgalvan.dev | Estudio de software",
     description:
-      "Desarrollo sitios web, automatizo procesos y creo software a medida para empresas. Trabajá directamente conmigo desde el diagnóstico hasta la entrega.",
-    ogImageAlt: "Marco Galván — Desarrollador de software",
-    role: "Desarrollador de software y creador de productos",
-    knowsAbout: [
-      "Sitios web y landing pages",
-      "Automatización e integraciones",
-      "Software a medida",
-      "Inteligencia artificial aplicada",
-      "Mantenimiento y evolución",
-    ],
+      "Sitios web, automatización de procesos y software a medida para empresas, desde el diagnóstico hasta la entrega.",
+    ogImageAlt: "mgalvan.dev — estudio de software",
     canonical: `${SITE_ORIGIN}/es/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -54,10 +38,42 @@ const HOME_PAGES = {
   },
 };
 
+const CASE_PAGES = {
+  "/work/marfen/": {
+    file: "work/marfen/index.html",
+    lang: "en",
+    title: "Marfen — case study | mgalvan.dev",
+    description:
+      "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of an own product: capabilities, experience and documented architecture.",
+    ogImageAlt: "mgalvan.dev — software studio",
+    canonical: `${SITE_ORIGIN}/work/marfen/`,
+    alternates: {
+      en: `${SITE_ORIGIN}/work/marfen/`,
+      es: `${SITE_ORIGIN}/es/trabajos/marfen/`,
+      "x-default": `${SITE_ORIGIN}/work/marfen/`,
+    },
+  },
+  "/es/trabajos/marfen/": {
+    file: "es/trabajos/marfen/index.html",
+    lang: "es",
+    title: "Marfen — caso de estudio | mgalvan.dev",
+    description:
+      "Marfen reúne ventas, stock, caja y reportes para comercios. Caso de estudio de un producto propio: capacidades, experiencia y arquitectura documentada.",
+    ogImageAlt: "mgalvan.dev — estudio de software",
+    canonical: `${SITE_ORIGIN}/es/trabajos/marfen/`,
+    alternates: {
+      en: `${SITE_ORIGIN}/work/marfen/`,
+      es: `${SITE_ORIGIN}/es/trabajos/marfen/`,
+      "x-default": `${SITE_ORIGIN}/work/marfen/`,
+    },
+  },
+};
+
 const CV_PAGES = {
   "/cv/en/": {
     file: "cv/en/index.html",
     lang: "en",
+    ogType: "profile",
     title: "Marco Antonio Galván Fernandez — Software Developer",
     description:
       "Software Developer with nearly five years of experience building web, mobile and SaaS products for startups, agencies and businesses. Experienced across product engineering, software architecture and the full development lifecycle, delivering software that solves real business problems.",
@@ -71,6 +87,7 @@ const CV_PAGES = {
   "/cv/es/": {
     file: "cv/es/index.html",
     lang: "es",
+    ogType: "profile",
     title: "Marco Galván — CV de Desarrollador de Software",
     description:
       "CV en español de Marco Galván, Desarrollador de Software con experiencia construyendo productos web, móviles, SaaS y soluciones con inteligencia artificial.",
@@ -85,6 +102,7 @@ const CV_PAGES = {
 
 const REQUIRED_ROUTES = new Set([
   ...Object.keys(HOME_PAGES),
+  ...Object.keys(CASE_PAGES),
   ...Object.keys(CV_PAGES),
 ]);
 const failures = [];
@@ -198,13 +216,14 @@ async function listFiles(directory) {
 }
 
 async function hasRequiredPages(staticRoot) {
-  for (const page of [...Object.values(HOME_PAGES), ...Object.values(CV_PAGES)]) {
+  const pages = [...Object.values(HOME_PAGES), ...Object.values(CASE_PAGES), ...Object.values(CV_PAGES)];
+  for (const page of pages) {
     if (!(await isFile(join(staticRoot, page.file)))) return false;
   }
   return true;
 }
 
-async function verifyPage(staticRoot, route, page, { home = false } = {}) {
+async function verifyPage(staticRoot, route, page, { indexable = false, structured = false } = {}) {
   const path = join(staticRoot, page.file);
   const html = await readText(path, `${route} artifact`);
   if (html === null) return;
@@ -225,7 +244,7 @@ async function verifyPage(staticRoot, route, page, { home = false } = {}) {
     getMeta(html, "property", "og:description") === page.description,
     `${route}: og:description does not match the page description`,
   );
-  check(getMeta(html, "property", "og:type") === "profile", `${route}: og:type is not profile`);
+  check(getMeta(html, "property", "og:type") === (page.ogType ?? "website"), `${route}: og:type is incorrect`);
   check(getMeta(html, "property", "og:url") === page.canonical, `${route}: og:url is incorrect`);
   failures.push(...socialMetadataFailures(html, route));
   check(getMeta(html, "name", "twitter:title") === page.title, `${route}: twitter:title is incorrect`);
@@ -262,7 +281,13 @@ async function verifyPage(staticRoot, route, page, { home = false } = {}) {
     `${route}: manual /api/contact reference found in static HTML`,
   );
 
-  if (!home) return;
+  if (!indexable) {
+    check(
+      getMeta(html, "name", "robots")?.startsWith("noindex") === true,
+      `${route}: noindex robots metadata is missing`,
+    );
+    return;
+  }
 
   check(
     getMeta(html, "property", "og:image:alt") === page.ogImageAlt,
@@ -282,6 +307,8 @@ async function verifyPage(staticRoot, route, page, { home = false } = {}) {
     `${route}: alternate Open Graph locale is missing`,
   );
 
+  if (!structured) return;
+
   const jsonLdScripts = [
     ...html.matchAll(
       /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
@@ -298,17 +325,32 @@ async function verifyPage(staticRoot, route, page, { home = false } = {}) {
     return;
   }
 
-  check(structuredData?.["@type"] === "ProfilePage", `${route}: JSON-LD is not a ProfilePage`);
-  check(structuredData?.url === page.canonical, `${route}: ProfilePage URL is incorrect`);
-  check(structuredData?.inLanguage === page.lang, `${route}: ProfilePage language is incorrect`);
-  check(structuredData?.mainEntity?.["@type"] === "Person", `${route}: JSON-LD Person entity is missing`);
-  check(structuredData?.mainEntity?.jobTitle === page.role, `${route}: JSON-LD role is not localized`);
-  check(structuredData?.headline === `Marco Galván | ${page.role}`, `${route}: JSON-LD headline is incorrect`);
+  const graph = Array.isArray(structuredData?.["@graph"]) ? structuredData["@graph"] : [];
+  const findType = (type) => graph.find((node) => node?.["@type"] === type);
+  const organization = findType("Organization");
+  const website = findType("WebSite");
+  const person = findType("Person");
+  const application = findType("SoftwareApplication");
+
+  check(structuredData?.["@type"] !== "ProfilePage", `${route}: JSON-LD must not be a ProfilePage`);
+  check(organization !== undefined, `${route}: JSON-LD Organization entity is missing`);
+  check(website !== undefined, `${route}: JSON-LD WebSite entity is missing`);
+  check(person !== undefined, `${route}: JSON-LD Person entity is missing`);
+  check(application !== undefined, `${route}: JSON-LD SoftwareApplication entity is missing`);
+  check(organization?.name === "mgalvan.dev", `${route}: Organization name is incorrect`);
   check(
-    JSON.stringify(structuredData?.mainEntity?.knowsAbout) === JSON.stringify(page.knowsAbout),
-    `${route}: JSON-LD knowsAbout does not list the localized services`,
+    website?.publisher?.["@id"] === `${SITE_ORIGIN}/#organization`,
+    `${route}: WebSite publisher must reference the Organization`,
   );
-  check(structuredData?.mainEntity?.worksFor === undefined, `${route}: JSON-LD must not declare an employer`);
+  check(
+    person?.jobTitle === "Founder & Software Engineer",
+    `${route}: JSON-LD jobTitle must stay stable`,
+  );
+  check(
+    application?.creator?.["@id"] === `${SITE_ORIGIN}/#organization`,
+    `${route}: SoftwareApplication creator must reference the Organization`,
+  );
+  check(person?.worksFor === undefined, `${route}: JSON-LD must not declare an employer`);
 
   const jsonLdTypes = new Set();
   const visit = (value) => {
@@ -322,7 +364,7 @@ async function verifyPage(staticRoot, route, page, { home = false } = {}) {
     for (const child of Object.values(value)) visit(child);
   };
   visit(structuredData);
-  for (const forbiddenType of ["Service", "Offer", "Review", "FAQPage"]) {
+  for (const forbiddenType of ["Service", "Offer", "Review", "FAQPage", "ProfilePage"]) {
     check(!jsonLdTypes.has(forbiddenType), `${route}: out-of-scope ${forbiddenType} JSON-LD found`);
   }
 }
@@ -395,11 +437,14 @@ async function verifySitemapAndRobots(staticRoot) {
   const requiredSitemapUrls = [
     `${SITE_ORIGIN}/`,
     `${SITE_ORIGIN}/es/`,
-    `${SITE_ORIGIN}/cv/en/`,
-    `${SITE_ORIGIN}/cv/es/`,
+    `${SITE_ORIGIN}/work/marfen/`,
+    `${SITE_ORIGIN}/es/trabajos/marfen/`,
   ];
   for (const url of requiredSitemapUrls) {
     check(sitemapUrls.includes(url), `${relative(ROOT, staticRoot)}: sitemap is missing ${url}`);
+  }
+  for (const url of sitemapUrls) {
+    check(!/\/cv\//.test(url), `${relative(ROOT, staticRoot)}: sitemap must exclude ${url}`);
   }
   const allowedSitemapRoutes = new Set(requiredSitemapUrls.map((url) => new URL(url).pathname));
   for (const location of sitemapUrls) {
@@ -575,7 +620,10 @@ async function main() {
   if (staticRoots.length > 0) {
     const primaryRoot = staticRoots.find((path) => path.endsWith(join(".vercel", "output", "static"))) ?? staticRoots[0];
     for (const [route, page] of Object.entries(HOME_PAGES)) {
-      await verifyPage(primaryRoot, route, page, { home: true });
+      await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
+    }
+    for (const [route, page] of Object.entries(CASE_PAGES)) {
+      await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
     for (const [route, page] of Object.entries(CV_PAGES)) {
       await verifyPage(primaryRoot, route, page);

@@ -1,0 +1,19 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import StudioCase from "../../../../components/studio-case/studio-case.astro";
+import { marfenCase } from "../../../../data/marfen-case";
+---
+
+<Layout
+    lang="es"
+    metadata={{ ...marfenCase.es.metadata, ogImageAlt: "Caso de estudio de Marfen, gestión para comercios" }}
+    role="Ingeniero de software"
+    canonicalPath="/es/trabajos/marfen/"
+    alternates={[
+        { lang: "en", href: "/work/marfen/" },
+        { lang: "es", href: "/es/trabajos/marfen/" },
+        { lang: "x-default", href: "/work/marfen/" },
+    ]}
+>
+    <StudioCase lang="es" />
+</Layout>

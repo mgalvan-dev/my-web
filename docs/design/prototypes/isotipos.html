@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mgalvan.dev — Exploración de isotipos</title>
+<style>
+@font-face{font-family:Geist;src:url('../../../node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2')}@font-face{font-family:Geist;src:url('../../../node_modules/@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff2');font-weight:700}
+*{box-sizing:border-box}body{font-family:Geist,system-ui,sans-serif;background:#f6f4ee;color:#191e1b;margin:0}.wrap{width:min(1320px,calc(100% - 80px));margin:auto}.top{padding:36px 0 30px;border-bottom:1px solid #c9d0c7}.eyebrow,.label{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#505951}.top h1{font-size:clamp(36px,4vw,58px);letter-spacing:-.06em;margin:18px 0 8px}.top p{font-size:15px;line-height:1.5;max-width:700px;color:#505951}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:42px 0}.card{border:1px solid #c9d0c7;background:#faf9f5;min-width:0}.intro{padding:26px;border-bottom:1px solid #c9d0c7;min-height:150px}.intro h2{font-size:25px;letter-spacing:-.04em;margin:10px 0}.intro p{font-size:13px;line-height:1.5;color:#505951}.sample{padding:28px 24px;border-bottom:1px solid #c9d0c7}.dark{background:#15231b;color:#f2f5ee;border:0}.dark .label{color:#c5d3c4}.lockup{display:flex;align-items:center;gap:12px;margin:22px 0 29px}.lockup svg{width:42px;height:42px;color:#557c60;flex:none}.mono svg{color:#191e1b}.dark svg{color:#f2f5ee}.wordmark{font-size:23px;font-weight:700;letter-spacing:-.07em;line-height:.95}.wordmark small{display:block;font-size:8px;letter-spacing:.12em;margin-top:7px}.sizes{display:flex;align-items:end;gap:22px}.sizes div{display:grid;justify-items:center;gap:8px}.sizes svg{color:#557c60}.mono .sizes svg{color:#191e1b}.dark .sizes svg{color:#f2f5ee}.sizes span{font-size:10px;color:#505951}.dark .sizes span{color:#c5d3c4}.note{padding:0 0 50px;color:#505951;font-size:13px;line-height:1.6}.defs{position:absolute;width:0;height:0;overflow:hidden}@media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 40px)}.intro{min-height:0}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="monograma" viewBox="0 0 64 64"><path d="M6 52V12h10l16 21 16-21h10v40H46V30L32 48 18 30v22z" fill="currentColor"/></symbol>
+<symbol id="pliegue" viewBox="0 0 64 64"><path d="M9 53V14l23 25L55 14v39" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="bevel" stroke-linecap="square"/></symbol>
+<symbol id="puente" viewBox="0 0 64 64"><path d="M7 53V28C7 18 13 12 22 12c5 0 8 2 10 6 2-4 5-6 10-6 9 0 15 6 15 16v25H45V28c0-4-1-6-4-6s-4 2-4 6v25H27V28c0-4-1-6-4-6s-4 2-4 6v25z" fill="currentColor"/></symbol>
+</svg>
+<main class="wrap"><header class="top"><div class="eyebrow">mgalvan.dev / identidad gráfica</div><h1>Tres formas de una M.</h1><p>Exploraciones vectoriales junto al wordmark aprobado. Cada alternativa se muestra en verde, monocromo oscuro y monocromo claro; los tamaños corresponden a píxeles CSS reales.</p></header><div class="grid" id="grid"></div><p class="note">Exploraciones pendientes de aprobación. Ninguna sustituye todavía la marca del prototipo ni constituye un favicon final; quedan pendientes la revisión de singularidad, legibilidad y reproducción real.</p></main>
+<script>
+const options=[{id:'monograma',name:'01 / Monograma',text:'Una M compacta de trazos sólidos y diagonales rectas.'},{id:'pliegue',name:'02 / Pliegue',text:'Una M geométrica con una unión central que enfatiza el encuentro de sus planos.'},{id:'puente',name:'03 / Puente',text:'Una m minúscula compacta, de arcos continuos inspirados en el ritmo del wordmark.'}];
+const icon=(id,size)=>`<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><use href="#${id}"></use></svg>`;
+const sample=(id,label,cls)=>`<div class="sample ${cls}"><div class="label">${label}</div><div class="lockup">${icon(id,42)}<div class="wordmark">mgalvan.dev<small>ESTUDIO DE SOFTWARE</small></div></div><div class="sizes">${[16,32,64].map(size=>`<div>${icon(id,size)}<span>${size} px</span></div>`).join('')}</div></div>`;
+document.querySelector('#grid').innerHTML=options.map(o=>`<article class="card"><div class="intro"><span class="label">Alternativa</span><h2>${o.name}</h2><p>${o.text}</p></div>${sample(o.id,'Color / verde','')}${sample(o.id,'Monocromo / oscuro','mono')}${sample(o.id,'Monocromo / claro','dark')}</article>`).join('');
+</script>
+</body>
+</html>

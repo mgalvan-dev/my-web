@@ -30,7 +30,7 @@ export const VALIDATION_MESSAGES = Object.freeze({
 });
 
 export const SERVICE_LABELS = Object.freeze({
-  web: Object.freeze({ es: "Sitios web y landing pages", en: "Websites and landing pages" }),
+  web: Object.freeze({ es: "Desarrollo web", en: "Web development" }),
   automation: Object.freeze({ es: "Automatización e integraciones", en: "Automation and integrations" }),
   software: Object.freeze({ es: "Software a medida", en: "Custom software" }),
   ai: Object.freeze({ es: "Inteligencia artificial aplicada", en: "Applied artificial intelligence" }),

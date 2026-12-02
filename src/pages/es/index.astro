@@ -1,19 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/header/header.astro";
-import Hero from "../../components/hero/hero.astro";
-import ProblemSection from "../../components/problem/problem.astro";
-import Capabilities from "../../components/capabilities/capabilities.astro";
-import ProfessionalWork from "../../components/professional-work/professional-work.astro";
-import Featured from "../../components/featured/featured.astro";
-import Process from "../../components/process/process.astro";
-import ExperienceSummary from "../../components/experience-summary/experience-summary.astro";
-import Faq from "../../components/faq/faq.astro";
-import ContactCta from "../../components/contact-cta/contact-cta.astro";
-import Footer from "../../components/footer/footer.astro";
+import Studio from "../../components/studio/studio.astro";
 import dictionaryJson from "../../dictionaries/es.json";
 import type { Dictionary } from "../../models/dictionary.model";
-import styles from "../_index.module.css";
 
 const dictionary = dictionaryJson as Dictionary;
 
@@ -32,24 +21,5 @@ const config = {
 ---
 
 <Layout {...config}>
-    <a href="#main" class="skip-link">{dictionary.navigation.skipLink}</a>
-    <Header lang={config.lang} dictionary={dictionary.navigation} role={dictionary.footer.role} />
-    <main id="main" class={styles.main}>
-        <div class={styles.content_container}>
-            <Hero dictionary={dictionary.hero} />
-            <ProblemSection dictionary={dictionary.outcomes} />
-            <Capabilities dictionary={dictionary.services} />
-            <ProfessionalWork dictionary={dictionary.projects} />
-            <Featured dictionary={dictionary.products} />
-            <Process dictionary={dictionary.process} />
-            <ExperienceSummary dictionary={dictionary.about} />
-            <Faq dictionary={dictionary.faq} />
-            <ContactCta dictionary={dictionary.contact} services={dictionary.services.items} lang={config.lang} />
-        </div>
-    </main>
-    <Footer
-        lang={config.lang}
-        dictionary={dictionary.footer}
-        navigation={dictionary.navigation}
-    />
+    <Studio dictionary={dictionary} lang={config.lang} />
 </Layout>

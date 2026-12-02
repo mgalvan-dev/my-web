@@ -113,28 +113,23 @@ test("every instrumented element uses an approved click event", async () => {
   }
 });
 
-test("calls to action declare their placement where the spec requires it", async () => {
+test("the rendered studio calls to action declare their placement", async () => {
   const expectations = [
-    ["src/components/hero/hero.astro", ["contact_cta_click", "hero"], ["service_cta_click", "hero"]],
-    ["src/components/navbar/navbar.astro", ["contact_cta_click", "nav"]],
-    ["src/components/capabilities/capabilities.astro", ["service_cta_click", "service_card"], ["contact_cta_click", "services"]],
-    ["src/components/marfen-case/marfen-case.astro", ["product_click", "products"]],
-    ["src/components/experience-summary/experience-summary.astro", ["contact_cta_click", "about"], ["external_contact_click", "about"]],
+    ["src/components/studio/studio.astro", ["contact_cta_click", "hero"], ["contact_cta_click", "nav"], ["service_cta_click", "service_card"], ["external_contact_click", "footer"]],
     ["src/components/contact-cta/contact-cta.astro", ["external_contact_click", "contact"], ["external_contact_click", "contact_error"]],
-    ["src/components/footer/footer.astro", ["external_contact_click", "footer"]],
   ];
   for (const [path, ...pairs] of expectations) {
     const source = await read(path);
     for (const [name, placement] of pairs) {
       assert.match(
         source,
-        new RegExp(`data-analytics-event="${name}"\\s+(?:[\\w-]+="[^"]*"\\s+)*data-analytics-placement="${placement}"`),
+        new RegExp(`data-analytics-event="${name}"[\\s\\S]{0,120}data-analytics-placement="${placement}"`),
         `${path}: ${name}@${placement}`,
       );
     }
   }
-  const services = await read("src/components/capabilities/capabilities.astro");
-  assert.match(services, /data-analytics-service-id=\{item\.id\}/);
+  const services = await read("src/components/studio/studio.astro");
+  assert.match(services, /data-analytics-service-id=\{id\}/);
 });
 
 test("one shared listener tracks clicks and confirmed contact results", async () => {

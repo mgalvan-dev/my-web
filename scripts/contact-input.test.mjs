@@ -165,6 +165,6 @@ test("the send request replies to the lead and carries the idempotency key", () 
   assert.equal(payload.from, "Web <web@example.com>");
   assert.deepEqual(payload.to, ["inbox@example.com"]);
   assert.equal(payload.replyTo, "ada@example.com");
-  assert.equal(payload.subject, "Nueva consulta: Sitios web y landing pages");
+  assert.equal(payload.subject, "Nueva consulta: Desarrollo web");
   assert.equal(options.idempotencyKey, buildIdempotencyKey(inquiry));
 });

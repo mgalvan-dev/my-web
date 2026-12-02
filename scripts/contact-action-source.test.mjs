@@ -84,7 +84,11 @@ test("contact secrets stay on the server and no manual endpoint exists", async (
 test("the form exposes the approved fields with labels, limits and requiredness", async () => {
   const source = await read("src/components/contact-cta/contact-cta.astro");
   assert.match(source, /<form\b[^>]*\bid="contact-form"[^>]*\bnovalidate/);
-  assert.doesNotMatch(source, /<form\b[^>]*\b(?:action|method)=/);
+  assert.match(source, /<form\b[^>]*\bmethod="post"[^>]*\bnovalidate/);
+  assert.doesNotMatch(source, /<form\b[^>]*\baction=/);
+  assert.doesNotMatch(source, /<form\b[^>]*\bmethod="get"/);
+  assert.match(source, /<noscript>[\s\S]*?requires JavaScript|necesita JavaScript[\s\S]*?<\/noscript>/);
+  assert.match(source, /#contact-form \{ display: none; \}/);
 
   const expected = {
     name: { required: true, min: "CONTACT_LIMITS.name.min", max: "CONTACT_LIMITS.name.max" },

@@ -1,0 +1,19 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import StudioCase from "../../../components/studio-case/studio-case.astro";
+import { marfenCase } from "../../../data/marfen-case";
+---
+
+<Layout
+    lang="en"
+    metadata={{ ...marfenCase.en.metadata, ogImageAlt: "Marfen retail management case study" }}
+    role="Software engineer"
+    canonicalPath="/work/marfen/"
+    alternates={[
+        { lang: "en", href: "/work/marfen/" },
+        { lang: "es", href: "/es/trabajos/marfen/" },
+        { lang: "x-default", href: "/work/marfen/" },
+    ]}
+>
+    <StudioCase lang="en" />
+</Layout>

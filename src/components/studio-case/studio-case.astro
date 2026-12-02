@@ -1,0 +1,151 @@
+---
+import { marfenCase } from "../../data/marfen-case";
+import styles from "./studio-case.module.css";
+
+interface Props {
+    lang: "en" | "es";
+}
+
+const { lang } = Astro.props;
+const content = marfenCase[lang];
+const es = lang === "es";
+const home = es ? "/es/" : "/";
+const labels = es
+    ? {
+        skip: "Ir al contenido",
+        nav: "Navegación principal",
+        home: "Inicio",
+        language: "Read this case study in English",
+        context: "El contexto",
+        solution: "La solución",
+        experience: "El producto en uso",
+        engineering: "Ingeniería",
+        report: "Reporte de resultados con datos de demostración",
+        pos: "Punto de venta con productos de demostración",
+        inventory: "Consulta de inventario con datos de demostración",
+        mobile: "Vista móvil de Marfen con datos de demostración",
+        reportLabel: "Reportes",
+        posLabel: "Punto de venta",
+        inventoryLabel: "Inventario",
+        mobileLabel: "Vista móvil",
+        contact: "¿Tenés un proyecto en mente?",
+    }
+    : {
+        skip: "Skip to content",
+        nav: "Main navigation",
+        home: "Home",
+        language: "Leer este caso de estudio en español",
+        context: "The context",
+        solution: "The solution",
+        experience: "The product in use",
+        engineering: "Engineering",
+        report: "Results report with demonstration data",
+        pos: "Point of sale with demonstration products",
+        inventory: "Inventory view with demonstration data",
+        mobile: "Mobile view of Marfen with demonstration data",
+        reportLabel: "Reporting",
+        posLabel: "Point of sale",
+        inventoryLabel: "Inventory",
+        mobileLabel: "Mobile view",
+        contact: "Have a project in mind?",
+    };
+---
+
+<div class={styles.site}>
+    <a class={styles.skip} href="#main">{labels.skip}</a>
+    <header class={`${styles.shell} ${styles.header}`}>
+        <a class={styles.brand} href={home} aria-label="mgalvan.dev">
+            <span class={styles.mark} aria-hidden="true"></span>
+            <span>mgalvan<span class={styles.accent}>.</span>dev<small>{es ? "Estudio de software" : "Software Studio"}</small></span>
+        </a>
+        <nav class={styles.nav} aria-label={labels.nav}>
+            <a href={home}>{labels.home}</a>
+            <a href={es ? "/work/marfen/" : "/es/trabajos/marfen/"} hreflang={es ? "en" : "es"} lang={es ? "en" : "es"} aria-label={labels.language}>{es ? "EN" : "ES"}</a>
+            <a class={styles.navContact} href={`${home}#contact`}>{content.contactCta}</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class={`${styles.shell} ${styles.hero}`}>
+            <p class={styles.eyebrow}>{content.eyebrow}</p>
+            <h1>{content.title}<span class={styles.accent}>.</span></h1>
+            <div class={styles.heroText}>
+                <p class={styles.subtitle}>{content.subtitle}</p>
+                <p>{content.introduction}</p>
+            </div>
+            <a class={styles.productLink} href="https://marfen.com.ar/">{content.officialCta} <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class={styles.showcase} aria-label={labels.experience}>
+            <div class={styles.shell}>
+                <div class={styles.imageHeading}><span>{labels.experience}</span><span>Marfen / 01</span></div>
+                <figure>
+                    <img src="/studio/marfen-report.webp" width="2880" height="1800" alt={labels.report} fetchpriority="high" />
+                    <figcaption>{labels.reportLabel}</figcaption>
+                </figure>
+                <p class={styles.notice}>{content.demoNotice}</p>
+            </div>
+        </section>
+
+        <section class={`${styles.shell} ${styles.story}`}>
+            <div><p class={styles.eyebrow}>{labels.context}</p><h2>{content.contextTitle}</h2></div>
+            <div class={styles.prose}>{content.context.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </section>
+        <section class={`${styles.shell} ${styles.story}`}>
+            <div><p class={styles.eyebrow}>{labels.solution}</p><h2>{content.solutionTitle}</h2></div>
+            <div class={styles.prose}>{content.solution.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </section>
+
+        <section class={`${styles.shell} ${styles.capabilities}`}>
+            <p class={styles.eyebrow}>{labels.solution}</p>
+            <h2>{content.featuresTitle}</h2>
+            <div class={styles.featureGrid}>
+                {content.features.map((feature, index) => (
+                    <article>
+                        <span class={styles.number}>{String(index + 1).padStart(2, "0")}</span>
+                        <h3>{feature.title}</h3>
+                        <p>{feature.body}</p>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section class={styles.experience}>
+            <div class={styles.shell}>
+                <div class={styles.storyHeading}>
+                    <div><p class={styles.eyebrow}>{labels.experience}</p><h2>{content.experienceTitle}</h2></div>
+                    <div class={styles.prose}>{content.experience.map((paragraph) => <p>{paragraph}</p>)}</div>
+                </div>
+                <div class={styles.gallery}>
+                    <figure class={styles.wide}><img src="/studio/marfen-pos.webp" width="2880" height="1800" alt={labels.pos} loading="lazy" /><figcaption>{labels.posLabel}</figcaption></figure>
+                    <figure><img src="/studio/marfen-inventory.webp" width="2880" height="2114" alt={labels.inventory} loading="lazy" /><figcaption>{labels.inventoryLabel}</figcaption></figure>
+                    <figure class={styles.mobile}><img src="/studio/marfen-mobile.webp" width="780" height="1688" alt={labels.mobile} loading="lazy" /><figcaption>{labels.mobileLabel}</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class={`${styles.shell} ${styles.engineering}`}>
+            <p class={styles.eyebrow}>{labels.engineering}</p>
+            <h2>{content.engineeringTitle}</h2>
+            <div class={styles.engineeringGrid}>
+                {content.engineering.map((item, index) => (
+                    <article>
+                        <span class={styles.number}>{String(index + 1).padStart(2, "0")}</span>
+                        <div><h3>{item.title}</h3><p>{item.body}</p></div>
+                    </article>
+                ))}
+            </div>
+        </section>
+        <section class={styles.contact}>
+            <div class={styles.shell}>
+                <p class={styles.eyebrow}>mgalvan.dev / {es ? "Estudio de software" : "Software Studio"}</p>
+                <h2>{labels.contact}</h2>
+                <a href={`${home}#contact`}>{content.contactCta} <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+    <footer class={`${styles.shell} ${styles.footer}`}>
+        <a class={styles.brand} href={home}><span class={styles.mark} aria-hidden="true"></span><span>mgalvan<span class={styles.accent}>.</span>dev<small>{es ? "Estudio de software" : "Software Studio"}</small></span></a>
+        <a href={`${home}#projects`}>{content.backCta} <span aria-hidden="true">↗</span></a>
+    </footer>
+</div>

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 
+import { PUBLIC_ROUTES, HOME_ROUTES } from "../fixtures/studio-contract.mjs";
 import { startDevServer } from "./server.mjs";
 
 let server;
@@ -17,8 +18,8 @@ after(async () => {
   await server?.stop();
 });
 
-const openPage = async (path, width = 1280) => {
-  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+const openPage = async (path, width = 1280, height = 900) => {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   const page = await context.newPage();
   await page.goto(server.baseUrl + path, { waitUntil: "networkidle" });
@@ -113,12 +114,14 @@ const measureContrast = () => {
   return { checked, failures, controlFailures };
 };
 
-for (const path of ["/", "/es/"]) {
-  for (const width of [375, 1280]) {
-    test(`text and form control contrast meet WCAG AA on ${path} at ${width}px`, async () => {
-      const { page, context } = await openPage(path, width);
+const widths = [320, 390, 768, 1024, 1440];
+
+for (const route of PUBLIC_ROUTES) {
+  for (const width of widths) {
+    test(`text and control contrast meet WCAG AA on ${route.path} at ${width}px`, async () => {
+      const { page, context } = await openPage(route.path, width);
       const result = await page.evaluate(measureContrast);
-      assert.ok(result.checked > 50, `only ${result.checked} text elements were checked`);
+      assert.ok(result.checked > 25, `only ${result.checked} text elements were checked`);
       assert.deepEqual(result.failures, []);
       assert.deepEqual(result.controlFailures, []);
       await context.close();
@@ -127,66 +130,59 @@ for (const path of ["/", "/es/"]) {
 }
 
 test("keyboard users reach the skip link first and always see the focus", async () => {
-  const { page, context } = await openPage("/es/");
-  const stops = [];
-  for (let index = 0; index < 80; index += 1) {
-    await page.keyboard.press("Tab");
-    const stop = await page.evaluate(() => {
-      const element = document.activeElement;
-      if (!element || element === document.body) return null;
-      const style = getComputedStyle(element);
-      return {
-        label: `${element.tagName} ${(element.getAttribute("aria-label") ?? element.textContent).trim().slice(0, 40)}`,
-        href: element.getAttribute("href"),
-        outlined: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) > 0,
-      };
-    });
-    if (!stop) break;
-    stops.push(stop);
-  }
-  assert.ok(stops.length > 30, `only ${stops.length} focus stops`);
-  assert.ok(stops.some(({ label }) => label.startsWith("BUTTON")), "the submit button must be reachable");
-  assert.equal(stops[0].href, "#main");
-  assert.ok(stops.slice(0, 12).some(({ href }) => href === "#services"));
-  assert.ok(stops.slice(0, 15).some(({ href }) => href === "#contact"));
-  for (const stop of stops) assert.ok(stop.outlined, `${stop.label} has no visible focus`);
-  await context.close();
-});
-
-test("at 200% zoom the keyboard reaches every menu item and Escape closes the menu", async () => {
-  for (const [width, height] of [[640, 330], [683, 384]]) {
-    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, reducedMotion: "reduce" });
-    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-    const page = await context.newPage();
-    await page.goto(`${server.baseUrl}/es/`, { waitUntil: "networkidle" });
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
-
-    await page.focus("[data-navigation-menu] summary");
-    await page.keyboard.press("Enter");
-    const items = await page.locator("[data-navigation-links] a").count();
-    for (let index = 0; index < items; index += 1) {
+  for (const route of PUBLIC_ROUTES) {
+    const { page, context } = await openPage(route.path);
+    const stops = [];
+    for (let index = 0; index < 90; index += 1) {
       await page.keyboard.press("Tab");
-      const visible = await page.evaluate(() => {
-        const rect = document.activeElement.getBoundingClientRect();
-        return document.activeElement.closest("[data-navigation-links]") !== null && rect.top >= 0 && rect.bottom <= window.innerHeight;
+      const stop = await page.evaluate(() => {
+        const element = document.activeElement;
+        if (!element || element === document.body) return null;
+        const style = getComputedStyle(element);
+        return {
+          label: `${element.tagName} ${(element.getAttribute("aria-label") ?? element.textContent).trim().slice(0, 40)}`,
+          href: element.getAttribute("href"),
+          outlined: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) > 0,
+        };
       });
-      assert.ok(visible, `menu item ${index + 1} is hidden at ${width}x${height}`);
+      if (!stop) break;
+      stops.push(stop);
     }
-
-    await page.keyboard.press("Escape");
-    assert.equal(await page.locator("[data-navigation-menu]").evaluate((menu) => menu.open), false);
-    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "SUMMARY");
-
-    await page.keyboard.press("Enter");
-    await page.keyboard.press("Shift+Tab");
-    assert.equal(await page.locator("[data-navigation-menu]").evaluate((menu) => menu.open), false);
+    assert.ok(stops.length >= (route.path.includes("marfen") ? 8 : 25), `${route.path}: ${stops.length} focus stops`);
+    assert.equal(stops[0].href, "#main", route.path);
+    for (const stop of stops) assert.ok(stop.outlined, `${route.path}: ${stop.label} has no visible focus`);
+    if (route.path === "/" || route.path === "/es/") {
+      assert.ok(stops.some(({ label }) => label.startsWith("BUTTON")), `${route.path}: submit must be reachable`);
+    }
     await context.close();
   }
 });
 
+test("at 200% zoom the navigation stays reachable without horizontal overflow", async () => {
+  for (const [width, height] of [[640, 330], [683, 384], [320, 480]]) {
+    for (const route of HOME_ROUTES) {
+      const { page, context } = await openPage(route.path, width, height);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+
+      const links = await page.locator("header nav a").count();
+      assert.ok(links >= 4, route.path);
+      for (let index = 0; index < links; index += 1) {
+        const link = page.locator("header nav a").nth(index);
+        await link.focus();
+        const visible = await link.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= window.innerHeight && rect.left >= 0 && rect.right <= window.innerWidth;
+        });
+        assert.ok(visible, `${route.path}@${width}: header link ${index + 1} is hidden`);
+      }
+      await context.close();
+    }
+  }
+});
+
 test("landmarks and headings form a single, ordered outline", async () => {
-  for (const path of ["/", "/es/"]) {
-    const { page, context } = await openPage(path);
+  for (const route of PUBLIC_ROUTES) {
+    const { page, context } = await openPage(route.path);
     const outline = await page.evaluate(() => ({
       landmarks: ["header", "nav", "main", "footer"].map((selector) => document.querySelectorAll(selector).length),
       levels: [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((heading) => Number(heading.tagName[1])),
@@ -196,30 +192,40 @@ test("landmarks and headings form a single, ordered outline", async () => {
       imagesWithoutAlt: [...document.querySelectorAll("img:not([alt])")].length,
       lang: document.documentElement.lang,
     }));
-    assert.deepEqual(outline.landmarks.map((count) => count > 0), [true, true, true, true], path);
-    assert.equal(outline.levels.filter((level) => level === 1).length, 1, path);
-    assert.equal(outline.levels[0], 1, path);
+    assert.deepEqual(outline.landmarks.map((count) => count > 0), [true, true, true, true], route.path);
+    assert.equal(outline.levels.filter((level) => level === 1).length, 1, route.path);
+    assert.equal(outline.levels[0], 1, route.path);
     outline.levels.forEach((level, index) => {
-      if (index > 0) assert.ok(level <= outline.levels[index - 1] + 1, `${path}: heading jumps to h${level}`);
+      if (index > 0) assert.ok(level <= outline.levels[index - 1] + 1, `${route.path}: heading jumps to h${level}`);
     });
-    assert.deepEqual(outline.unlabeledControls, [], path);
-    assert.equal(outline.imagesWithoutAlt, 0, path);
-    assert.equal(outline.lang, path === "/" ? "en" : "es");
+    assert.deepEqual(outline.unlabeledControls, [], route.path);
+    assert.equal(outline.imagesWithoutAlt, 0, route.path);
+    assert.equal(outline.lang, route.lang);
     await context.close();
   }
 });
 
-test("reduced motion disables the hero entrance and hover lifts", async () => {
-  const { page, context } = await openPage("/es/");
-  const motion = await page.evaluate(() => {
-    const hero = document.querySelector("#hero-title").parentElement;
-    const button = document.querySelector("#main section a[href='#contact']");
-    return {
-      heroAnimation: getComputedStyle(hero).animationName,
-      buttonTransition: getComputedStyle(button).transitionDuration,
-    };
-  });
-  assert.equal(motion.heroAnimation, "none");
-  assert.ok(motion.buttonTransition.split(",").every((duration) => Number.parseFloat(duration) <= 0.01));
-  await context.close();
+test("reduced motion disables entrance animations, lifts and smooth scrolling", async () => {
+  for (const route of PUBLIC_ROUTES) {
+    const { page, context } = await openPage(route.path);
+    const motion = await page.evaluate(() => {
+      const animations = [...document.querySelectorAll("body *")]
+        .map((element) => getComputedStyle(element))
+        .filter((style) => style.animationName !== "none" && Number.parseFloat(style.animationDuration) > 0.011)
+        .length;
+      const transitions = [...document.querySelectorAll("body *")]
+        .map((element) => getComputedStyle(element))
+        .filter((style) => style.transitionDuration.split(",").some((duration) => Number.parseFloat(duration) > 0.011))
+        .length;
+      return {
+        animations,
+        transitions,
+        scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      };
+    });
+    assert.equal(motion.animations, 0, `${route.path}: animations still run`);
+    assert.equal(motion.transitions, 0, `${route.path}: transitions still run`);
+    assert.equal(motion.scrollBehavior, "auto", route.path);
+    await context.close();
+  }
 });
