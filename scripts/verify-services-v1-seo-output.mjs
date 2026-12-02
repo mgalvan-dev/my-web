@@ -11,9 +11,9 @@ const HOME_PAGES = {
   "/": {
     file: "index.html",
     lang: "en",
-    title: "mgalvan.dev | Software Studio",
+    title: "Custom software studio in Argentina | mgalvan.dev",
     description:
-      "Websites, workflow automation and custom software for businesses, from discovery through delivery.",
+      "Software studio based in Santiago del Estero, Argentina. Websites, custom software, automation and integrations, and applied AI for businesses.",
     ogImageAlt: "mgalvan.dev — software studio",
     canonical: `${SITE_ORIGIN}/`,
     alternates: {
@@ -25,9 +25,9 @@ const HOME_PAGES = {
   "/es/": {
     file: "es/index.html",
     lang: "es",
-    title: "mgalvan.dev | Estudio de software",
+    title: "Estudio de software a medida en Argentina | mgalvan.dev",
     description:
-      "Sitios web, automatización de procesos y software a medida para empresas, desde el diagnóstico hasta la entrega.",
+      "Estudio de software en Santiago del Estero, Argentina. Sitios web, software a medida, automatización e integraciones e IA aplicada para empresas.",
     ogImageAlt: "mgalvan.dev — estudio de software",
     canonical: `${SITE_ORIGIN}/es/`,
     alternates: {
@@ -42,7 +42,7 @@ const CASE_PAGES = {
   "/work/marfen/": {
     file: "work/marfen/index.html",
     lang: "en",
-    title: "Marfen — case study | mgalvan.dev",
+    title: "Marfen case study: retail management software | mgalvan.dev",
     description:
       "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of an own product: capabilities, experience and documented architecture.",
     ogImageAlt: "mgalvan.dev — software studio",
@@ -56,7 +56,7 @@ const CASE_PAGES = {
   "/es/trabajos/marfen/": {
     file: "es/trabajos/marfen/index.html",
     lang: "es",
-    title: "Marfen — caso de estudio | mgalvan.dev",
+    title: "Marfen: caso de estudio de software para comercios | mgalvan.dev",
     description:
       "Marfen reúne ventas, stock, caja y reportes para comercios. Caso de estudio de un producto propio: capacidades, experiencia y arquitectura documentada.",
     ogImageAlt: "mgalvan.dev — estudio de software",
@@ -351,6 +351,25 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
     `${route}: SoftwareApplication creator must reference the Organization`,
   );
   check(person?.worksFor === undefined, `${route}: JSON-LD must not declare an employer`);
+
+  const webPage = findType("WebPage");
+  const breadcrumb = findType("BreadcrumbList");
+  const isCase = route.includes("marfen");
+  check(webPage?.url === page.canonical, `${route}: WebPage url must match the canonical URL`);
+  check(webPage?.["@id"] === `${page.canonical}#webpage`, `${route}: WebPage @id is incorrect`);
+  check(webPage?.inLanguage === page.lang, `${route}: WebPage inLanguage is incorrect`);
+  check(webPage?.isPartOf?.["@id"] === `${SITE_ORIGIN}/#website`, `${route}: WebPage must belong to the WebSite`);
+  check(webPage?.name === page.title && webPage?.description === page.description, `${route}: WebPage name and description must mirror the metadata`);
+  check(organization?.address?.addressLocality === "Santiago del Estero" && organization?.address?.addressCountry === "AR", `${route}: Organization address is incorrect`);
+  check(organization?.areaServed?.name === "Argentina", `${route}: Organization areaServed is incorrect`);
+  check(application?.applicationCategory === "BusinessApplication", `${route}: SoftwareApplication category is missing`);
+  if (isCase) {
+    check(breadcrumb?.itemListElement?.length === 2, `${route}: BreadcrumbList must have two items`);
+    check(breadcrumb?.itemListElement?.[1]?.item === page.canonical, `${route}: breadcrumb must end on the canonical URL`);
+    check(webPage?.breadcrumb?.["@id"] === breadcrumb?.["@id"], `${route}: WebPage must reference its breadcrumb`);
+  } else {
+    check(breadcrumb === undefined, `${route}: the home must not declare a breadcrumb`);
+  }
 
   const jsonLdTypes = new Set();
   const visit = (value) => {

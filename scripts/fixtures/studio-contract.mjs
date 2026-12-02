@@ -40,7 +40,7 @@ export const studioCopy = {
     product: "Producto propio · En producción",
     productDescription:
       "Ventas, stock, caja y reportes reunidos en un sistema para el trabajo diario de un comercio.",
-    case: "Ver caso de estudio",
+    case: "Ver caso de estudio de Marfen",
     visit: "Visitar marfen.com.ar",
     synthetic: "Capturas del entorno de demostración con datos sintéticos.",
     serviceTitle: "Soluciones para lo que sigue.",
@@ -102,7 +102,7 @@ export const studioCopy = {
     product: "Our product · Live",
     productDescription:
       "Sales, inventory, cash management and reports together in a system for everyday retail operations.",
-    case: "View case study",
+    case: "View the Marfen case study",
     visit: "Visit marfen.com.ar",
     synthetic: "Screenshots from a demonstration environment with synthetic data.",
     serviceTitle: "Solutions for what's next.",

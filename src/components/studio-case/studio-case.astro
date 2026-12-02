@@ -15,6 +15,7 @@ const labels = es
         skip: "Ir al contenido",
         nav: "Navegación principal",
         home: "Inicio",
+        services: "Servicios",
         language: "Read this case study in English",
         context: "El contexto",
         solution: "La solución",
@@ -34,6 +35,7 @@ const labels = es
         skip: "Skip to content",
         nav: "Main navigation",
         home: "Home",
+        services: "Services",
         language: "Leer este caso de estudio en español",
         context: "The context",
         solution: "The solution",
@@ -64,8 +66,9 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
         </a>
         <nav class="cnav" aria-label={labels.nav}>
             <a href={home}>{labels.home}</a>
+            <a href={`${home}#services`}>{labels.services}</a>
             <a class="lang" href={es ? "/work/marfen/" : "/es/trabajos/marfen/"} hreflang={es ? "en" : "es"} lang={es ? "en" : "es"} aria-label={labels.language}>{es ? "EN" : "ES"}</a>
-            <a class="nav-cta" href={`${home}#contact`}>{content.contactCta} <span aria-hidden="true">↗</span></a>
+            <a class="nav-cta" href={`${home}#contact`} data-analytics-event="contact_cta_click" data-analytics-placement="case_nav">{content.contactCta} <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
@@ -76,7 +79,7 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
             <div class="cs-hero__text" data-hero style="--d:300ms">
                 <p class="cs-hero__lead">{content.subtitle}</p>
                 <p>{content.introduction}</p>
-                <a class="btn" href="https://marfen.com.ar/">{content.officialCta} <span aria-hidden="true">↗</span></a>
+                <a class="btn" href="https://marfen.com.ar/" data-analytics-event="product_click" data-analytics-placement="marfen_site_case">{content.officialCta} <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
@@ -152,7 +155,7 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
             <div class="shell">
                 <p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>mgalvan.dev / {role}</span></p>
                 <h2 id="cta-title" data-reveal>{labels.contact}</h2>
-                <a class="btn" href={`${home}#contact`} data-reveal>{content.contactCta} <span aria-hidden="true">↗</span></a>
+                <a class="btn" href={`${home}#contact`} data-reveal data-analytics-event="contact_cta_click" data-analytics-placement="case_cta">{content.contactCta} <span aria-hidden="true">↗</span></a>
             </div>
         </section>
     </main>

@@ -2,12 +2,15 @@
 import Layout from "../../../layouts/Layout.astro";
 import StudioCase from "../../../components/studio-case/studio-case.astro";
 import { marfenCase } from "../../../data/marfen-case";
+import dictionary from "../../../dictionaries/en.json";
 ---
 
 <Layout
     lang="en"
     metadata={{ ...marfenCase.en.metadata, ogImageAlt: "Marfen retail management case study" }}
     role="Software engineer"
+    page="case"
+    knowsAbout={dictionary.services.items.map(({ title }) => title)}
     canonicalPath="/work/marfen/"
     alternates={[
         { lang: "en", href: "/work/marfen/" },

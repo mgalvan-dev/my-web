@@ -151,6 +151,8 @@ test("Astro stays static with the Vercel Action boundary, redirects and a bounde
   assert.deepEqual(vercelConfig.redirects, [
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/", destination: "/", permanent: true },
+    { source: "/index.html", destination: "/", permanent: true },
+    { source: "/:path*/index.html", destination: "/:path*/", permanent: true },
   ]);
   assert.equal((contact.match(/actions\.contact\(/g) ?? []).length, 1);
   assert.doesNotMatch(contact, /\/api\/contact|fetch\("https?:\/\/(?!marfen)/);
@@ -163,9 +165,10 @@ test("the layout declares the studio organization, site, founder and Marfen appl
     assert.match(layout, new RegExp(`"@type": "${type}"`), type);
   }
   assert.match(layout, /name: "mgalvan\.dev"/);
-  assert.match(layout, /publisher: \{ "@id": `\$\{SITE_URL\}\/#organization` \}/);
+  assert.match(layout, /const organizationId = `\$\{SITE_URL\}\/#organization`/);
+  assert.match(layout, /publisher: \{ "@id": organizationId \}/);
   assert.match(layout, /jobTitle: "Founder & Software Engineer"/);
-  assert.match(layout, /creator: \{ "@id": `\$\{SITE_URL\}\/#organization` \}/);
+  assert.match(layout, /creator: \{ "@id": organizationId \}/);
   assert.match(layout, /sameAs: \[SOCIAL_LINKS\.linkedin, SOCIAL_LINKS\.github, SOCIAL_LINKS\.x\]/);
   assert.doesNotMatch(layout, /ProfilePage|worksFor/);
   assert.match(layout, /og:locale:alternate/);

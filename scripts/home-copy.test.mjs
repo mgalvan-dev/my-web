@@ -33,7 +33,7 @@ test("metadata presents mgalvan.dev as a software studio in both locales", () =>
   };
   for (const locale of locales) {
     const { metadata } = dictionaries[locale];
-    assert.match(metadata.title, /^mgalvan\.dev\b/, `${locale} title`);
+    assert.match(metadata.title, /\| mgalvan\.dev$/, `${locale} title`);
     assert.match(metadata.title, expected[locale], `${locale} title descriptor`);
     assert.ok(metadata.description.length >= 60, `${locale} description is too short`);
     assert.ok(metadata.description.length <= 200, `${locale} description is too long`);

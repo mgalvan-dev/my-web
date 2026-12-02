@@ -38,7 +38,7 @@ export interface MarfenCaseContent {
 export const marfenCase = {
   es: {
     metadata: {
-      title: "Marfen — caso de estudio | mgalvan.dev",
+      title: "Marfen: caso de estudio de software para comercios | mgalvan.dev",
       description:
         "Marfen reúne ventas, stock, caja y reportes para comercios. Caso de estudio de un producto propio: capacidades, experiencia y arquitectura documentada.",
     },
@@ -124,7 +124,7 @@ export const marfenCase = {
   },
   en: {
     metadata: {
-      title: "Marfen — case study | mgalvan.dev",
+      title: "Marfen case study: retail management software | mgalvan.dev",
       description:
         "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of an own product: capabilities, experience and documented architecture.",
     },
