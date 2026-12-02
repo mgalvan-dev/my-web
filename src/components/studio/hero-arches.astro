@@ -1,0 +1,37 @@
+---
+const centre = 100;
+const base = 360;
+const arches = [
+    { r: 90, apex: 80 },
+    { r: 70, apex: 130 },
+    { r: 50, apex: 180 },
+    { r: 30, apex: 230 },
+].map(({ r, apex }) => {
+    const spring = apex + r;
+    const left = centre - r;
+    const right = centre + r;
+    return { r, apex, spring, left, right, d: `M${left} ${base}V${spring}A${r} ${r} 0 0 1 ${right} ${spring}V${base}` };
+});
+const cableLeft = arches.map(({ left, spring }) => `${left} ${spring}`).join("L");
+const cableRight = arches.map(({ right, spring }) => `${right} ${spring}`).join("L");
+const inner = arches[3];
+---
+<svg viewBox="0 0 200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <path class="hp-f" d={`${inner.d}Z`} />
+    {arches.slice(0, 3).map(({ d }, index) => (
+        <path class={index === 0 ? "hp-s hp-d" : index === 1 ? "hp-s hp-s--dim hp-d" : "hp-s hp-s--faint hp-d"} pathLength="1" style={`--i:${index}`} d={d} />
+    ))}
+    <path class="hp-s hp-s--dim hp-d" pathLength="1" style="--i:3" d={`M${cableLeft}`} />
+    <path class="hp-s hp-s--dim hp-d" pathLength="1" style="--i:3" d={`M${cableRight}`} />
+    <path class="hp-s hp-s--faint hp-d" pathLength="1" style="--i:4" d={`M${centre} ${arches[0].apex}V${inner.apex}`} />
+    <path class="hp-s hp-s--faint hp-d" pathLength="1" style="--i:4" d={`M${arches[0].left} ${arches[0].spring}H${arches[0].right}`} />
+    {arches.map(({ apex }, index) => <circle class="hp-n" style={`--i:${index}`} cx={centre} cy={apex} r={index === 0 ? 4.5 : 3.5} />)}
+    {arches.map(({ left, right, spring }, index) => (
+        <>
+            <circle class="hp-n" style={`--i:${index + 2}`} cx={left} cy={spring} r="2.6" />
+            <circle class="hp-n" style={`--i:${index + 2}`} cx={right} cy={spring} r="2.6" />
+        </>
+    ))}
+    <circle class="hp-run" style={`--i:0;offset-path:path('${arches[0].d}')`} cx="0" cy="0" r="3" />
+    <circle class="hp-run" style={`--i:1;offset-path:path('${arches[2].d}')`} cx="0" cy="0" r="2.6" />
+</svg>

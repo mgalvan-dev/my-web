@@ -1,19 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Marco Galván — Software Developer</title>
-  <desc id="description">Software · Web · Automation</desc>
-  <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0a0a0a" />
-      <stop offset="1" stop-color="#171721" />
-    </linearGradient>
-    <linearGradient id="name" x1="318" y1="0" x2="882" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffffff" />
-      <stop offset="1" stop-color="#a1a1aa" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#background)" />
-  <text x="600" y="286" text-anchor="middle" fill="url(#name)" font-family="Geist Sans, Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2">Marco Galván</text>
-  <text x="600" y="378" text-anchor="middle" fill="#71717a" font-family="Geist Sans, Arial, sans-serif" font-size="30" font-weight="400" letter-spacing="6">SOFTWARE DEVELOPER</text>
-  <text x="600" y="435" text-anchor="middle" fill="#a3a3a3" font-family="Geist Sans, Arial, sans-serif" font-size="21" font-weight="400" letter-spacing="4">SOFTWARE · WEB · AUTOMATION</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#15231b"/>
+  <g transform="translate(95 205) scale(3.1)" fill="#a9c6a6">
+    <path d="M7 53V28C7 18 13 12 22 12c5 0 8 2 10 6 2-4 5-6 10-6 9 0 15 6 15 16v25H45V28c0-4-1-6-4-6s-4 2-4 6v25H27V28c0-4-1-6-4-6s-4 2-4 6v25z"/>
+  </g>
+  <text x="330" y="295" fill="#f2f5ee" font-family="Geist, sans-serif" font-size="78" font-weight="700" letter-spacing="-3">mgalvan<tspan fill="#a9c6a6">.</tspan>dev</text>
+  <text x="334" y="355" fill="#c5d3c4" font-family="Geist, sans-serif" font-size="24" letter-spacing="5">SOFTWARE STUDIO</text>
 </svg>

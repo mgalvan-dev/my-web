@@ -1,0 +1,13 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(" ");
+const last = parts.length - 1;
+const words = parts.map((word, index) => {
+    const dot = index === last && word.endsWith(".");
+    return { word: dot ? word.slice(0, -1) : word, dot, index };
+});
+---
+{words.map(({ word, dot, index }) => (
+    <><span class="w"><span style={`--i:${index}`}>{word}{dot && <span class="dotc">.</span>}</span></span>{index < last && " "}</>
+))}

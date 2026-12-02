@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_actions/
 
 Sitemap: https://mgalvan.dev/sitemap-index.xml

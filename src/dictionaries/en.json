@@ -1,107 +1,107 @@
 {
   "metadata": {
-    "title": "Marco Galván | Independent Software Consulting",
-    "description": "I build websites, automate workflows, and develop custom software for businesses, working directly with you from discovery through delivery.",
-    "ogImageAlt": "Marco Galván — Software Developer"
+    "title": "Custom software studio in Argentina | mgalvan.dev",
+    "description": "Software studio based in Santiago del Estero, Argentina. Websites, custom software, automation and integrations, and applied AI for businesses.",
+    "ogImageAlt": "mgalvan.dev — Software Studio"
   },
   "navigation": {
     "services": "Services",
-    "projects": "Projects",
+    "projects": "Work",
     "products": "Products",
-    "about": "About",
+    "about": "Studio",
     "contact": "Contact",
     "languageLabel": "ES, switch to Spanish",
     "menuLabel": "Menu",
     "skipLink": "Skip to content"
   },
   "hero": {
-    "eyebrow": "Independent technology partner",
-    "title": "More business opportunities. Less manual work.",
-    "description": "I build websites, automate workflows, and develop custom software for businesses that want to improve sales processes and simplify operations.",
+    "eyebrow": "Software Studio · Argentina",
+    "title": "We build software that moves businesses forward.",
+    "description": "We design and develop digital products, web platforms, and technology solutions for businesses.",
     "primaryCta": "Let's talk about your project",
-    "secondaryCta": "Explore services",
-    "trust": "Direct collaboration, tailored solutions, and guidance from discovery through delivery."
+    "secondaryCta": "Explore our work",
+    "trust": "We start with the problem, assess the options and build within an agreed scope."
   },
   "outcomes": {
-    "title": "Technology that works for your business",
+    "title": "How we work",
     "items": [
       {
-        "title": "Improve sales processes",
-        "description": "Present your offering clearly and make it easier for potential customers to reach you."
+        "title": "Understand first",
+        "description": "We start with the problem, the context and the goals before proposing a solution."
       },
       {
-        "title": "Save time",
-        "description": "Reduce manual tasks and connect tools that currently work in isolation."
+        "title": "Define the scope",
+        "description": "We assess alternatives and agree on scope and deliverables before building."
       },
       {
-        "title": "Simplify operations",
-        "description": "Organize information and processes with tools tailored to your business."
+        "title": "Support the evolution",
+        "description": "Continuity is agreed with a defined scope and terms."
       }
     ]
   },
   "services": {
-    "title": "Solutions for your business needs",
+    "title": "Solutions for what's next.",
     "labels": {
-      "signal": "Common situation",
-      "example": "Example"
+      "signal": "When it applies",
+      "example": "Approach"
     },
     "items": [
       {
         "id": "web",
-        "title": "Websites and landing pages",
-        "description": "Present your business clearly and make it easier for potential customers to get in touch.",
-        "signal": "Your business relies on social media to showcase its offering.",
-        "example": "Business landing page",
+        "title": "Web development",
+        "description": "Websites, landing pages and platforms that present your business and make it easier for customers to get in touch.",
+        "signal": "Your business needs to present its offering and make contact easier.",
+        "example": "Business website or landing page.",
         "cta": "Discuss this service"
       },
       {
         "id": "automation",
         "title": "Automation and integrations",
-        "description": "Connect your tools and reduce manual tasks that take up your team's time.",
-        "signal": "Your team copies data between tools.",
-        "example": "API integration",
+        "description": "We connect tools and automate tasks to reduce repetitive manual work.",
+        "signal": "Your team repeats manual tasks across tools.",
+        "example": "System and workflow integration.",
         "cta": "Discuss this service"
       },
       {
         "id": "software",
         "title": "Custom software",
-        "description": "Build management systems, portals, and internal tools tailored to your processes.",
-        "signal": "Spreadsheets no longer meet your operational needs.",
-        "example": "Customer portal",
+        "description": "Systems and tools designed around your processes to organize information and support your operations.",
+        "signal": "Your processes need a purpose-built tool.",
+        "example": "Management system or portal.",
         "cta": "Discuss this service"
       },
       {
         "id": "ai",
         "title": "Applied artificial intelligence",
-        "description": "Introduce assistants and intelligent workflows where they add real value to your operations.",
-        "signal": "You manually process large volumes of inquiries or documents.",
-        "example": "Document classification",
+        "description": "We design and implement AI solutions to address specific business needs.",
+        "signal": "There is a specific need that AI can address.",
+        "example": "Assistant or information classification.",
         "cta": "Discuss this service"
       },
       {
         "id": "maintenance",
         "title": "Maintenance and evolution",
-        "description": "Keep your solutions up to date and address new needs with agreed support.",
-        "signal": "You need to maintain and improve your systems.",
-        "example": "Updates and improvements",
+        "description": "Maintenance, infrastructure and ongoing improvements under agreed terms.",
+        "signal": "Your solution needs continuity.",
+        "example": "Agreed support and improvements.",
         "cta": "Discuss this service"
       }
     ],
     "cta": "Discuss a project"
   },
   "projects": {
-    "title": "Experience applied to real-world problems",
-    "intro": "I design and build software around real-world use, from defining the problem to implementation.",
+    "title": "Our work.",
+    "intro": "Ideas shaped into digital products for specific needs.",
     "featuredProduct": {
       "name": "Marfen",
       "context": "own-product",
       "status": "live",
-      "label": "See Marfen in Products"
+      "label": "View case study"
     },
     "labels": {
       "contexts": {
         "own-product": "Own product",
-        "dam-squad": "Work as part of the Dam Squad team",
+        "dam-squad": "Previous work",
         "professional-experience": "Professional experience"
       },
       "statuses": {
@@ -109,97 +109,57 @@
         "in-development": "In development"
       }
     },
-    "items": [
-      {
-        "name": "Product development at Dam Squad",
-        "category": "Product development and integrations",
-        "context": "dam-squad",
-        "title": "Building software as part of a team",
-        "description": "As part of the Dam Squad team, I contribute to mobile applications, backend services, internal tools, integrations and automations.",
-        "role": "Contributions to product decisions, architecture, development and systems integration within the team.",
-        "tags": [
-          "React Native",
-          "Next.js",
-          "Payload CMS"
-        ]
-      },
-      {
-        "name": "Helmcode Cloud Products",
-        "category": "Cloud products",
-        "context": "professional-experience",
-        "title": "Infrastructure and tools for development",
-        "description": "At Helmcode, I contributed to Andulia, HelmCloud and Coderun, products and services related to infrastructure, container deployment and tools for development teams.",
-        "role": "Contributions to architecture, full-stack development and product improvements as a team member.",
-        "tags": [
-          "React",
-          "Next.js",
-          "AI",
-          "AWS",
-          "Kubernetes",
-          "SaaS"
-        ]
-      },
-      {
-        "name": "Practice management",
-        "category": "Software for healthcare practices",
-        "context": "own-product",
-        "status": "in-development",
-        "title": "A new product in progress",
-        "description": "I'm developing a practice management system. It has not launched commercially yet.",
-        "role": "Product design, architecture and development.",
-        "tags": []
-      }
-    ]
+    "items": []
   },
   "products": {
-    "title": "Products I build and evolve",
+    "title": "Our work.",
     "marfen": {
-      "eyebrow": "Own product · Live",
+      "eyebrow": "Our product · Live",
       "title": "Marfen",
       "body": [
-        "Retail management software that brings sales, inventory, and cash register management together.",
-        "I handle its design, architecture, development and ongoing improvements informed by everyday use."
+        "Sales, inventory, cash management and reports together in a system for everyday retail operations.",
+        "Designed and developed by mgalvan.dev."
       ],
       "proof": [
-        "Product design",
-        "Architecture and development",
-        "Maintenance",
-        "Iteration with users"
+        "Sales",
+        "Inventory",
+        "Cash",
+        "Reports"
       ],
-      "cta": "Explore Marfen",
+      "cta": "View case study",
       "url": "https://marfen.com.ar/"
     }
   },
   "process": {
-    "title": "From problem to practical solution",
+    "title": "Understand first. Build with purpose.",
     "steps": [
       {
         "number": "01",
-        "title": "Understand your business",
-        "description": "We discuss your processes, challenges, and goals."
+        "title": "Understand",
+        "description": "We learn about your context, processes and goals."
       },
       {
         "number": "02",
-        "title": "Find the right solution",
-        "description": "I evaluate existing tools, automation, or custom development and define scope, investment, and acceptance criteria."
+        "title": "Define",
+        "description": "We assess alternatives and agree on scope and deliverables."
       },
       {
         "number": "03",
-        "title": "Build and implement",
-        "description": "I work directly with you within an agreed scope and review process."
+        "title": "Build",
+        "description": "We develop with agreed review points."
       },
       {
         "number": "04",
-        "title": "Evolve the solution",
-        "description": "I deliver the solution and documentation, with optional ongoing maintenance."
+        "title": "Evolve",
+        "description": "We deliver and agree on the support you need."
       }
     ]
   },
   "about": {
-    "title": "About me",
+    "title": "Behind the studio",
     "paragraphs": [
-      "I'm Marco Galván, a software developer and product builder. I work independently with businesses to understand their needs and build technology solutions that make sense for them.",
-      "You'll work directly with me throughout discovery, implementation, and delivery."
+      "mgalvan.dev is a studio led by Marco Galván.",
+      "His work brings together software engineering, architecture and product development to address business problems."
     ],
     "primaryCta": "Let's talk about your project",
     "linkedinLabel": "View LinkedIn"
@@ -208,33 +168,29 @@
     "title": "Frequently asked questions",
     "items": [
       {
-        "question": "How much does a project cost?",
-        "answer": "It depends on scope and complexity. After understanding your needs, I prepare a proposal with defined pricing and deliverables."
-      },
-      {
-        "question": "How long does it take?",
-        "answer": "I agree on a timeline based on scope, dependencies, and availability before starting."
-      },
-      {
         "question": "Do I need to build everything from scratch?",
-        "answer": "No. I first evaluate whether an existing tool or integration can solve the problem."
+        "answer": "Not necessarily. We first consider whether an existing tool or integration can meet the need."
+      },
+      {
+        "question": "How do you define the scope?",
+        "answer": "We discuss the problem, assess options and agree on deliverables before work begins."
       },
       {
         "question": "Who owns the software?",
-        "answer": "The proposal defines rights to deliverables, source code, and third-party or reusable components."
+        "answer": "The proposal sets out the rights to deliverables, source code and any third-party or reusable components."
       },
       {
         "question": "Do you offer maintenance?",
-        "answer": "Yes, we can agree on ongoing support and improvements with a defined scope and terms."
+        "answer": "Yes. We can agree on ongoing support and improvements with a defined scope and terms."
       }
     ]
   },
   "contact": {
-    "title": "Let's talk about your business",
-    "text": "Tell me what you need to solve. We can discuss your situation and evaluate what solution makes sense for your business.",
+    "title": "Let's build something together.",
+    "text": "Tell us about your business and your project. We’ll explore what kind of solution makes sense for you.",
     "emailLabel": "Send an email",
-    "whatsappLabel": "Message me on WhatsApp",
-    "whatsappMessage": "Hi Marco, I'd like to talk about a project.",
+    "whatsappLabel": "Message us on WhatsApp",
+    "whatsappMessage": "Hi, I'd like to talk about a project.",
     "form": {
       "nameLabel": "Name",
       "emailLabel": "Email",
@@ -244,12 +200,12 @@
       "optionalSuffix": "(optional)",
       "serviceEmptyOption": "Not specified",
       "unsureOption": "Something else / not sure yet",
-      "privacyNotice": "I only use this information to reply to your inquiry. Your message reaches me by email through Resend, an email delivery service.",
+      "privacyNotice": "We use your information to respond to your inquiry. Your message is sent through Resend.",
       "submitLabel": "Send inquiry",
       "sendingLabel": "Sending inquiry…",
-      "successMessage": "I've received your inquiry. Thanks for telling me about your project.",
+      "successMessage": "We received your inquiry. Thank you for telling us about your project.",
       "errorMessage": "Your inquiry couldn't be sent. Please try again.",
-      "errorAlternative": "You can also email me at {email}.",
+      "errorAlternative": "You can also email us at {email}.",
       "validation": {
         "name": "Enter your name (2–100 characters).",
         "email": "Enter a valid email address.",
@@ -260,8 +216,8 @@
     }
   },
   "footer": {
-    "title": "Marco Galván",
-    "role": "Software developer & product builder",
+    "title": "mgalvan.dev",
+    "role": "Software Studio",
     "emailLabel": "Email",
     "copyright": "All rights reserved.",
     "navigationLabel": "Footer navigation"

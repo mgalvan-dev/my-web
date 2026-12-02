@@ -1,8 +1,8 @@
-# Marco Galván — Independent Software Consulting
+# mgalvan.dev — Software Studio
 
-Commercial website for Marco Galván, an independent technology partner who builds websites, automates workflows and develops custom software for businesses. It also presents Marfen, his own retail management product.
+Institutional website for mgalvan.dev, a founder-led software studio offering digital services to businesses and building its own products. Marfen is an in-production retail management product.
 
-The site is a static bilingual Astro project deployed to Vercel. The approved content and acceptance criteria live in `docs/product/WEBSITE_SPEC.md` (v1.1) and the execution plan in `docs/plans/IMPLEMENTATION_PLAN.md`.
+The site is a static bilingual Astro project with a Vercel Action for contact. The current strategy and execution checkpoints live in `docs/specs/software-studio-repositioning.md` and `docs/plans/software-studio-implementation.md`.
 
 ## Routes
 
@@ -10,15 +10,17 @@ The site is a static bilingual Astro project deployed to Vercel. The approved co
 | :--- | :--- |
 | `/` | English Home |
 | `/es/` | Spanish Home (share this URL with Spanish-speaking prospects) |
+| `/work/marfen/` | English Marfen case study |
+| `/es/trabajos/marfen/` | Spanish Marfen case study |
 | `/cv/en/` | English CV |
 | `/cv/es/` | Spanish CV |
 | `/en`, `/en/` | Permanent redirect to `/` |
 
-Both Homes follow the WEBSITE_SPEC v1.1 order, with the same anchors in both languages:
+Both homes share the same anchors in both languages:
 
-`Hero → #outcomes → #services → #projects → #products → #process → #about → #faq → #contact`
+`Hero → #projects / #products → #services → approach → #about → FAQ → #contact`
 
-Navigation: Services · Projects · Products · About · Contact. The language switch keeps the current section when the URL has one of those anchors. CV routes remain available but are not linked from the Home.
+Navigation: Work · Services · Studio · Contact. The home language switch keeps the current section when possible; the case study switches to its equivalent localized route. CV routes and PDFs remain available but are not linked from the home; the HTML pages are marked `noindex`, and PDF response headers require verification on the target deployment.
 
 ## Architecture
 
@@ -26,7 +28,7 @@ Navigation: Services · Projects · Products · About · Contact. The language s
 /
 ├── public/                    # favicons, profile.jpg, og-image.{svg,png}, robots.txt, CV PDFs, logos
 ├── scripts/
-│   ├── fixtures/website-spec.mjs   # approved ES/EN copy used by the contract tests
+│   ├── fixtures/                 # content and contract test fixtures
 │   ├── *.test.mjs                  # Node contract and unit tests (pnpm test)
 │   ├── e2e/                        # Playwright browser tests against astro dev (pnpm test:e2e)
 │   ├── qa/                         # responsive captures and lab metrics (pnpm qa:screens, qa:lab)
@@ -36,30 +38,19 @@ Navigation: Services · Projects · Products · About · Contact. The language s
 │   ├── actions/
 │   │   ├── index.ts           # contact Astro Action (Resend)
 │   │   └── contact-input.mjs  # schema, localized validation, email and idempotency helpers
-│   ├── components/            # one folder per section; faq/ is the only new component
+│   ├── components/            # institutional home, case study and shared contact
 │   ├── data/
 │   │   ├── cv/                # CV-only source data
+│   │   ├── marfen-case.ts     # bilingual Marfen case study
 │   │   └── service-ids.mjs    # shared service ids for UI, Action and analytics
-│   ├── dictionaries/          # Home content: en.json and es.json
+│   ├── dictionaries/          # localized metadata and contact content
 │   ├── layouts/               # Home and CV layouts (tokens, SEO, analytics)
 │   ├── models/                # dictionary contract
-│   └── pages/                 # index.astro, es/index.astro, cv/en.astro, cv/es.astro
+│   └── pages/                 # bilingual homes, Marfen case studies and CVs
 └── package.json
 ```
 
-Section components keep their historical folder names. The dictionary keys follow the spec ids:
-
-| Spec id | Component | Dictionary key |
-| :--- | :--- | :--- |
-| home | `hero/` | `hero` |
-| outcomes | `problem/` | `outcomes` |
-| services | `capabilities/` | `services` |
-| projects | `professional-work/` + `product-card/` | `projects` |
-| products | `featured/` + `marfen-case/` | `products` |
-| process | `process/` | `process` |
-| about | `experience-summary/` | `about` |
-| faq | `faq/` | `faq` |
-| contact | `contact-cta/` | `contact` |
+`src/components/studio/` renders the institutional home; `src/components/studio-case/` renders the case study using `src/data/marfen-case.ts`. The contact form remains in `src/components/contact-cta/`, and older section components remain in the repository but are not rendered by the home.
 
 ## Stack and infrastructure
 
@@ -70,7 +61,7 @@ Section components keep their historical folder names. The dictionary keys follo
 - Node 22 (`.nvmrc`); Astro requires Node ≥ 22.12.
 - The `Dockerfile`/`nginx.conf` path is not supported: it copies `dist/`, but the adapter writes pages to `dist/client/` and the contact Action needs the Vercel function.
 
-The Home layout provides canonical URLs, reciprocal hreflang (`x-default` → `/`), Open Graph/Twitter metadata and `ProfilePage`/`Person` JSON-LD with the localized services as `knowsAbout`. It does not declare an employer.
+The shared layout provides canonical URLs, reciprocal hreflang, Open Graph/Twitter metadata and `Organization`, founder `Person`, `WebSite` and Marfen `SoftwareApplication` JSON-LD.
 
 ## Contact runtime
 
@@ -131,7 +122,7 @@ Do not commit `dist/`, `.vercel/`, `.qa/` or a local `.env`. After each deployme
 
 ## Assets
 
-Use the assets that exist in `public/`. Marfen links to https://marfen.com.ar/. The site does not publish prices, metrics, customer counts, testimonials or client names.
+The founder portrait, Puente mark and authorized synthetic Marfen demo screenshots are in `public/studio/`. Screenshot figures are demonstration data, not customer results. Marfen links to https://marfen.com.ar/. The site does not publish studio prices, customer counts, testimonials or client names.
 
 ## License
 

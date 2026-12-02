@@ -7,13 +7,13 @@ const readSource = (path) =>
 const readAsset = (path) =>
   readFile(new URL(`../public/${path}`, import.meta.url));
 
-test("the social image source contains the approved shared copy", async () => {
+test("the social image source uses the institutional studio identity", async () => {
   const svg = await readSource("public/og-image.svg");
-  assert.match(svg, /Marco Galv[aá]n/);
-  assert.match(svg, /Software Developer/i);
-  assert.match(svg, /Software · Web · Automation/);
+  assert.match(svg, /mgalvan/);
+  assert.match(svg, /SOFTWARE STUDIO/i);
   assert.match(svg, /width="1200"/);
   assert.match(svg, /height="630"/);
+  assert.doesNotMatch(svg, /Marco Galv[aá]n|Software · Web · Automation/);
 });
 
 test("the published social image is a 1200 by 630 PNG", async () => {
@@ -34,13 +34,7 @@ test("Home and CV layouts use the shared PNG and declare its dimensions", async 
 
   for (const source of [homeLayout, cvLayout]) {
     assert.match(source, /og-image\.png/);
-    assert.match(
-      source,
-      /property="og:image:width"\s+content="1200"/,
-    );
-    assert.match(
-      source,
-      /property="og:image:height"\s+content="630"/,
-    );
+    assert.match(source, /property="og:image:width"\s+content="1200"/);
+    assert.match(source, /property="og:image:height"\s+content="630"/);
   }
 });

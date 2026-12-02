@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-import { SPEC_ORDER } from "./fixtures/website-spec.mjs";
+import { CASE_PATHS, SERVICE_IDS } from "./fixtures/studio-contract.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -20,187 +20,125 @@ const listFiles = async (directory) => {
 };
 
 const homeRoutes = { en: "src/pages/index.astro", es: "src/pages/es/index.astro" };
-const sectionComponents = {
-  outcomes: "src/components/problem/problem.astro",
-  services: "src/components/capabilities/capabilities.astro",
-  projects: "src/components/professional-work/professional-work.astro",
-  products: "src/components/featured/featured.astro",
-  process: "src/components/process/process.astro",
-  about: "src/components/experience-summary/experience-summary.astro",
-  faq: "src/components/faq/faq.astro",
-  contact: "src/components/contact-cta/contact-cta.astro",
-};
+const caseRoutes = { en: "src/pages/work/marfen/index.astro", es: "src/pages/es/trabajos/marfen/index.astro" };
+const studio = await read("src/components/studio/studio.astro");
+const arcos = await read("src/styles/arcos.css");
+const motionCss = await read("src/styles/motion.css");
+const motionScript = await read("src/scripts/motion.ts");
+const studioCase = await read("src/components/studio-case/studio-case.astro");
+const contact = await read("src/components/contact-cta/contact-cta.astro");
 
-test("Home routes render the approved section order with the matching dictionaries", async () => {
+test("both homes render the shared Studio component inside the localized layout", async () => {
   for (const [locale, path] of Object.entries(homeRoutes)) {
     const route = await read(path);
-    const markers = [
-      "<Header",
-      "<Hero dictionary={dictionary.hero}",
-      "<ProblemSection dictionary={dictionary.outcomes}",
-      "<Capabilities dictionary={dictionary.services}",
-      "<ProfessionalWork dictionary={dictionary.projects}",
-      "<Featured dictionary={dictionary.products}",
-      "<Process dictionary={dictionary.process}",
-      "<ExperienceSummary dictionary={dictionary.about}",
-      "<Faq dictionary={dictionary.faq}",
-      "<ContactCta dictionary={dictionary.contact} services={dictionary.services.items}",
-      "<Footer",
-    ];
-    const positions = markers.map((marker) => route.indexOf(marker));
-    assert.ok(positions.every((position) => position >= 0), `${path} is missing a section`);
-    assert.deepEqual([...positions].sort((a, b) => a - b), positions, `${path} order`);
+    assert.match(route, /<Studio dictionary=\{dictionary\} lang=\{config\.lang\} \/>/);
     assert.match(route, new RegExp(`lang:\\s*"${locale}" as const`));
-    assert.match(route, /dictionary\.navigation\.skipLink/);
+    assert.match(route, /metadata:\s*dictionary\.metadata/);
+    assert.match(route, new RegExp(`canonicalPath:\\s*"${locale === "en" ? "/" : "/es/"}"`));
+    assert.match(route, /\{ lang: "en", href: "\/" \}/);
+    assert.match(route, /\{ lang: "es", href: "\/es\/" \}/);
+    assert.match(route, /\{ lang: "x-default", href: "\/" \}/);
+    assert.match(route, /knowsAbout:\s*dictionary\.services\.items\.map/);
+    assert.doesNotMatch(route, /<Header\b|<Hero\b|<ProblemSection\b|<Capabilities\b/);
     assert.doesNotMatch(route, /<Fit\b|<ProfessionalCase\b|<Journal\b/);
   }
 });
 
-test("each section exposes the logical anchor from the specification", async () => {
-  for (const id of SPEC_ORDER) {
-    const source = await read(sectionComponents[id]);
-    assert.match(source, new RegExp(`<section\\b[^>]*\\bid="${id}"`), id);
-    assert.match(source, new RegExp(`aria-labelledby="${id}-title"`), id);
+test("the home exposes the historical anchors plus the contact target", () => {
+  assert.match(studio, /href="#main"/);
+  assert.match(studio, /<main id="main">/);
+  for (const id of ["projects", "products", "services", "outcomes", "process", "about", "faq"]) {
+    assert.match(studio, new RegExp(`id="${id}"`), id);
   }
+  assert.match(contact, /<section id="contact"/);
+  const projects = studio.indexOf('id="projects"');
+  const services = studio.indexOf('id="services"');
+  const about = studio.indexOf('id="about"');
+  const contactCta = studio.indexOf("<ContactCta");
+  assert.ok(projects > 0 && projects < services && services < about && about < contactCta);
+  assert.match(studio, /<h2 id="work-title" data-split><Split text=\{t\.workTitle\} \/><\/h2>/);
 });
 
-test("only the hero renders an h1 and the product case sits below its section heading", async () => {
-  const hero = await read("src/components/hero/hero.astro");
-  assert.equal((hero.match(/<h1\b/g) ?? []).length, 1);
-  for (const path of [...Object.values(sectionComponents), "src/components/marfen-case/marfen-case.astro"]) {
+test("only the hero renders an h1 and the case study keeps one top-level heading", async () => {
+  assert.equal((studio.match(/<h1\b/g) ?? []).length, 1);
+  assert.equal((studioCase.match(/<h1\b/g) ?? []).length, 1);
+  for (const path of [...Object.values(homeRoutes), ...Object.values(caseRoutes)]) {
     assert.doesNotMatch(await read(path), /<h1\b/, path);
   }
-  const marfen = await read("src/components/marfen-case/marfen-case.astro");
-  assert.match(marfen, /<h3 id="marfen-case-title"/);
-  assert.doesNotMatch(marfen, /<h2\b/);
+  assert.match(studio, /<h1 id="hero-title"><Split text=\{t\.title\} \/><\/h1>/);
+  assert.match(studioCase, /<h1 data-vt="title"[^>]*>\{content\.title\}/);
 });
 
-test("hero sends the primary call to contact and the secondary call to services", async () => {
-  const hero = await read("src/components/hero/hero.astro");
-  const primary = hero.indexOf('href="#contact"');
-  const secondary = hero.indexOf('href="#services"');
-  assert.ok(primary > 0 && secondary > primary);
-  assert.ok(hero.indexOf("dictionary.primaryCta") > primary && hero.indexOf("dictionary.primaryCta") < secondary);
+test("header and footer navigation keep the institutional order and language switch", () => {
+  assert.match(studio, /href="#projects">\{t\.work\}<\/a><a href="#services">\{t\.services\}<\/a><a href="#about">\{t\.studio\}<\/a>/);
+  assert.match(studio, /href="#contact"[^>]*data-analytics-placement="nav"/);
+  assert.match(studio, /href=\{es \? "\/" : "\/es\/"\} hreflang=\{es \? "en" : "es"\} data-language-switch/);
+  assert.match(studio, /document\.getElementById\(id\)/);
+  assert.match(studio, /link\.hash = id/);
+  assert.match(studio, /<nav aria-label=\{d\.footer\.navigationLabel\}><ul><li><a href="#projects">\{t\.work\}<\/a><\/li><li><a href="#services">\{t\.services\}<\/a><\/li><li><a href="#about">\{t\.studio\}<\/a><\/li><li><a href="#contact">\{t\.contact\}<\/a><\/li>/);
 });
 
-test("header and footer navigation follow the approved order", async () => {
-  const [navbar, footer, header] = await Promise.all([
-    read("src/components/navbar/navbar.astro"),
-    read("src/components/footer/footer.astro"),
-    read("src/components/header/header.astro"),
-  ]);
-  const anchors = (source) => [...source.matchAll(/href="(#[a-z]+)"/g)].map(([, anchor]) => anchor);
-  assert.deepEqual(anchors(navbar), ["#services", "#projects", "#products", "#about", "#contact"]);
-  assert.deepEqual(anchors(footer), ["#services", "#projects", "#products", "#about", "#contact"]);
-  assert.match(header, /homeHref/);
-  assert.match(footer, /homeHref/);
-  assert.match(footer, /aria-label=\{dictionary\.navigationLabel\}/);
-  assert.doesNotMatch(navbar, /SOCIAL_LINKS|cvUrl|CV_PATHS/);
-  assert.match(footer, /SOCIAL_LINKS/);
+test("the four service cards keep their ids, order and contextual inquiry", () => {
+  assert.deepEqual(SERVICE_IDS, ["web", "software", "automation", "ai"]);
+  assert.match(studio, /const ids = \["web", "software", "automation", "ai"\]/);
+  assert.match(studio, /ids\.map\(\(id, i\) =>/);
+  assert.match(studio, /href="#contact" data-service=\{id\}/);
+  assert.match(studio, /aria-label=\{`\$\{t\.consult\}: \$\{names\[i\]\}`\}/);
+  assert.match(studio, /data-analytics-event="service_cta_click" data-analytics-placement="service_card"/);
+  assert.match(studio, /\{t\.maintenance\}/);
+  assert.match(studio, /\{t\.aiPrinciple\}/);
 });
 
-test("responsive navigation keeps its viewport sync and closes on internal anchors", async () => {
-  const navbar = await read("src/components/navbar/navbar.astro");
-  assert.match(navbar, /<details[^>]*\sopen(?:\s|>)/);
-  assert.match(navbar, /matchMedia\("\(width <= 880px\)"\)/);
-  assert.match(navbar, /menu\.open = !mobileViewport\.matches/);
-  assert.match(navbar, /mobileViewport\.addEventListener\("change", syncMenuState\)/);
-  assert.match(navbar, /if \(mobileViewport\.matches\) menu\.open = false/);
-  assert.match(navbar, /event\.key !== "Escape"/);
-  assert.match(navbar, /menu\.querySelector\("summary"\)\?\.focus\(\)/);
-  assert.match(navbar, /addEventListener\("focusout"/);
-  assert.doesNotMatch(navbar, /preventDefault/);
-});
-
-test("language switches keep the current section when the target page has it", async () => {
-  const [navbar, footer] = await Promise.all([
-    read("src/components/navbar/navbar.astro"),
-    read("src/components/footer/footer.astro"),
-  ]);
-  for (const source of [navbar, footer]) {
-    assert.match(source, /hreflang=\{language\}/);
-    assert.match(source, /data-language-switch/);
+test("Marfen links to the equivalent case page and its official product", () => {
+  assert.match(studio, /const caseHref = es \? "\/es\/trabajos\/marfen\/" : "\/work\/marfen\/"/);
+  assert.match(studio, /href=\{caseHref\}/);
+  assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
+  assert.match(studio, /href="#services">\{t\.skipToServices\}/);
+  assert.doesNotMatch(studio, /target="_blank"/);
+  for (const base of ["/studio/marfen-pos", "/studio/marfen-inventory", "/studio/marfen-report"]) {
+    assert.ok(studio.includes(`base: "${base}"`), base);
   }
-  assert.match(navbar, /aria-label=\{dictionary\.languageLabel\}/);
-  assert.match(footer, /aria-label=\{navigation\.languageLabel\}/);
-  assert.match(navbar, /closest\("a\[data-language-switch\]"\)/);
-  assert.match(navbar, /document\.getElementById\(sectionId\)/);
-  assert.match(navbar, /languageLink\.hash = sectionId/);
+  assert.match(studio, /srcset=\{srcset\(shot\.base\)\} sizes=\{shotSizes\}/);
+  assert.match(studio, /loading="lazy" decoding="async" data-stage-img/);
+  assert.doesNotMatch(studio, /fetchpriority="high"/);
+  assert.match(studio, /src="\/studio\/founder-800\.webp" srcset="\/studio\/founder-400\.webp 400w, \/studio\/founder-800\.webp 800w"/);
+  assert.match(studio, /width="1122" height="1402"/);
 });
 
-test("service cards offer a contextual inquiry that preselects the service", async () => {
-  const services = await read("src/components/capabilities/capabilities.astro");
-  assert.match(services, /dictionary\.items\.map/);
-  assert.match(services, /href="#contact"\s+data-service=\{item\.id\}/);
-  assert.match(services, /aria-label=\{`\$\{item\.cta\}: \$\{item\.title\}`\}/);
-  assert.match(services, /class=\{styles\.section_cta\}\s+href="#contact"/);
-});
-
-test("projects link Marfen to the products section instead of repeating it", async () => {
-  const projects = await read("src/components/professional-work/professional-work.astro");
-  assert.match(projects, /href="#products"/);
-  assert.match(projects, /<ProductCard\b/);
-  assert.doesNotMatch(projects, /target="_blank"/);
-});
-
-test("product cards keep a single semantic link only when a URL exists", async () => {
-  const productCard = await read("src/components/product-card/product-card.astro");
-  assert.match(productCard, /<article/);
-  assert.equal((productCard.match(/<a\b/g) ?? []).length, 1);
-  assert.match(productCard, /target=["']_blank["']/);
-  assert.match(productCard, /rel=["']noopener noreferrer["']/);
-  const [linkedBranch, staticBranch] = productCard.split(") : (");
-  assert.match(linkedBranch, /<a[\s\S]*dictionary\.linkLabel[\s\S]*<\/a>/);
-  assert.doesNotMatch(staticBranch, /<a\b|dictionary\.linkLabel/);
-});
-
-test("sections outside the approved architecture are gone", async () => {
-  for (const path of [
-    "src/components/fit/fit.astro",
-    "src/components/professional-case/professional-case.astro",
-  ]) {
-    assert.equal(await exists(path), false, path);
+test("both case routes declare reciprocal asymmetric alternates and the shared component", async () => {
+  for (const [locale, path] of Object.entries(caseRoutes)) {
+    const route = await read(path);
+    assert.match(route, new RegExp(`lang="${locale}"`));
+    assert.match(route, new RegExp(`canonicalPath="${CASE_PATHS[locale]}"`));
+    assert.match(route, /\{ lang: "en", href: "\/work\/marfen\/" \}/);
+    assert.match(route, /\{ lang: "es", href: "\/es\/trabajos\/marfen\/" \}/);
+    assert.match(route, /\{ lang: "x-default", href: "\/work\/marfen\/" \}/);
+    assert.match(route, new RegExp(`<StudioCase lang="${locale}" \/>`));
+    assert.doesNotMatch(route, /\/es\/work\/marfen\//);
+    assert.doesNotMatch(route, /"\/trabajos\/marfen\/"/);
   }
-  const model = await read("src/models/dictionary.model.ts");
-  assert.doesNotMatch(model, /professionalCase|FitContent|selectedWork|experienceSummary|capabilities/);
+  assert.match(studioCase, /href=\{es \? "\/work\/marfen\/" : "\/es\/trabajos\/marfen\/"\}/);
+  assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
+  assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
+  assert.match(studioCase, /href="https:\/\/marfen\.com\.ar\/"/);
+  assert.match(studioCase, /src="\/studio\/marfen-pos-1440\.webp"[^>]*fetchpriority="high"/);
+  assert.match(studioCase, /src="\/studio\/marfen-mobile-390\.webp"[^>]*width="780" height="1688"[^>]*loading="lazy"/);
+  assert.match(studioCase, /aria-label=\{labels\.experience\}/);
 });
 
-test("process keeps its step numbers while sections avoid decorative indexes", async () => {
-  const process = await read("src/components/process/process.astro");
-  assert.match(process, /<span class=\{styles\.number\} aria-hidden="true">\{step\.number\}<\/span>/);
-  for (const path of Object.values(sectionComponents)) {
-    assert.doesNotMatch(await read(path), /class=\{styles\.kicker\}>\s*\d{2}\s*<\/p>/, path);
+test("CV routes stay available without links from the institutional journey", async () => {
+  for (const source of [studio, studioCase]) {
+    assert.doesNotMatch(source, /cvUrl|CV_PATHS|resumeLabel|\/cv\//);
   }
-  assert.doesNotMatch(await read(sectionComponents.services), /class=\{styles\.number\}|padStart\(2, "0"\)/);
-});
-
-test("the X profile link and card handles point to the same account", async () => {
-  const [consts, layout, footer] = await Promise.all([
-    read("src/consts.ts"),
-    read("src/layouts/Layout.astro"),
-    read("src/components/footer/footer.astro"),
-  ]);
-  assert.match(consts, /x: "https:\/\/x\.com\/mgalvan_dev"/);
-  assert.match(layout, /<meta name="twitter:site" content=\{xHandle\} \/>/);
-  assert.match(layout, /<meta name="twitter:creator" content=\{xHandle\} \/>/);
-  assert.doesNotMatch(`${consts}\n${layout}`, /MarcoGal4/);
-  assert.match(footer, /href=\{SOCIAL_LINKS\.x\}/);
-});
-
-test("CV routes stay available without links from the Home journey", async () => {
-  const sources = await Promise.all([
-    ...Object.values(homeRoutes),
-    "src/components/header/header.astro",
-    "src/components/navbar/navbar.astro",
-    "src/components/footer/footer.astro",
-    "src/components/experience-summary/experience-summary.astro",
-  ].map(read));
-  for (const source of sources) assert.doesNotMatch(source, /cvUrl|CV_PATHS|resumeLabel|\/cv\//);
   const consts = await read("src/consts.ts");
   assert.ok(consts.includes('en: "/Marco-Galvan-CV-EN.pdf"'));
   assert.ok(consts.includes('es: "/Marco-Galvan-CV-ES.pdf"'));
   assert.match(await read("src/pages/cv/en.astro"), /<CVLayout\b/);
   assert.match(await read("src/pages/cv/es.astro"), /<CVLayout\b/);
+  const cvLayout = await read("src/layouts/CVLayout.astro");
+  assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
+  const config = await read("astro.config.mjs");
+  assert.match(config, /pathname\.startsWith\("\/cv\/"\)/);
 });
 
 test("Astro stays static with the Vercel Action boundary, redirects and a bounded Action body", async () => {
@@ -213,24 +151,94 @@ test("Astro stays static with the Vercel Action boundary, redirects and a bounde
   assert.deepEqual(vercelConfig.redirects, [
     { source: "/en", destination: "/", permanent: true },
     { source: "/en/", destination: "/", permanent: true },
+    { source: "/index.html", destination: "/", permanent: true },
+    { source: "/:path*/index.html", destination: "/:path*/", permanent: true },
   ]);
+  assert.equal((contact.match(/actions\.contact\(/g) ?? []).length, 1);
+  assert.doesNotMatch(contact, /\/api\/contact|fetch\("https?:\/\/(?!marfen)/);
+  assert.doesNotMatch(studio, /actions\.contact|RESEND_API_KEY|RESEND_FROM_EMAIL/);
 });
 
-test("Home pages keep canonical URLs and reciprocal alternates", async () => {
-  for (const [locale, path] of Object.entries(homeRoutes)) {
-    const route = await read(path);
-    assert.match(route, /metadata:\s*dictionary\.metadata/);
-    assert.match(route, new RegExp(`canonicalPath:\\s*"${locale === "en" ? "/" : "/es/"}"`));
-    assert.match(route, /\{ lang: "en", href: "\/" \}/);
-    assert.match(route, /\{ lang: "es", href: "\/es\/" \}/);
-    assert.match(route, /\{ lang: "x-default", href: "\/" \}/);
-    assert.match(route, /knowsAbout:\s*dictionary\.services\.items\.map/);
-  }
+test("the layout declares the studio organization, site, founder and Marfen application", async () => {
   const layout = await read("src/layouts/Layout.astro");
+  for (const type of ["Organization", "WebSite", "Person", "SoftwareApplication"]) {
+    assert.match(layout, new RegExp(`"@type": "${type}"`), type);
+  }
+  assert.match(layout, /name: "mgalvan\.dev"/);
+  assert.match(layout, /const organizationId = `\$\{SITE_URL\}\/#organization`/);
+  assert.match(layout, /publisher: \{ "@id": organizationId \}/);
+  assert.match(layout, /jobTitle: "Founder & Software Engineer"/);
+  assert.match(layout, /creator: \{ "@id": organizationId \}/);
+  assert.match(layout, /sameAs: \[SOCIAL_LINKS\.linkedin, SOCIAL_LINKS\.github, SOCIAL_LINKS\.x\]/);
+  assert.doesNotMatch(layout, /ProfilePage|worksFor/);
   assert.match(layout, /og:locale:alternate/);
-  assert.match(layout, /headline:\s*"Marco Galván \| " \+ role/);
-  assert.match(layout, /jobTitle:\s*role/);
-  assert.doesNotMatch(layout, /worksFor/);
+  assert.match(layout, /<link rel="icon" type="image\/svg\+xml" href="\/studio\/bridge\.svg" \/>/);
+});
+
+test("motion is token-driven, reduced-motion aware, passive and never hides content without JavaScript", async () => {
+  assert.doesNotMatch(studio, /IntersectionObserver|requestAnimationFrame|setTimeout/);
+  assert.doesNotMatch(studioCase, /IntersectionObserver|requestAnimationFrame|setTimeout/);
+  assert.match(motionCss, /--ease-out:/);
+  assert.match(motionCss, /--t-hero:/);
+  assert.match(motionCss, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*@view-transition[\s\S]*navigation: auto/);
+  assert.doesNotMatch(arcos, /--ease-out:|--t-hero:/);
+  assert.match(arcos, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(arcos, /@media \(prefers-reduced-motion: no-preference\)/);
+  assert.doesNotMatch(arcos, /(^|\n)\s*\[data-reveal\]\s*\{/);
+  assert.doesNotMatch(arcos, /(^|\n)\s*\.w > span\s*\{[^}]*translateY/);
+  assert.match(arcos, /html:not\(\.js\) \.svc__d/);
+  assert.match(motionScript, /IntersectionObserver/);
+  assert.match(motionScript, /requestAnimationFrame/);
+  assert.match(motionScript, /\{ passive: true, signal \}/);
+  assert.match(motionScript, /AbortController/);
+  assert.doesNotMatch(motionScript, /preventDefault|["']wheel["']|["']touchmove["']|setTimeout/);
+  const layout = await read("src/layouts/Layout.astro");
+  assert.match(layout, /classList\.add\("js"\)/);
+  assert.match(layout, /rev-all/);
+  assert.match(layout, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(await read("src/components/contact-cta/contact-cta.module.css"), /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("the sticky Marfen chapter keeps native scroll, a short track and an escape to services", () => {
+  const trackRule = arcos.match(/\.stage-on \.work__track \{ height: (\d+)vh; \}/);
+  assert.ok(trackRule, "sticky track height is declared");
+  assert.ok(Number(trackRule[1]) >= 230 && Number(trackRule[1]) <= 260, `track ${trackRule[1]}vh`);
+  assert.match(arcos, /\.stage-on \.stage \{ position: sticky;/);
+  assert.match(studio, /class="cta-skip" href="#services"/);
+  assert.match(motionScript, /syncStage/);
+  assert.match(motionScript, /wide\.matches && !reduce\.matches/);
+  assert.match(motionScript, /image\.loading = "eager"/);
+});
+
+test("responsive navigation and layouts keep narrow fallbacks and touch targets", () => {
+  assert.match(arcos, /@media \(max-width: 999px\)/);
+  assert.match(arcos, /@media \(max-width: 760px\)/);
+  assert.match(arcos, /@media \(max-width: 480px\)/);
+  assert.match(arcos, /\.menu__links a \{[^}]*min-height: 44px/);
+  assert.match(arcos, /\.foot a:not\(\.brand\) \{[^}]*min-height: 44px/);
+  assert.match(studio, /matchMedia\("\(max-width: 760px\)"\)/);
+  assert.match(arcos, /\.svc__btn \{[^}]*min-height: 96px/);
+});
+
+test("the founder copy matches the approved bilingual text", () => {
+  assert.ok(studio.includes("Soy Marco Galván, fundador de mgalvan.dev."));
+  assert.ok(studio.includes("Creo en entender bien los problemas, construir con criterio y desarrollar software pensado para evolucionar."));
+  assert.ok(studio.includes("I'm Marco Galván, founder of mgalvan.dev."));
+  assert.ok(studio.includes("I believe in understanding problems thoroughly, building with purpose, and developing software designed to evolve."));
+});
+
+test("staging is noindexed through the host header and the preview build, production stays indexable", async () => {
+  const vercelConfig = await readJson("vercel.json");
+  const staging = vercelConfig.headers.find(({ has }) => has?.some(({ type, value }) => type === "host" && value === "dev.mgalvan.dev"));
+  assert.ok(staging, "host-scoped header rule");
+  assert.equal(staging.source, "/(.*)");
+  assert.deepEqual(staging.headers, [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
+  const production = vercelConfig.headers.filter(({ has }) => !has);
+  assert.deepEqual(production.map(({ source }) => source), ["/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf"]);
+  const layout = await read("src/layouts/Layout.astro");
+  assert.match(layout, /process\.env\.VERCEL_ENV === "preview"/);
+  assert.match(layout, /"noindex, nofollow, noarchive"/);
+  assert.match(layout, /"index, follow, max-image-preview:large"/);
 });
 
 test("no page introduces excluded route families or manual API endpoints", async () => {
@@ -242,25 +250,22 @@ test("no page introduces excluded route families or manual API endpoints", async
     );
     assert.doesNotMatch(pageFile, /(?:^|\/)api(?:\/|$)/i);
   }
+  for (const path of [
+    "src/pages/es/work/marfen/index.astro",
+    "src/pages/trabajos/marfen/index.astro",
+  ]) {
+    assert.equal(await exists(path), false, path);
+  }
 });
 
-test("motion stays CSS-only, visible by default and reduced-motion aware", async () => {
-  const [hero, cards, contact, services, nav, marfen, scripts] = await Promise.all([
-    read("src/components/hero/hero.module.css"),
-    read("src/components/product-card/product-card.module.css"),
-    read("src/components/contact-cta/contact-cta.module.css"),
-    read("src/components/capabilities/capabilities.module.css"),
-    read("src/components/navbar/navbar.module.css"),
-    read("src/components/marfen-case/marfen-case.module.css"),
-    Promise.all([...Object.values(homeRoutes), ...Object.values(sectionComponents)].map(read)),
-  ]);
-  assert.match(hero, /animation:\s*hero-enter 320ms/);
-  for (const css of [hero, cards, contact, services]) {
-    assert.match(css, /translateY\(-2px\)/);
-    assert.match(css, /prefers-reduced-motion:\s*no-preference/);
-    assert.match(css, /prefers-reduced-motion:\s*reduce/);
+test("the home routes only depend on the studio composition and its shared contact", async () => {
+  for (const path of Object.values(homeRoutes)) {
+    const route = await read(path);
+    assert.match(route, /import Studio from/);
+    assert.match(route, /import Layout from/);
+    assert.doesNotMatch(route, /professional-work|marfen-case|experience-summary|product-card/);
   }
-  assert.match(nav, /transition:\s*color 160ms/);
-  assert.match(marfen, /transition:\s*border-color 160ms/);
-  assert.doesNotMatch(scripts.join("\n"), /IntersectionObserver|requestAnimationFrame/);
+  assert.match(studio, /import ContactCta from "\.\.\/contact-cta\/contact-cta\.astro"/);
+  assert.doesNotMatch(studio, /import .*marfen-case/);
+  assert.match(studio, /<ContactCta dictionary=\{d\.contact\} services=\{d\.services\.items\} lang=\{lang\} \/>/);
 });

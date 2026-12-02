@@ -47,10 +47,18 @@ const serviceOptions: { value: ContactServiceId; label: string }[] = [
             </a>
         </div>
 
+        <noscript>
+            <p>{lang === "es" ? "El formulario necesita JavaScript. Usá el correo o WhatsApp de arriba para contactarnos." : "The form requires JavaScript. Please use the email or WhatsApp links above to contact us."}</p>
+            <style is:inline>
+                #contact-form { display: none; }
+            </style>
+        </noscript>
+
         <form
             id="contact-form"
             class={styles.form}
             data-state="idle"
+            method="post"
             aria-labelledby="contact-title"
             novalidate
         >

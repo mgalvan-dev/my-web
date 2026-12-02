@@ -1,0 +1,176 @@
+---
+import "../../styles/arcos.css";
+import { marfenCase } from "../../data/marfen-case";
+
+interface Props {
+    lang: "en" | "es";
+}
+
+const { lang } = Astro.props;
+const content = marfenCase[lang];
+const es = lang === "es";
+const home = es ? "/es/" : "/";
+const labels = es
+    ? {
+        skip: "Ir al contenido",
+        nav: "Navegación principal",
+        home: "Inicio",
+        services: "Servicios",
+        language: "Read this case study in English",
+        context: "El contexto",
+        solution: "La solución",
+        experience: "El producto en uso",
+        engineering: "Ingeniería",
+        report: "Reporte de resultados con datos de demostración",
+        pos: "Punto de venta con productos de demostración",
+        inventory: "Consulta de inventario con datos de demostración",
+        mobile: "Vista móvil de Marfen con datos de demostración",
+        reportLabel: "Reportes",
+        posLabel: "Punto de venta",
+        inventoryLabel: "Inventario",
+        mobileLabel: "Vista móvil",
+        contact: "¿Tenés un proyecto en mente?",
+    }
+    : {
+        skip: "Skip to content",
+        nav: "Main navigation",
+        home: "Home",
+        services: "Services",
+        language: "Leer este caso de estudio en español",
+        context: "The context",
+        solution: "The solution",
+        experience: "The product in use",
+        engineering: "Engineering",
+        report: "Results report with demonstration data",
+        pos: "Point of sale with demonstration products",
+        inventory: "Inventory view with demonstration data",
+        mobile: "Mobile view of Marfen with demonstration data",
+        reportLabel: "Reporting",
+        posLabel: "Point of sale",
+        inventoryLabel: "Inventory",
+        mobileLabel: "Mobile view",
+        contact: "Have a project in mind?",
+    };
+const role = es ? "Estudio de software" : "Software Studio";
+const sizes = "(min-width: 1320px) 1320px, 100vw";
+const halfSizes = "(min-width: 1000px) 56vw, 100vw";
+---
+
+<div class="ar" data-site>
+    <a class="skip" href="#main">{labels.skip}</a>
+    <div class="progress" aria-hidden="true" data-progress></div>
+    <header class="hdr shell">
+        <a class="brand" href={home} aria-label="mgalvan.dev">
+            <span class="mark" aria-hidden="true"></span>
+            <span>mgalvan<i>.</i>dev<small>{role}</small></span>
+        </a>
+        <nav class="cnav" aria-label={labels.nav}>
+            <a href={home}>{labels.home}</a>
+            <a href={`${home}#services`}>{labels.services}</a>
+            <a class="lang" href={es ? "/work/marfen/" : "/es/trabajos/marfen/"} hreflang={es ? "en" : "es"} lang={es ? "en" : "es"} aria-label={labels.language}>{es ? "EN" : "ES"}</a>
+            <a class="nav-cta" href={`${home}#contact`} data-analytics-event="contact_cta_click" data-analytics-placement="case_nav">{content.contactCta} <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="cs-hero shell">
+            <p class="eyebrow" data-hero style="--d:0ms"><span class="dot" aria-hidden="true"></span><span>{content.eyebrow}</span></p>
+            <h1 data-vt="title" data-hero style="--d:80ms">{content.title}<span class="dotc">.</span></h1>
+            <div class="cs-hero__text" data-hero style="--d:300ms">
+                <p class="cs-hero__lead">{content.subtitle}</p>
+                <p>{content.introduction}</p>
+                <a class="btn" href="https://marfen.com.ar/" data-analytics-event="product_click" data-analytics-placement="marfen_site_case">{content.officialCta} <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="cs-show on-dark" aria-label={labels.experience}>
+            <div class="shell">
+                <figure class="cs-show__main">
+                    <img src="/studio/marfen-pos-1440.webp" srcset="/studio/marfen-pos-720.webp 720w, /studio/marfen-pos-1440.webp 1440w, /studio/marfen-pos.webp 2880w" sizes={sizes} width="2880" height="1800" alt={labels.pos} fetchpriority="high" decoding="async" data-vt="shot" />
+                    <figcaption>{labels.posLabel}</figcaption>
+                </figure>
+                <p class="notice">{content.demoNotice}</p>
+            </div>
+        </section>
+
+        <section class="cs-band shell" aria-labelledby="ctx-title">
+            <div><p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>{labels.context}</span></p><h2 id="ctx-title" data-reveal>{content.contextTitle}</h2></div>
+            <div class="cs-prose" data-reveal>{content.context.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </section>
+        <section class="cs-band shell" aria-labelledby="sol-title">
+            <div><p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>{labels.solution}</span></p><h2 id="sol-title" data-reveal>{content.solutionTitle}</h2></div>
+            <div class="cs-prose" data-reveal>{content.solution.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </section>
+
+        <section class="cs-list shell" aria-labelledby="feat-title">
+            <h2 id="feat-title" data-reveal>{content.featuresTitle}</h2>
+            <div>
+                {content.features.map((feature, index) => (
+                    <article data-reveal>
+                        <span class="cs-n" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                        <h3>{feature.title}</h3>
+                        <p>{feature.body}</p>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section class="cs-exp" aria-labelledby="exp-title">
+            <div class="shell">
+                <div class="cs-band cs-band--flush">
+                    <div><p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>{labels.experience}</span></p><h2 id="exp-title" data-reveal>{content.experienceTitle}</h2></div>
+                    <div class="cs-prose" data-reveal>{content.experience.map((paragraph) => <p>{paragraph}</p>)}</div>
+                </div>
+                <div class="cs-gallery">
+                    <figure class="cs-g cs-g--report" data-reveal>
+                        <img src="/studio/marfen-report-1440.webp" srcset="/studio/marfen-report-720.webp 720w, /studio/marfen-report-1440.webp 1440w, /studio/marfen-report.webp 2880w" sizes={halfSizes} width="2880" height="1800" alt={labels.report} loading="lazy" decoding="async" />
+                        <figcaption>{labels.reportLabel}</figcaption>
+                    </figure>
+                    <figure class="cs-g cs-g--inventory" data-reveal style="--d:120ms">
+                        <img src="/studio/marfen-inventory-1440.webp" srcset="/studio/marfen-inventory-720.webp 720w, /studio/marfen-inventory-1440.webp 1440w, /studio/marfen-inventory.webp 2880w" sizes={halfSizes} width="2880" height="2114" alt={labels.inventory} loading="lazy" decoding="async" />
+                        <figcaption>{labels.inventoryLabel}</figcaption>
+                    </figure>
+                    <figure class="cs-g cs-g--mobile" data-reveal style="--d:240ms">
+                        <img src="/studio/marfen-mobile-390.webp" srcset="/studio/marfen-mobile-390.webp 390w, /studio/marfen-mobile.webp 780w" sizes="(min-width: 1000px) 220px, 46vw" width="780" height="1688" alt={labels.mobile} loading="lazy" decoding="async" />
+                        <figcaption>{labels.mobileLabel}</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-list cs-list--eng shell" aria-labelledby="eng-title">
+            <h2 id="eng-title" data-reveal>{content.engineeringTitle}</h2>
+            <div>
+                {content.engineering.map((item, index) => (
+                    <article data-reveal>
+                        <span class="cs-n" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section class="cs-cta" aria-labelledby="cta-title">
+            <div class="shell">
+                <p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span><span>mgalvan.dev / {role}</span></p>
+                <h2 id="cta-title" data-reveal>{labels.contact}</h2>
+                <a class="btn" href={`${home}#contact`} data-reveal data-analytics-event="contact_cta_click" data-analytics-placement="case_cta">{content.contactCta} <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot" data-io>
+        <div class="shell">
+            <div class="cs-foot">
+                <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{role}</small></span></a>
+                <a href={`${home}#projects`}>{content.backCta} <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="foot__w" aria-hidden="true">mgalvan.dev</span>
+        </div>
+    </footer>
+</div>
+
+<script>
+    import "../../scripts/motion";
+</script>

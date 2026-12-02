@@ -2,6 +2,7 @@
 import "@fontsource/geist-sans/400.css";
 import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-sans/700.css";
+import "../styles/motion.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import AnalyticsEvents from "../components/analytics/analytics-events.astro";
@@ -28,24 +29,34 @@ interface Props {
     alternates?: AlternateLanguage[];
     noindex?: boolean;
     knowsAbout?: string[];
+    page?: "home" | "case";
 }
 
 const {
     lang,
     metadata,
-    role,
     canonicalPath = Astro.url.pathname,
     ogImage = SITE_URL + "/og-image.png",
-    ogType = "profile",
+    ogType = "website",
     alternates = [],
     noindex = false,
     knowsAbout = [],
+    page = "home",
 }: Props = Astro.props;
 
 const { title, description, ogImageAlt } = metadata;
+const stagingBuild = process.env.VERCEL_ENV === "preview";
+const robotsContent = stagingBuild
+    ? "noindex, nofollow, noarchive"
+    : noindex
+      ? "noindex, follow"
+      : "index, follow, max-image-preview:large";
 
 const canonicalURL = new URL(canonicalPath, SITE_URL).href;
 const ogImageURL = new URL(ogImage, SITE_URL).href;
+const imageAlt = ogImageURL === `${SITE_URL}/og-image.png`
+    ? lang === "es" ? "mgalvan.dev — estudio de software" : "mgalvan.dev — software studio"
+    : ogImageAlt;
 const alternateLanguages = alternates.filter(
     (alternate) =>
         alternate.lang !== lang && ["en", "es"].includes(alternate.lang),
@@ -56,46 +67,102 @@ const defaultAlternate = alternates.find(
 );
 
 const xHandle = `@${new URL(SOCIAL_LINKS.x).pathname.split("/")[1]}`;
+const es = lang === "es";
 const personId = `${SITE_URL}/#person`;
-const profilePageId = `${canonicalURL}#profile-page`;
-
+const organizationId = `${SITE_URL}/#organization`;
+const websiteId = `${SITE_URL}/#website`;
+const marfenId = "https://marfen.com.ar/#software";
+const homeURL = new URL(es ? "/es/" : "/", SITE_URL).href;
+const webPageId = `${canonicalURL}#webpage`;
+const breadcrumbId = `${canonicalURL}#breadcrumb`;
+const organizationDescription = es
+    ? "Estudio de software independiente con base en Santiago del Estero, Argentina. Desarrolla sitios web, software a medida, automatizaciones e integraciones e inteligencia artificial aplicada para empresas."
+    : "Independent software studio based in Santiago del Estero, Argentina. It builds websites, custom software, automation and integrations, and applied AI for businesses.";
 const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": profilePageId,
-    url: canonicalURL,
-    name: title,
-    headline: "Marco Galván | " + role,
-    description,
-    inLanguage: lang,
-    isPartOf: {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "Marco Galván",
-    },
-    mainEntity: {
-        "@type": "Person",
-        "@id": personId,
-        name: "Marco Galván",
-        url: SITE_URL,
-        image: {
-            "@type": "ImageObject",
-            url: ogImageURL,
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: "mgalvan.dev",
+            url: SITE_URL,
+            description: organizationDescription,
+            logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon-256x256.png`, width: 256, height: 256 },
+            image: new URL("/og-image.png", SITE_URL).href,
+            founder: { "@id": personId },
+            email: CONTACT_EMAIL_ADDRESS,
+            address: {
+                "@type": "PostalAddress",
+                addressLocality: "Santiago del Estero",
+                addressRegion: "Santiago del Estero",
+                addressCountry: "AR",
+            },
+            areaServed: { "@type": "Country", name: "Argentina" },
+            knowsLanguage: ["es", "en"],
+            knowsAbout,
+            contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "sales",
+                email: CONTACT_EMAIL_ADDRESS,
+                availableLanguage: ["Spanish", "English"],
+            },
+            sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.x],
         },
-        email: CONTACT_EMAIL_ADDRESS,
-        jobTitle: role,
-        homeLocation: {
-            "@type": "Place",
-            name: "Santiago del Estero, Argentina",
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            name: "mgalvan.dev",
+            url: SITE_URL,
+            inLanguage: ["es", "en"],
+            publisher: { "@id": organizationId },
         },
-        knowsLanguage: ["es", "en"],
-        knowsAbout,
-        sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.x],
-        mainEntityOfPage: {
-            "@id": profilePageId,
+        {
+            "@type": "Person",
+            "@id": personId,
+            name: "Marco Galván",
+            url: SITE_URL,
+            jobTitle: "Founder & Software Engineer",
+            address: { "@type": "PostalAddress", addressLocality: "Santiago del Estero", addressCountry: "AR" },
+            knowsLanguage: ["es", "en"],
+            knowsAbout,
+            sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.x],
         },
-    },
+        {
+            "@type": "SoftwareApplication",
+            "@id": marfenId,
+            name: "Marfen",
+            url: "https://marfen.com.ar/",
+            applicationCategory: "BusinessApplication",
+            description: es
+                ? "Software de gestión para comercios que reúne ventas, stock y caja."
+                : "Retail management software that brings sales, inventory and cash register management together.",
+            creator: { "@id": organizationId },
+        },
+        {
+            "@type": "WebPage",
+            "@id": webPageId,
+            url: canonicalURL,
+            name: title,
+            description,
+            inLanguage: lang,
+            isPartOf: { "@id": websiteId },
+            about: { "@id": page === "case" ? marfenId : organizationId },
+            primaryImageOfPage: { "@type": "ImageObject", url: ogImageURL },
+            ...(page === "case" && { breadcrumb: { "@id": breadcrumbId } }),
+        },
+        ...(page === "case"
+            ? [
+                  {
+                      "@type": "BreadcrumbList",
+                      "@id": breadcrumbId,
+                      itemListElement: [
+                          { "@type": "ListItem", position: 1, name: es ? "Inicio" : "Home", item: homeURL },
+                          { "@type": "ListItem", position: 2, name: "Marfen", item: canonicalURL },
+                      ],
+                  },
+              ]
+            : []),
+    ],
 };
 ---
 
@@ -111,13 +178,15 @@ const structuredData = {
         <meta name="author" content="Marco Galván" />
         <meta
             name="robots"
-            content={
-                noindex
-                    ? "noindex, follow"
-                    : "index, follow, max-image-preview:large"
-            }
+            content={robotsContent}
         />
-        <meta name="theme-color" content="#0a0a0a" />
+        <meta name="theme-color" content="#f6f4ee" />
+        <script is:inline>
+            document.documentElement.classList.add("js");
+            setTimeout(function () {
+                if (!document.documentElement.hasAttribute("data-motion")) document.documentElement.classList.add("rev-all");
+            }, 4000);
+        </script>
 
         <link rel="canonical" href={canonicalURL} />
 
@@ -137,13 +206,13 @@ const structuredData = {
         <meta property="og:description" content={description} />
         <meta property="og:type" content={ogType} />
         <meta property="og:url" content={canonicalURL} />
-        <meta property="og:site_name" content="Marco Galván" />
+        <meta property="og:site_name" content="mgalvan.dev" />
         <meta
             property="og:locale"
             content={lang === "en" ? "en_US" : "es_AR"}
         />
         <meta property="og:image" content={ogImageURL} />
-        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta property="og:image:alt" content={imageAlt} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
 
@@ -158,17 +227,11 @@ const structuredData = {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImageURL} />
-        <meta name="twitter:image:alt" content={ogImageAlt} />
+        <meta name="twitter:image:alt" content={imageAlt} />
         <meta name="twitter:site" content={xHandle} />
         <meta name="twitter:creator" content={xHandle} />
 
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="/favicon-32x32.png"
-        />
+        <link rel="icon" type="image/svg+xml" href="/studio/bridge.svg" />
 
         <script
             type="application/ld+json"
@@ -187,19 +250,19 @@ const structuredData = {
 
 <style is:global>
     :root {
-        background-color: #0a0a0a;
-        color: #fafafa;
-        color-scheme: dark;
+        background-color: #f6f4ee;
+        color: #191e1b;
+        color-scheme: light;
         font-family: "Geist Sans", sans-serif;
-        --site-bg: #0a0a0a;
-        --site-surface: #111111;
-        --site-surface-raised: #171717;
-        --site-text: #fafafa;
-        --site-text-muted: #a3a3a3;
-        --site-border: #262626;
-        --site-border-strong: #404040;
-        --site-border-input: #737373;
-        --site-accent: #4ade80;
+        --site-bg: #f6f4ee;
+        --site-surface: #f6f4ee;
+        --site-surface-raised: #ebece4;
+        --site-text: #191e1b;
+        --site-text-muted: #505951;
+        --site-border: #c9d0c7;
+        --site-border-strong: #98a79b;
+        --site-border-input: #5f7063;
+        --site-accent: #365f42;
         --site-container: 1120px;
         --site-radius-sm: 0.65rem;
         --site-radius-md: 1rem;
