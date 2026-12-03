@@ -36,7 +36,7 @@ const {
     lang,
     metadata,
     canonicalPath = Astro.url.pathname,
-    ogImage = SITE_URL + "/og-image.png",
+    ogImage = SITE_URL + "/social/og-software-studio-v2.png",
     ogType = "website",
     alternates = [],
     noindex = false,
@@ -54,9 +54,7 @@ const robotsContent = stagingBuild
 
 const canonicalURL = new URL(canonicalPath, SITE_URL).href;
 const ogImageURL = new URL(ogImage, SITE_URL).href;
-const imageAlt = ogImageURL === `${SITE_URL}/og-image.png`
-    ? lang === "es" ? "mgalvan.dev — estudio de software" : "mgalvan.dev — software studio"
-    : ogImageAlt;
+const imageAlt = ogImageAlt;
 const alternateLanguages = alternates.filter(
     (alternate) =>
         alternate.lang !== lang && ["en", "es"].includes(alternate.lang),
@@ -76,8 +74,8 @@ const homeURL = new URL(es ? "/es/" : "/", SITE_URL).href;
 const webPageId = `${canonicalURL}#webpage`;
 const breadcrumbId = `${canonicalURL}#breadcrumb`;
 const organizationDescription = es
-    ? "Estudio de software independiente con base en Santiago del Estero, Argentina. Desarrolla sitios web, software a medida, automatizaciones e integraciones e inteligencia artificial aplicada para empresas."
-    : "Independent software studio based in Santiago del Estero, Argentina. It builds websites, custom software, automation and integrations, and applied AI for businesses.";
+    ? "Estudio de software con base en Santiago del Estero, Argentina. Desarrolla sitios web, software a medida, automatizaciones e integraciones e inteligencia artificial aplicada para empresas."
+    : "Software Studio based in Santiago del Estero, Argentina. It builds websites, custom software, automation and integrations, and applied AI for businesses.";
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -88,7 +86,7 @@ const structuredData = {
             url: SITE_URL,
             description: organizationDescription,
             logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon-256x256.png`, width: 256, height: 256 },
-            image: new URL("/og-image.png", SITE_URL).href,
+            image: new URL("/social/og-software-studio-v2.png", SITE_URL).href,
             founder: { "@id": personId },
             email: CONTACT_EMAIL_ADDRESS,
             address: {

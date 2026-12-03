@@ -4,7 +4,11 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE_ORIGIN = "https://mgalvan.dev";
-const OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
+const OG_IMAGES = {
+  institutional: `${SITE_ORIGIN}/social/og-software-studio-v2.png`,
+  marfenEs: `${SITE_ORIGIN}/social/og-marfen-es-v1.png`,
+  marfenEn: `${SITE_ORIGIN}/social/og-marfen-en-v1.png`,
+};
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 const HOME_PAGES = {
@@ -14,7 +18,8 @@ const HOME_PAGES = {
     title: "Custom software studio in Argentina | mgalvan.dev",
     description:
       "Software studio based in Santiago del Estero, Argentina. Websites, custom software, automation and integrations, and applied AI for businesses.",
-    ogImageAlt: "mgalvan.dev — software studio",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
     canonical: `${SITE_ORIGIN}/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -28,7 +33,8 @@ const HOME_PAGES = {
     title: "Estudio de software a medida en Argentina | mgalvan.dev",
     description:
       "Estudio de software en Santiago del Estero, Argentina. Sitios web, software a medida, automatización e integraciones e IA aplicada para empresas.",
-    ogImageAlt: "mgalvan.dev — estudio de software",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
     canonical: `${SITE_ORIGIN}/es/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -45,7 +51,8 @@ const CASE_PAGES = {
     title: "Marfen case study: retail management software | mgalvan.dev",
     description:
       "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of an own product: capabilities, experience and documented architecture.",
-    ogImageAlt: "mgalvan.dev — software studio",
+    ogImage: OG_IMAGES.marfenEn,
+    ogImageAlt: "Marfen retail management case study with a real product interface",
     canonical: `${SITE_ORIGIN}/work/marfen/`,
     alternates: {
       en: `${SITE_ORIGIN}/work/marfen/`,
@@ -59,7 +66,8 @@ const CASE_PAGES = {
     title: "Marfen: caso de estudio de software para comercios | mgalvan.dev",
     description:
       "Marfen reúne ventas, stock, caja y reportes para comercios. Caso de estudio de un producto propio: capacidades, experiencia y arquitectura documentada.",
-    ogImageAlt: "mgalvan.dev — estudio de software",
+    ogImage: OG_IMAGES.marfenEs,
+    ogImageAlt: "Marfen, caso de estudio de gestión para comercios con una interfaz real del producto",
     canonical: `${SITE_ORIGIN}/es/trabajos/marfen/`,
     alternates: {
       en: `${SITE_ORIGIN}/work/marfen/`,
@@ -77,6 +85,8 @@ const CV_PAGES = {
     title: "Marco Antonio Galván Fernandez — Software Developer",
     description:
       "Software Developer with nearly five years of experience building web, mobile and SaaS products for startups, agencies and businesses. Experienced across product engineering, software architecture and the full development lifecycle, delivering software that solves real business problems.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio",
     canonical: `${SITE_ORIGIN}/cv/en/`,
     alternates: {
       en: `${SITE_ORIGIN}/cv/en/`,
@@ -91,6 +101,8 @@ const CV_PAGES = {
     title: "Marco Galván — CV de Desarrollador de Software",
     description:
       "CV en español de Marco Galván, Desarrollador de Software con experiencia construyendo productos web, móviles, SaaS y soluciones con inteligencia artificial.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software",
     canonical: `${SITE_ORIGIN}/cv/es/`,
     alternates: {
       en: `${SITE_ORIGIN}/cv/en/`,
@@ -246,7 +258,7 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
   );
   check(getMeta(html, "property", "og:type") === (page.ogType ?? "website"), `${route}: og:type is incorrect`);
   check(getMeta(html, "property", "og:url") === page.canonical, `${route}: og:url is incorrect`);
-  failures.push(...socialMetadataFailures(html, route));
+  failures.push(...socialMetadataFailures(html, route, page));
   check(getMeta(html, "name", "twitter:title") === page.title, `${route}: twitter:title is incorrect`);
   check(
     getMeta(html, "name", "twitter:description") === page.description,
@@ -339,6 +351,10 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
   check(application !== undefined, `${route}: JSON-LD SoftwareApplication entity is missing`);
   check(organization?.name === "mgalvan.dev", `${route}: Organization name is incorrect`);
   check(
+    organization?.image === OG_IMAGES.institutional,
+    `${route}: Organization image must use the institutional social image`,
+  );
+  check(
     website?.publisher?.["@id"] === `${SITE_ORIGIN}/#organization`,
     `${route}: WebSite publisher must reference the Organization`,
   );
@@ -358,6 +374,10 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
   check(webPage?.url === page.canonical, `${route}: WebPage url must match the canonical URL`);
   check(webPage?.["@id"] === `${page.canonical}#webpage`, `${route}: WebPage @id is incorrect`);
   check(webPage?.inLanguage === page.lang, `${route}: WebPage inLanguage is incorrect`);
+  check(
+    webPage?.primaryImageOfPage?.url === page.ogImage,
+    `${route}: WebPage primary image must match the route social image`,
+  );
   check(webPage?.isPartOf?.["@id"] === `${SITE_ORIGIN}/#website`, `${route}: WebPage must belong to the WebSite`);
   check(webPage?.name === page.title && webPage?.description === page.description, `${route}: WebPage name and description must mirror the metadata`);
   check(organization?.address?.addressLocality === "Santiago del Estero" && organization?.address?.addressCountry === "AR", `${route}: Organization address is incorrect`);
@@ -389,25 +409,29 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
 }
 
 async function verifySocialImage(staticRoot) {
-  const imagePath = join(staticRoot, "og-image.png");
-  let image;
-  try {
-    image = await readFile(imagePath);
-  } catch (error) {
-    check(false, `${relative(ROOT, staticRoot)}: unable to read og-image.png (${error.code ?? error.message})`);
-    return;
+  const images = [
+    "social/og-software-studio-v2.png",
+    "social/og-marfen-es-v1.png",
+    "social/og-marfen-en-v1.png",
+  ];
+  for (const imagePath of images) {
+    try {
+      const image = await readFile(join(staticRoot, imagePath));
+      failures.push(...socialImageFailures(image, join(relative(ROOT, staticRoot), imagePath)));
+    } catch (error) {
+      check(false, `${relative(ROOT, staticRoot)}: unable to read ${imagePath} (${error.code ?? error.message})`);
+    }
   }
-
-  failures.push(...socialImageFailures(image, relative(ROOT, staticRoot)));
+  check(images.length === 3, "exactly three versioned social images must be verified");
 }
 
-export function socialMetadataFailures(html, route) {
+export function socialMetadataFailures(html, route, page) {
   const expected = [
-    ["property", "og:image", OG_IMAGE, "og:image is incorrect"],
+    ["property", "og:image", page.ogImage, "og:image is incorrect"],
     ["property", "og:image:width", "1200", "og:image:width must be 1200"],
     ["property", "og:image:height", "630", "og:image:height must be 630"],
     ["name", "twitter:card", "summary_large_image", "Twitter card is missing or incorrect"],
-    ["name", "twitter:image", OG_IMAGE, "twitter:image is incorrect"],
+    ["name", "twitter:image", page.ogImage, "twitter:image is incorrect"],
   ];
   return expected
     .filter(([attribute, name, value]) => getMeta(html, attribute, name) !== value)
@@ -417,14 +441,15 @@ export function socialMetadataFailures(html, route) {
 export function socialImageFailures(image, label) {
   const result = [];
   if (!image.subarray(0, 8).equals(PNG_SIGNATURE)) {
-    result.push(`${label}: og-image.png is not a PNG`);
+    result.push(`${label}: social image is not a PNG`);
   }
   if (image.length < 24 || image.readUInt32BE(16) !== 1200) {
-    result.push(`${label}: og-image.png width is not 1200`);
+    result.push(`${label}: social image width is not 1200`);
   }
   if (image.length < 24 || image.readUInt32BE(20) !== 630) {
-    result.push(`${label}: og-image.png height is not 630`);
+    result.push(`${label}: social image height is not 630`);
   }
+  if (image.length > 250 * 1024) result.push(`${label}: social image exceeds 250 KB`);
   return result;
 }
 
@@ -516,10 +541,14 @@ async function verifySourceRenderingBoundary() {
 
   const sourceFiles = await listFiles(join(ROOT, "src"));
   for (const path of sourceFiles) {
-    if (!/\.(?:astro|ts|mjs|js)$/.test(path)) continue;
+    if (!/\.(?:astro|ts|mjs|js|json)$/.test(path)) continue;
     const source = await readText(path, "source runtime boundary");
     if (source === null) continue;
     const label = relative(ROOT, path);
+    check(
+      !/independent software studio|independent software consulting|estudio independiente|estudio de software independiente/i.test(source),
+      `${label}: outdated independent-studio identity remains in public source`,
+    );
     check(
       !/server:defer|<ServerIsland\b|<astro-server-island\b/i.test(source),
       `${label}: Server Island marker found in source`,
@@ -667,7 +696,7 @@ async function main() {
   console.log("Services V1 SEO verification passed.");
   console.log(`- static page roots: ${staticRoots.map((path) => relative(ROOT, path)).join(", ")}`);
   console.log("- verified Home/CV metadata, canonical, hreflang, JSON-LD, sitemap, and robots");
-  console.log("- verified shared PNG social image and 1200 × 630 dimensions");
+  console.log("- verified route-specific versioned PNG social images and 1200 × 630 dimensions");
   console.log("- verified /en redirect and static /es/ without page server fallback");
   console.log("- verified Vercel adapter boundary: static filesystem pages plus internal Actions runtime");
 }
