@@ -7,23 +7,22 @@ const readSource = (path) =>
 const readAsset = (path) =>
   readFile(new URL(`../public/${path}`, import.meta.url));
 
-test("the social image source uses the institutional studio identity", async () => {
-  const svg = await readSource("public/og-image.svg");
-  assert.match(svg, /mgalvan/);
-  assert.match(svg, /SOFTWARE STUDIO/i);
-  assert.match(svg, /width="1200"/);
-  assert.match(svg, /height="630"/);
-  assert.doesNotMatch(svg, /Marco Galv[aá]n|Software · Web · Automation/);
-});
-
-test("the published social image is a 1200 by 630 PNG", async () => {
-  const png = await readAsset("og-image.png");
-  assert.deepEqual(
-    png.subarray(0, 8),
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-  );
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
+test("the three versioned social images are optimized 1200 by 630 PNGs", async () => {
+  const assets = [
+    "social/og-software-studio-v2.png",
+    "social/og-marfen-es-v1.png",
+    "social/og-marfen-en-v1.png",
+  ];
+  for (const asset of assets) {
+    const png = await readAsset(asset);
+    assert.deepEqual(
+      png.subarray(0, 8),
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    );
+    assert.equal(png.readUInt32BE(16), 1200);
+    assert.equal(png.readUInt32BE(20), 630);
+    assert.ok(png.length <= 250 * 1024, `${asset} stays under 250 KB`);
+  }
 });
 
 test("Home and CV layouts use the shared PNG and declare its dimensions", async () => {
@@ -33,8 +32,19 @@ test("Home and CV layouts use the shared PNG and declare its dimensions", async 
   ]);
 
   for (const source of [homeLayout, cvLayout]) {
-    assert.match(source, /og-image\.png/);
+    assert.match(source, /social\/og-software-studio-v2\.png/);
     assert.match(source, /property="og:image:width"\s+content="1200"/);
     assert.match(source, /property="og:image:height"\s+content="630"/);
   }
+});
+
+test("the approved Marfen images are localized and remain route-specific", async () => {
+  const [english, spanish] = await Promise.all([
+    readSource("src/pages/work/marfen/index.astro"),
+    readSource("src/pages/es/trabajos/marfen/index.astro"),
+  ]);
+  assert.match(english, /ogImage="\/social\/og-marfen-en-v1\.png"/);
+  assert.match(spanish, /ogImage="\/social\/og-marfen-es-v1\.png"/);
+  assert.match(english, /Marfen retail management case study/);
+  assert.match(spanish, /caso de estudio de gestión para comercios/);
 });

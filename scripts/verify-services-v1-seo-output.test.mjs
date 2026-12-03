@@ -35,18 +35,20 @@ test("collects JSON-LD types declared as strings or string arrays", () => {
 const { socialImageFailures, socialMetadataFailures } = await import(
   "./verify-services-v1-seo-output.mjs"
 );
-const validImage = await readFile(new URL("../public/og-image.png", import.meta.url));
+const validImage = await readFile(new URL("../public/social/og-software-studio-v2.png", import.meta.url));
+const validImageUrl = "https://mgalvan.dev/social/og-software-studio-v2.png";
+const validPage = { ogImage: validImageUrl };
 const validMetadata = `
-  <meta property="og:image" content="https://mgalvan.dev/og-image.png">
+  <meta property="og:image" content="${validImageUrl}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://mgalvan.dev/og-image.png">
+  <meta name="twitter:image" content="${validImageUrl}">
 `;
 
 test("accepts the published PNG and absolute social metadata", () => {
   assert.deepEqual(socialImageFailures(validImage, "fixture"), []);
-  assert.deepEqual(socialMetadataFailures(validMetadata, "/"), []);
+  assert.deepEqual(socialMetadataFailures(validMetadata, "/", validPage), []);
 });
 
 test("rejects missing, truncated, or non-PNG image data without throwing", () => {
@@ -60,22 +62,22 @@ for (const [offset, dimension, size] of [[16, "width", 1200], [20, "height", 630
     const image = Buffer.from(validImage);
     image.writeUInt32BE(size - 1, offset);
     assert.deepEqual(socialImageFailures(image, "fixture"), [
-      `fixture: og-image.png ${dimension} is not ${size}`,
+      `fixture: social image ${dimension} is not ${size}`,
     ]);
   });
 }
 
 for (const [name, value, replacement] of [
-  ["og:image", "https://mgalvan.dev/og-image.png", "/og-image.png"],
+  ["og:image", validImageUrl, "/social/og-software-studio-v2.png"],
   ["og:image:width", "1200", "1199"],
   ["og:image:height", "630", "629"],
   ["twitter:card", "summary_large_image", "summary"],
-  ["twitter:image", "https://mgalvan.dev/og-image.png", "https://mgalvan.dev/og-image.svg"],
+  ["twitter:image", validImageUrl, "https://mgalvan.dev/social/og-software-studio-v3.png"],
 ]) {
   test(`rejects incorrect or missing ${name}`, () => {
     const tag = new RegExp(`<meta [^>]*["']${name}["'][^>]*>`);
     const invalidMetadata = validMetadata.replace(tag, (match) => match.replace(value, replacement));
-    assert.equal(socialMetadataFailures(invalidMetadata, "/es/").length, 1);
-    assert.equal(socialMetadataFailures(validMetadata.replace(tag, ""), "/es/").length, 1);
+    assert.equal(socialMetadataFailures(invalidMetadata, "/es/", validPage).length, 1);
+    assert.equal(socialMetadataFailures(validMetadata.replace(tag, ""), "/es/", validPage).length, 1);
   });
 }

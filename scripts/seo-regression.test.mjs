@@ -71,6 +71,40 @@ test("the page graph describes the organization, the page and the case breadcrum
   }
   assert.doesNotMatch(layout, /"@type": "(?:Service|Offer|Review|FAQPage|ProfilePage|AggregateRating)"/);
   assert.doesNotMatch(layout, /aggregateRating|ratingValue|priceRange|price:/);
+  assert.doesNotMatch(layout, /Independent Software Studio|Independent Software Consulting|Estudio independiente|estudio de software independiente/i);
+});
+
+test("Open Graph and Twitter share the approved institutional and localized case images", async () => {
+  const pages = {
+    enHome: await read("src/pages/index.astro"),
+    esHome: await read("src/pages/es/index.astro"),
+    enCase: await read("src/pages/work/marfen/index.astro"),
+    esCase: await read("src/pages/es/trabajos/marfen/index.astro"),
+  };
+  assert.match(layout, /ogImage = SITE_URL \+ "\/social\/og-software-studio-v2\.png"/);
+  assert.match(layout, /new URL\("\/social\/og-software-studio-v2\.png", SITE_URL\)\.href/);
+  assert.match(pages.enCase, /ogImage="\/social\/og-marfen-en-v1\.png"/);
+  assert.match(pages.esCase, /ogImage="\/social\/og-marfen-es-v1\.png"/);
+  assert.match(layout, /<meta name="twitter:card" content="summary_large_image"/);
+  assert.match(layout, /<meta name="twitter:image" content=\{ogImageURL\}/);
+  assert.match(layout, /<meta property="og:image" content=\{ogImageURL\}/);
+  assert.match(layout, /primaryImageOfPage: \{ "@type": "ImageObject", url: ogImageURL \}/);
+  assert.match(layout, /image: new URL\("\/social\/og-software-studio-v2\.png", SITE_URL\)\.href/);
+  assert.match(pages.enHome, /dictionaries\/en\.json/);
+  assert.match(pages.esHome, /dictionaries\/es\.json/);
+  assert.match(dictionaries.en.metadata.ogImageAlt, /Software Studio/);
+  assert.match(dictionaries.es.metadata.ogImageAlt, /Estudio de software/);
+  for (const file of [
+    "public/social/og-software-studio-v2.png",
+    "public/social/og-marfen-es-v1.png",
+    "public/social/og-marfen-en-v1.png",
+  ]) {
+    const image = await readFile(new URL(`../${file}`, import.meta.url));
+    assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${file} PNG signature`);
+    assert.equal(image.readUInt32BE(16), 1200, `${file} width`);
+    assert.equal(image.readUInt32BE(20), 630, `${file} height`);
+    assert.ok(image.length <= 250 * 1024, `${file} optimized size`);
+  }
 });
 
 test("indexing is only suppressed for staging builds, CV pages and PDFs", async () => {
