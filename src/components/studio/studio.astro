@@ -5,6 +5,7 @@ import ContactCta from "../contact-cta/contact-cta.astro";
 import ServiceGraphics from "./service-graphics.astro";
 import Split from "./split.astro";
 import HeroArches from "./hero-arches.astro";
+import { getRoute, getTranslation } from "../../data/routes.mjs";
 
 interface Props { dictionary: Dictionary; lang: Locale }
 const { dictionary: d, lang } = Astro.props;
@@ -17,8 +18,14 @@ const t = es ? {
 const descriptions = es ? ["Sitios, landing pages y plataformas que presentan tu empresa y facilitan el contacto con tus clientes.", "Sistemas y herramientas adaptados a tus procesos para organizar información y acompañar tu operación.", "Conectamos herramientas y automatizamos tareas para reducir el trabajo manual repetitivo.", "Diseñamos e implementamos soluciones de inteligencia artificial para resolver necesidades concretas de tu negocio."] : ["Websites, landing pages and platforms that present your business and make it easier for customers to get in touch.", "Systems and tools designed around your processes to organize information and support your operations.", "We connect tools and automate tasks to reduce repetitive manual work.", "We design and implement AI solutions to address specific business needs."];
 const names = es ? ["Desarrollo web", "Software a medida", "Automatización e integraciones", "Inteligencia artificial aplicada"] : ["Web development", "Custom software", "Automation and integrations", "Applied artificial intelligence"];
 const ids = ["web", "software", "automation", "ai"] as const;
-const home = es ? "/es/" : "/";
-const caseHref = es ? "/es/trabajos/marfen/" : "/work/marfen/";
+const homeRoute = getRoute("home", lang);
+const home = homeRoute.path;
+const translation = getTranslation(homeRoute, es ? "en" : "es");
+const caseHref = getRoute("marfen", lang).path;
+const softwareHref = getRoute("custom-software", lang).path;
+const automationHref = getRoute("automation", lang).path;
+const webHref = getRoute("web-development", lang).path;
+const partnershipHref = getRoute("partnership", lang).path;
 const lensFor = (natural: [number, number], region: [number, number, number]) => {
   const [width, height] = natural;
   const [x, y, w] = region;
@@ -42,7 +49,7 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
       <details class="menu" open>
         <summary>{t.menu}</summary>
         <div class="menu__links">
-          <a href="#projects">{t.work}</a><a href="#services">{t.services}</a><a href="#about">{t.studio}</a><a class="nav-cta" href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="nav">{t.talk} <span aria-hidden="true">↗</span></a><a class="lang" href={es ? "/" : "/es/"} hreflang={es ? "en" : "es"} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a>
+          <a href="#projects">{t.work}</a><a href="#services">{t.services}</a><a href="#about">{t.studio}</a><a class="nav-cta" href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="nav">{t.talk} <span aria-hidden="true">↗</span></a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a>}
         </div>
       </details>
       <script is:inline>if (matchMedia("(max-width: 760px)").matches) document.currentScript.previousElementSibling.removeAttribute("open");</script>
@@ -55,7 +62,7 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
           <p class="eyebrow" data-hero style="--d:0ms"><span class="dot" aria-hidden="true"></span><span>{t.eyebrow}</span></p>
           <h1 id="hero-title"><Split text={t.title} /></h1>
           <div class="hero__row" data-hero style="--d:650ms">
-            <p>{t.description}</p>
+            <p>{t.description} {es ? "Trabajamos de forma remota desde Argentina con empresas de Latinoamérica y otros mercados." : "Based in Argentina, we work remotely with businesses internationally."}</p>
             <div class="actions">
               <a class="btn" href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="hero">{t.primary} <span aria-hidden="true">↗</span></a>
               <a class="lnk" href="#projects">{t.secondary} <span aria-hidden="true">↓</span></a>
@@ -125,14 +132,14 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
               <div class="svc__d" id={`svc-panel-${id}`}>
                 <ServiceGraphics id={id} />
                 <p>{descriptions[i]}</p>
-                <div class="svc__cta"><a class="lnk lnk--out" href="#contact" data-service={id} data-analytics-event="service_cta_click" data-analytics-placement="service_card" data-analytics-service-id={id} aria-label={`${t.consult}: ${names[i]}`}>{t.consult} <span aria-hidden="true">↗</span></a></div>
+                <div class="svc__cta"><a class="lnk lnk--out" href="#contact" data-service={id} data-analytics-event="service_cta_click" data-analytics-placement="service_card" data-analytics-service-id={id} aria-label={`${t.consult}: ${names[i]}`}>{t.consult} <span aria-hidden="true">↗</span></a>{id === "software" && <a class="lnk lnk--out" href={softwareHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "automation" && <a class="lnk lnk--out" href={automationHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "web" && <a class="lnk lnk--out" href={webHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}</div>
               </div>
             </li>
           ))}
         </ul>
         <div class="svc__note" data-reveal>
           <strong>{t.continuity}</strong>
-          <div><p>{t.maintenance}</p><p class="principle">{t.aiPrinciple}</p></div>
+          <div><p>{t.maintenance}</p><p class="principle">{t.aiPrinciple}</p><p class="svc__partners">{es ? "¿Trabajás en una agencia, un estudio o una consultora?" : "Do you work at an agency, studio or consultancy?"} <a class="lnk lnk--out" href={partnershipHref}>{es ? "Conocé cómo colaboramos" : "See how we partner"} <span aria-hidden="true">↗</span></a></p></div>
         </div>
       </div>
     </section>
@@ -174,11 +181,11 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
 
     <ContactCta dictionary={d.contact} services={d.services.items} lang={lang} />
   </main>
-  <footer class="foot" data-io>
+  <footer class="foot">
     <div class="shell">
       <div class="foot__g">
         <div><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><p style="margin-top:18px">Santiago del Estero, Argentina</p></div>
-        <nav aria-label={d.footer.navigationLabel}><ul><li><a href="#projects">{t.work}</a></li><li><a href="#services">{t.services}</a></li><li><a href="#about">{t.studio}</a></li><li><a href="#contact">{t.contact}</a></li><li><a href={es ? "/" : "/es/"} hreflang={es ? "en" : "es"} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a></li></ul></nav>
+        <nav aria-label={d.footer.navigationLabel}><ul><li><a href="#projects">{t.work}</a></li><li><a href="#services">{t.services}</a></li><li><a href="#about">{t.studio}</a></li><li><a href="#contact">{t.contact}</a></li>{translation && <li><a href={translation.path} hreflang={translation.lang} data-language-switch aria-label={t.langLabel}>{es ? "EN" : "ES"}</a></li>}</ul></nav>
         <div><h3>{t.connect}</h3><ul><li><a href="mailto:elmacro11@gmail.com" data-analytics-event="external_contact_click" data-analytics-channel="email" data-analytics-placement="footer">Email ↗</a></li><li><a href="https://www.linkedin.com/in/mgalvan26/">LinkedIn ↗</a></li><li><a href="https://github.com/mgalvan-dev">GitHub ↗</a></li><li><a href="https://x.com/mgalvan_dev">X ↗</a></li></ul></div>
         <div><p>© mgalvan.dev<br />{t.rights}</p></div>
       </div>

@@ -1,0 +1,167 @@
+---
+interface Props { kind: "hero" | "scene" | "m1" | "m2" | "m3" | "m4"; labels?: string[] }
+const { kind, labels = ["", ""] } = Astro.props;
+---
+{kind === "hero" && (
+  <svg class="pt-visual pt-visual--hero" viewBox="0 0 500 440" fill="none" aria-hidden="true">
+    <path class="pt-arch" pathLength="1" d="M32 416V190a104 104 0 0 1 208 0V416" stroke="#78977e" />
+    <path class="pt-arch pt-arch--r" pathLength="1" d="M260 416V190a104 104 0 0 1 208 0V416" stroke="#78977e" />
+    <g class="pt-design">
+      <circle class="pt-chip pt-chip--1" cx="96" cy="128" r="9" fill="#1e3d29" />
+      <circle class="pt-chip pt-chip--2" cx="124" cy="128" r="9" fill="#91b497" />
+      <circle class="pt-chip pt-chip--3" cx="152" cy="128" r="9" fill="#d4e3d2" stroke="#1e3d29" stroke-width="1.5" />
+      <text x="176" y="137" font-size="22" font-weight="700" fill="#1e3d29" font-family="inherit">Aa</text>
+      <rect x="62" y="156" width="148" height="100" rx="3" fill="#f8f8f2" stroke="#8a9a8c" stroke-width="1.5" stroke-dasharray="4 3" />
+      <rect x="72" y="166" width="52" height="40" fill="#e8efe5" stroke="#a2b3a3" />
+      <path d="m72 166 52 40M124 166 72 206" stroke="#b4beb4" />
+      <path d="M134 172h64M134 184h48M134 196h58" stroke="#a2b3a3" stroke-width="3" stroke-linecap="round" />
+      <rect x="72" y="216" width="44" height="14" rx="2" stroke="#1e3d29" stroke-width="1.5" stroke-dasharray="3 2" />
+      <path d="M62 266h148M62 262v8M210 262v8" stroke="#78977e" />
+      <rect x="59.500" y="153.500" width="5" height="5" fill="#1e3d29" /><rect x="207.500" y="153.500" width="5" height="5" fill="#1e3d29" /><rect x="59.500" y="253.500" width="5" height="5" fill="#1e3d29" /><rect x="207.500" y="253.500" width="5" height="5" fill="#1e3d29" />
+    </g>
+    <g class="pt-eng">
+      <path d="M364 122v6M334 128h60M334 128v6M394 128v6" stroke="#1e3d29" stroke-width="1.2" />
+      <rect x="357" y="112" width="14" height="10" rx="1.500" fill="#1e3d29" />
+      <rect x="327" y="134" width="14" height="10" rx="1.500" fill="#91b497" stroke="#1e3d29" />
+      <rect x="387" y="134" width="14" height="10" rx="1.500" fill="#91b497" stroke="#1e3d29" />
+      <rect x="278" y="156" width="148" height="100" rx="4" fill="#1e3d29" />
+      <circle cx="289" cy="167" r="2.500" fill="#78977e" /><circle cx="299" cy="167" r="2.500" fill="#78977e" /><circle cx="309" cy="167" r="2.500" fill="#78977e" />
+      <g class="pt-code"><path class="pt-code__l pt-code__l--1" d="M290 184h28" stroke="#91b497" stroke-width="4" stroke-linecap="round" /><path class="pt-code__l pt-code__l--1" d="M324 184h40" stroke="#d4e3d2" stroke-width="4" stroke-linecap="round" /></g>
+      <g class="pt-code"><path class="pt-code__l pt-code__l--2" d="M300 198h46" stroke="#78977e" stroke-width="4" stroke-linecap="round" /><path class="pt-code__l pt-code__l--2" d="M352 198h24" stroke="#91b497" stroke-width="4" stroke-linecap="round" /></g>
+      <g class="pt-code"><path class="pt-code__l pt-code__l--3" d="M300 212h30" stroke="#d4e3d2" stroke-width="4" stroke-linecap="round" /><path class="pt-code__l pt-code__l--3" d="M336 212h52" stroke="#78977e" stroke-width="4" stroke-linecap="round" /></g>
+      <g class="pt-code"><path class="pt-code__l pt-code__l--4" d="M290 226h22" stroke="#91b497" stroke-width="4" stroke-linecap="round" /></g>
+      <path d="m290 244 4 4 7-8" stroke="#91b497" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" /><path d="M308 244h50" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <path class="pt-bridge" pathLength="1" d="M240 272h20" stroke="#1e3d29" stroke-width="3" stroke-linecap="round" />
+    <path class="pt-hand" pathLength="1" d="M136 270V292M364 270V292" stroke="#78977e" stroke-width="1.5" stroke-dasharray="1" />
+    <g class="pt-result">
+      <rect x="70" y="292" width="360" height="112" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M70 296a4 4 0 0 1 4-4h352a4 4 0 0 1 4 4v14H70z" fill="#1e3d29" /><circle cx="83" cy="301" r="2.500" fill="#78977e" /><circle cx="93" cy="301" r="2.500" fill="#78977e" /><rect x="190" y="297" width="120" height="8" rx="4" fill="#2f5a3d" />
+      <g class="pt-r-left"><path d="M92 392v-40a26 26 0 0 1 52 0v40z" fill="#b5d1b8" stroke="#1e3d29" stroke-width="2" /><path d="M158 336h72M158 350h56M158 364h66" stroke="#91b497" stroke-width="6" stroke-linecap="round" /></g>
+      <path d="M250 318V398" stroke="#a8bba9" stroke-dasharray="2 4" />
+      <circle class="pt-joint" cx="250" cy="358" r="4" fill="#1e3d29" />
+      <g class="pt-r-right"><path d="m276 332 4 4 7-9M276 350l4 4 7-9" stroke="#24643c" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /><path d="M296 332h70M296 350h54" stroke="#78977e" stroke-width="3" stroke-linecap="round" /><rect x="276" y="372" width="70" height="16" rx="3" fill="#1e3d29" /><path d="M286 380h30" stroke="#91b497" stroke-width="3" stroke-linecap="round" /></g>
+      <g class="pt-badge"><circle cx="410" cy="378" r="12" fill="#91b497" stroke="#1e3d29" stroke-width="2" /><path d="m404 378 4 4 8-9" stroke="#1e3d29" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" /></g>
+    </g>
+  </svg>
+)}
+{kind === "scene" && (
+  <svg class="pt-visual pt-visual--scene" viewBox="0 0 560 480" fill="none" aria-hidden="true">
+    <path d="M30 472V150a110 110 0 0 1 220 0V472z" fill="#e8f0e7" />
+    <path d="M310 472V150a110 110 0 0 1 220 0V472z" fill="#e8f0e7" />
+    <path d="M30 472V150a110 110 0 0 1 220 0V472" stroke="#78977e" stroke-width="1.5" />
+    <path d="M310 472V150a110 110 0 0 1 220 0V472" stroke="#78977e" stroke-width="1.5" stroke-dasharray="5 5" />
+    <path data-from="2" d="M310 472V150a110 110 0 0 1 220 0V472" stroke="#78977e" stroke-width="1.5" />
+    <text x="140" y="452" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1.200" fill="#1e3d29" font-family="inherit">{labels[0]}</text>
+    <text x="420" y="452" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1.200" fill="#1e3d29" font-family="inherit">{labels[1]}</text>
+    <g data-from="0">
+      <rect x="62" y="112" width="156" height="90" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="1.600" />
+      <path d="M62 116a4 4 0 0 1 4-4h148a4 4 0 0 1 4 4v10H62z" fill="#1e3d29" /><path d="M74 119h30M112 119h20" stroke="#91b497" stroke-width="3" stroke-linecap="round" />
+      <circle cx="82" cy="148" r="9" stroke="#1e3d29" stroke-width="1.500" /><circle cx="82" cy="148" r="3.500" fill="#1e3d29" />
+      <path d="M100 142h92M100 154h64" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <circle cx="76" cy="184" r="6.500" fill="#1e3d29" /><circle cx="94" cy="184" r="6.500" fill="#91b497" /><circle cx="112" cy="184" r="6.500" fill="#d4e3d2" stroke="#1e3d29" />
+      <rect x="140" y="174" width="18" height="18" rx="2" fill="#b5d1b8" stroke="#1e3d29" /><rect x="162" y="174" width="18" height="18" rx="2" fill="#d4e3d2" stroke="#1e3d29" /><rect x="184" y="174" width="18" height="18" rx="2" fill="#f8f8f2" stroke="#1e3d29" />
+    </g>
+    <g data-from="2">
+      <rect x="342" y="112" width="156" height="90" rx="3" fill="#1e3d29" />
+      <circle cx="354" cy="123" r="2.500" fill="#78977e" /><circle cx="364" cy="123" r="2.500" fill="#78977e" /><circle cx="374" cy="123" r="2.500" fill="#78977e" />
+      <path d="M354 144h30" stroke="#91b497" stroke-width="4" stroke-linecap="round" /><path d="M390 144h44" stroke="#d4e3d2" stroke-width="4" stroke-linecap="round" />
+      <path d="M366 158h50" stroke="#78977e" stroke-width="4" stroke-linecap="round" /><path d="M422 158h22" stroke="#91b497" stroke-width="4" stroke-linecap="round" />
+      <path d="M366 172h34" stroke="#d4e3d2" stroke-width="4" stroke-linecap="round" /><path d="M406 172h56" stroke="#78977e" stroke-width="4" stroke-linecap="round" />
+      <path d="M354 186h22" stroke="#91b497" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <path data-from="1" d="M218 156C228 156 224 200 232 200" stroke="#1e3d29" stroke-width="1.500" />
+    <path data-from="2" d="M342 156C332 156 336 200 328 200" stroke="#1e3d29" stroke-width="1.500" />
+    <g data-from="1">
+      <rect x="232" y="170" width="96" height="124" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="1.600" />
+      <path d="M244 184h36" stroke="#1e3d29" stroke-width="4" stroke-linecap="round" />
+      <rect x="244" y="202" width="11" height="11" rx="2" stroke="#1e3d29" stroke-width="1.400" /><path d="m246.500 207.500 3 3 4.500-6" stroke="#24643c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M262 208h52" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <rect x="244" y="224" width="11" height="11" rx="2" stroke="#1e3d29" stroke-width="1.400" /><path d="m246.500 229.500 3 3 4.500-6" stroke="#24643c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M262 230h40" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <rect x="244" y="246" width="11" height="11" rx="2" stroke="#1e3d29" stroke-width="1.400" /><path d="m246.500 251.500 3 3 4.500-6" stroke="#24643c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M262 252h46" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <rect x="244" y="268" width="11" height="11" rx="2" stroke="#1e3d29" stroke-width="1.400" /><path d="m246.500 273.500 3 3 4.500-6" stroke="#24643c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M262 274h34" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <path data-from="1" d="M250 316h60" stroke="#1e3d29" stroke-width="3" stroke-linecap="round" />
+    <g data-from="3">
+      <path d="M168 334V222m-5 8 5-8 5 8M163 326l5 8 5-8" stroke="#1e3d29" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M392 334V222m-5 8 5-8 5 8M387 326l5 8 5-8" stroke="#1e3d29" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" />
+      <g><circle cx="206" cy="202" r="9" fill="#91b497" stroke="#1e3d29" stroke-width="1.500" /><path d="m201.500 202 3 3 5.500-6.500" stroke="#1e3d29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g><circle cx="486" cy="202" r="9" fill="#91b497" stroke="#1e3d29" stroke-width="1.500" /><path d="m481.500 202 3 3 5.500-6.500" stroke="#1e3d29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g>
+    </g>
+    <g data-from="3">
+      <rect x="100" y="338" width="360" height="92" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M100 342a4 4 0 0 1 4-4h352a4 4 0 0 1 4 4v12H100z" fill="#1e3d29" /><circle cx="112" cy="346" r="2.500" fill="#78977e" /><circle cx="122" cy="346" r="2.500" fill="#78977e" />
+      <path d="M118 424v-34a22 22 0 0 1 44 0v34z" fill="#b5d1b8" stroke="#1e3d29" stroke-width="2" /><path d="M176 376h54M176 388h40M176 400h48" stroke="#91b497" stroke-width="5" stroke-linecap="round" />
+      <path d="M280 362V426" stroke="#a8bba9" stroke-dasharray="2 4" /><circle cx="280" cy="394" r="4" fill="#1e3d29" />
+      <path d="m304 376 4 4 7-9M304 394l4 4 7-9" stroke="#24643c" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /><path d="M324 376h66M324 394h50" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <rect x="400" y="402" width="44" height="14" rx="3" fill="#1e3d29" />
+    </g>
+    <g data-from="4">
+      <rect x="54" y="378" width="30" height="40" rx="2" fill="#d4e3d2" stroke="#1e3d29" stroke-width="1.500" />
+      <rect x="60" y="370" width="30" height="40" rx="2" fill="#f8f8f2" stroke="#1e3d29" stroke-width="1.500" /><path d="M67 382h16M67 391h12M67 400h14" stroke="#78977e" stroke-width="2.500" stroke-linecap="round" />
+      <circle cx="446" cy="344" r="14" fill="#91b497" stroke="#1e3d29" stroke-width="2" /><path d="m439.500 344 4.500 4.500 9-10.500" stroke="#1e3d29" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M462 392h22a14 14 0 0 0 14-14v-22m-6 8 6-8 6 8" stroke="#24643c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 5" />
+    </g>
+  </svg>
+)}
+{kind === "m1" && (
+  <svg class="pt-visual pt-visual--mode" viewBox="0 0 240 150" fill="none" aria-hidden="true">
+    <rect x="16" y="26" width="86" height="98" rx="3" fill="#f8f8f2" stroke="#8a9a8c" stroke-width="1.500" stroke-dasharray="4 3" />
+    <circle class="pt-m1-chip pt-m1-chip--1" cx="34" cy="44" r="6" fill="#1e3d29" /><circle class="pt-m1-chip pt-m1-chip--2" cx="52" cy="44" r="6" fill="#91b497" /><circle class="pt-m1-chip pt-m1-chip--3" cx="70" cy="44" r="6" fill="#d4e3d2" stroke="#1e3d29" />
+    <text x="26" y="86" font-size="28" font-weight="700" fill="#1e3d29" font-family="inherit">Aa</text>
+    <path d="M70 70h26M70 80h18" stroke="#a2b3a3" stroke-width="3" stroke-linecap="round" />
+    <path d="M28 108h62M28 103v10M90 103v10M59 105v6" stroke="#78977e" stroke-width="1.200" />
+    <path class="pt-m1-flow" pathLength="1" d="M108 75h22m-6-5 6 5-6 5" stroke="#1e3d29" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" />
+    <rect class="pt-ghost" x="140" y="34" width="70" height="22" rx="4" stroke="#78977e" stroke-width="1.500" stroke-dasharray="4 3" />
+    <rect class="pt-ghost" x="140" y="66" width="84" height="22" rx="4" stroke="#78977e" stroke-width="1.500" stroke-dasharray="4 3" />
+    <rect class="pt-ghost" x="140" y="98" width="84" height="28" rx="4" stroke="#78977e" stroke-width="1.500" stroke-dasharray="4 3" />
+    <g class="pt-built pt-built--1"><rect x="140" y="34" width="70" height="22" rx="4" fill="#1e3d29" /><path d="M152 45h30" stroke="#91b497" stroke-width="3" stroke-linecap="round" /></g>
+    <g class="pt-built pt-built--2"><rect x="140" y="66" width="84" height="22" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="1.600" /><path d="M150 77h28" stroke="#78977e" stroke-width="3" stroke-linecap="round" /><path d="M184 71v12" stroke="#24643c" stroke-width="2" stroke-linecap="round" /></g>
+    <g class="pt-built pt-built--3"><rect x="140" y="98" width="84" height="28" rx="4" fill="#d4e3d2" stroke="#1e3d29" stroke-width="1.600" /><circle cx="157" cy="112" r="6" fill="#91b497" /><path d="M169 108h40M169 117h28" stroke="#1e3d29" stroke-width="2.500" stroke-linecap="round" /></g>
+  </svg>
+)}
+{kind === "m2" && (
+  <svg class="pt-visual pt-visual--mode" viewBox="0 0 240 150" fill="none" aria-hidden="true">
+    <rect x="14" y="18" width="212" height="114" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+    <path d="M14 22a4 4 0 0 1 4-4h204a4 4 0 0 1 4 4v10H14z" fill="#1e3d29" />
+    <rect x="26" y="42" width="62" height="78" rx="2" fill="#eef2ec" /><path d="M34 54h40M34 66h28M34 78h36M34 90h24" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+    <rect x="100" y="42" width="114" height="30" rx="2" fill="#eef2ec" /><path d="M108 53h60M108 62h40" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+    <g class="pt-slot"><rect x="100" y="82" width="114" height="38" rx="3" stroke="#78977e" stroke-width="1.500" stroke-dasharray="4 3" /><path d="M157 95v12M151 101h12" stroke="#78977e" stroke-width="1.500" /></g>
+    <g class="pt-module">
+      <rect x="100" y="82" width="114" height="38" rx="3" fill="#1e3d29" />
+      <text x="110" y="108" font-size="22" font-weight="700" fill="#91b497" font-family="inherit">{"{ }"}</text>
+      <path d="M148 94h56M148 108h38" stroke="#d4e3d2" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <circle class="pt-prong" cx="100" cy="94" r="3.500" fill="#91b497" stroke="#1e3d29" /><circle class="pt-prong" cx="100" cy="108" r="3.500" fill="#91b497" stroke="#1e3d29" />
+    <g class="pt-m2-badge"><circle cx="212" cy="82" r="9" fill="#91b497" stroke="#1e3d29" stroke-width="1.500" /><path d="m207.500 82 3 3 5.500-6.500" stroke="#1e3d29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </svg>
+)}
+{kind === "m3" && (
+  <svg class="pt-visual pt-visual--mode" viewBox="0 0 240 150" fill="none" aria-hidden="true">
+    <g class="pt-tech">
+      <rect x="22" y="40" width="110" height="86" rx="3" fill="#1e3d29" />
+      <g class="pt-tech__lines"><path d="M34 58h30M70 58h34M34 72h44M84 72h22M34 86h26M66 86h40M34 100h34" stroke="#91b497" stroke-width="4" stroke-linecap="round" /></g>
+      <path d="M34 120v-5a4.500 4.500 0 0 1 9 0v5M43 120v-5a4.500 4.500 0 0 1 9 0v5" stroke="#91b497" stroke-width="1.500" />
+    </g>
+    <g class="pt-front">
+      <rect x="78" y="22" width="148" height="100" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M78 26a4 4 0 0 1 4-4h140a4 4 0 0 1 4 4v18H78z" fill="#b5d1b8" /><path d="M78 44h148" stroke="#1e3d29" stroke-width="1.500" />
+      <circle cx="96" cy="33" r="7" fill="#f8f8f2" stroke="#1e3d29" stroke-width="1.500" /><path d="m96 28.500 4.500 4.500-4.500 4.500-4.500-4.500z" fill="#1e3d29" />
+      <path d="M112 33h22M140 33h22" stroke="#1e3d29" stroke-width="2.500" stroke-linecap="round" />
+      <path d="M92 62h86M92 74h60" stroke="#91b497" stroke-width="5" stroke-linecap="round" />
+      <path d="M190 112V92a16 16 0 0 1 32 0v20z" fill="#b5d1b8" stroke="#1e3d29" stroke-width="1.600" />
+      <rect x="92" y="94" width="46" height="14" rx="2" fill="#1e3d29" /><path d="M100 101h20" stroke="#91b497" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </svg>
+)}
+{kind === "m4" && (
+  <svg class="pt-visual pt-visual--mode" viewBox="0 0 240 150" fill="none" aria-hidden="true">
+    <path d="M24 130h172" stroke="#78977e" stroke-width="1.200" />
+    <path d="M76 130V104a44 44 0 0 1 88 0v26z" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+    <path d="M96 102h48M96 114h34" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+    <path class="pt-ring" pathLength="1" d="M40 130V100a80 80 0 0 1 160 0v30" stroke="#1e3d29" stroke-width="1.600" />
+    <g class="pt-grow pt-grow--1"><rect x="46" y="92" width="24" height="30" rx="3" fill="#b5d1b8" stroke="#1e3d29" stroke-width="1.600" /><path d="M52 102h12M52 110h8" stroke="#1e3d29" stroke-width="2.500" stroke-linecap="round" /></g>
+    <g class="pt-grow pt-grow--2"><rect x="108" y="28" width="24" height="20" rx="3" fill="#1e3d29" /><path d="M114 38h12" stroke="#91b497" stroke-width="3" stroke-linecap="round" /></g>
+    <g class="pt-grow pt-grow--3"><rect x="170" y="92" width="24" height="30" rx="3" fill="#b5d1b8" stroke="#1e3d29" stroke-width="1.600" /><path d="M176 102h12M176 110h8" stroke="#1e3d29" stroke-width="2.500" stroke-linecap="round" /></g>
+    <path class="pt-m4-up" d="M218 124V92m-6 8 6-8 6 8" stroke="#24643c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}

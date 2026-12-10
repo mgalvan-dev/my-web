@@ -40,15 +40,13 @@ test("every commercial page has a bounded title and description that carry the b
   }
 });
 
-test("the homes state the studio, the market and the home town without stuffing", () => {
+test("the homes state the studio and remote international scope without stuffing", () => {
   const { en, es } = dictionaries;
   assert.match(es.metadata.title, /estudio de software/i);
-  assert.match(es.metadata.title, /Argentina/);
-  assert.match(es.metadata.description, /Santiago del Estero/);
+  assert.match(es.metadata.description, /Argentina.*remoto.*Latinoamérica/);
   assert.match(es.metadata.description, /software a medida/i);
   assert.match(en.metadata.title, /software studio/i);
-  assert.match(en.metadata.title, /Argentina/);
-  assert.match(en.metadata.description, /Santiago del Estero/);
+  assert.match(en.metadata.description, /Argentina.*remotely worldwide/);
   for (const { metadata } of [en, es]) {
     assert.doesNotMatch(metadata.description, /mejor|best|n[úu]mero 1|#1|garant|guarantee|barat|cheap/i);
     assert.ok(((metadata.description.match(/Argentina/g) ?? []).length) <= 1);
@@ -62,7 +60,6 @@ test("the page graph describes the organization, the page and the case breadcrum
     '"@type": "PostalAddress"',
     'addressLocality: "Santiago del Estero"',
     'addressCountry: "AR"',
-    'areaServed: { "@type": "Country", name: "Argentina" }',
     'applicationCategory: "BusinessApplication"',
     "primaryImageOfPage",
     "isPartOf: { \"@id\": websiteId }",
@@ -113,7 +110,7 @@ test("indexing is only suppressed for staging builds, CV pages and PDFs", async 
   const cvLayout = await read("src/layouts/CVLayout.astro");
   assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
   const config = await read("astro.config.mjs");
-  assert.match(config, /startsWith\("\/cv\/"\)/);
+  assert.match(config, /route\.published && route\.indexable/);
   const vercel = await readJson("vercel.json");
   const stagingRule = vercel.headers.filter(({ has }) => has);
   assert.equal(stagingRule.length, 1);

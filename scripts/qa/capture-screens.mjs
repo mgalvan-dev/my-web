@@ -6,6 +6,16 @@ const widths = [320, 375, 768, 900, 1024, 1100, 1440];
 const routes = [
   { id: "en", path: "/" },
   { id: "es", path: "/es/" },
+  { id: "marfen-en", path: "/work/marfen/" },
+  { id: "marfen-es", path: "/es/trabajos/marfen/" },
+  { id: "software-en", path: "/services/custom-software-development/" },
+  { id: "software-es", path: "/es/servicios/software-a-medida/" },
+  { id: "automation-en", path: "/services/automation-and-integrations/" },
+  { id: "automation-es", path: "/es/servicios/automatizacion-e-integraciones/" },
+  { id: "web-en", path: "/services/web-development/" },
+  { id: "web-es", path: "/es/servicios/desarrollo-web/" },
+  { id: "partnership-en", path: "/partnerships/" },
+  { id: "partnership-es", path: "/es/colaboraciones/" },
 ];
 const ignoredConsoleUrls = ["/_vercel/"];
 

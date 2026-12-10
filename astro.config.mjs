@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
+import { routes, getAlternates } from "./src/data/routes.mjs";
 
 export default defineConfig({
   output: "static",
@@ -15,21 +16,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith("/cv/"),
+      filter: (page) => routes.some((route) => route.path === new URL(page).pathname && route.published && route.indexable),
       serialize: (item) => {
         const path = new URL(item.url).pathname;
-        const paths = path === "/" || path === "/es/"
-          ? ["/", "/es/"]
-          : path === "/work/marfen/" || path === "/es/trabajos/marfen/"
-            ? ["/work/marfen/", "/es/trabajos/marfen/"]
-            : null;
-        if (paths) {
-          item.links = [
-            { lang: "en", url: new URL(paths[0], "https://mgalvan.dev").href },
-            { lang: "es", url: new URL(paths[1], "https://mgalvan.dev").href },
-            { lang: "x-default", url: new URL(paths[0], "https://mgalvan.dev").href },
-          ];
-        }
+        const route = routes.find((entry) => entry.path === path && entry.published && entry.indexable);
+        if (route) item.links = getAlternates(route).map(({ lang, href }) => ({ lang, url: new URL(href, "https://mgalvan.dev").href }));
         return item;
       },
       changefreq: "monthly",

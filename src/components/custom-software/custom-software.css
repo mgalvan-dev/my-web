@@ -1,0 +1,122 @@
+.software__nav a { min-width: 44px; }
+.software-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: center; min-height: min(760px, calc(100svh - 96px)); gap: 4vw; padding-block: 60px 100px; }
+.software-hero__copy { position: relative; z-index: 2; }
+.software-hero h1 { max-width: 12ch; margin: 32px 0; font-size: clamp(48px, 6.3vw, 104px); line-height: .96; letter-spacing: -.075em; }
+.software-lead { max-width: 42ch; color: var(--muted); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; }
+.software-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 30px; }
+.assembly { position: relative; width: 100%; max-width: 500px; justify-self: end; }
+.sw-visual { display: block; width: 100%; height: auto; overflow: visible; }
+.sw-visual--hero .sw-piece { transform-box: fill-box; transform-origin: center; }
+.sw-visual--hero .sw-loose { opacity: 0; }
+.sw-visual--hero .sw-link, .sw-visual--hero .sw-shell-line { stroke-dasharray: 1; }
+.capability-diagram { width: 100%; max-width: 220px; aspect-ratio: 1.6; justify-self: end; background: var(--mist); border-radius: 70px 70px 3px 3px; overflow: hidden; }
+.capability-diagram .sw-visual { height: 100%; }
+.capability-diagram .sw-tick, .capability-diagram .sw-line { stroke-dasharray: 1; }
+.software h2 { font-size: clamp(42px, 5.4vw, 86px); line-height: 1; letter-spacing: -.065em; }
+.software-problem { background: var(--forest); color: #f2f5ee; border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0; padding: calc(var(--arch) + 55px) 0 110px; }
+.software-problem__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); }
+.software-problem h2 { max-width: 11ch; margin-top: 30px; }
+.software-problem__intro { max-width: 45ch; margin-top: 30px !important; color: #c9d6c8; line-height: 1.7; }
+.software-problems { list-style: none; padding: 0; margin: 0; }
+.software-problems li { display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: start; border-top: 1px solid #6b8270; padding: 25px 0; }
+.software-problems span, .software-capabilities__list span, .software-process li > span { font-size: 12px; letter-spacing: .1em; color: var(--green); font-weight: 700; }
+.software-problems p { font-size: clamp(22px, 2.5vw, 36px); letter-spacing: -.04em; line-height: 1.15; }
+.software-capabilities { padding-block: 120px; }
+.software-capabilities__head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 64px; }
+.software-capabilities h2 { max-width: 9ch; }
+.software-capabilities__list article { display: grid; grid-template-columns: 60px minmax(0, 1fr) minmax(0, .7fr) minmax(135px, .52fr); gap: 20px; align-items: center; padding: 32px 0; border-top: 1px solid var(--line); }
+.software-capabilities__list h3 { font-size: clamp(27px, 3vw, 46px); letter-spacing: -.05em; line-height: 1.1; }
+.software-capabilities__list p, .software-process p { color: var(--muted); line-height: 1.6; max-width: 38ch; }
+.software-proof { background: var(--mist); border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0; padding: calc(var(--arch) + 50px) 0 110px; }
+.software-proof__inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
+.software-proof h2 { margin: 28px 0; }
+@media (min-width: 801px) { .software-proof h2 { font-size: clamp(34px, 4.4vw, 64px); } }
+.software-proof p:not(.eyebrow) { max-width: 48ch; color: #2d3a31; line-height: 1.65; margin-bottom: 16px; }
+.software-proof figure { margin: 0; }
+.software-proof img { width: 100%; border-radius: 180px 180px 4px 4px; }
+.software-proof figcaption { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 12px; }
+.software-process { display: grid; grid-template-columns: 1fr 1fr; gap: 10vw; padding-block: 120px; }
+.software-process h2 { margin-top: 30px; }
+.software-process ol { list-style: none; padding: 0; margin: 0; }
+.software-process li { display: grid; grid-template-columns: 48px 1fr; gap: 20px; border-top: 1px solid var(--line); padding: 24px 0; }
+.software-process li > span { position: relative; }
+.software-process li:not(:last-child) > span::after { content: ""; position: absolute; top: 24px; bottom: -25px; left: 7px; width: 1px; background: var(--green); opacity: .5; }
+.software-process h3 { font-size: 26px; letter-spacing: -.04em; margin-bottom: 8px; }
+.software-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; padding-bottom: 140px; }
+.software-faq h2 { font-size: clamp(38px, 4vw, 64px); }
+.software-faq details { border-top: 1px solid var(--line); }
+.software-faq details:last-child { border-bottom: 1px solid var(--line); }
+.software-faq summary { min-height: 64px; padding: 18px 0; cursor: pointer; font-weight: 700; line-height: 1.4; }
+.software-faq details p { color: var(--muted); line-height: 1.6; padding: 0 0 24px; }
+.software-close { background: var(--mist); border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0; padding: calc(var(--arch) + 45px) 0 calc(var(--arch) + 130px); }
+.software-close h2 { max-width: 12ch; margin: 30px 0; }
+.software-close p:not(.eyebrow) { max-width: 46ch; line-height: 1.6; margin-bottom: 30px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sw-visual--hero .sw-piece { animation: sw-gather 1100ms var(--ease-expo) calc(700ms + var(--n, 0) * 90ms) both; }
+  .sw-visual--hero .sw-piece--1 { --dx: -64px; --dy: -34px; --r: -8deg; --n: 0; }
+  .sw-visual--hero .sw-piece--2 { --dx: 70px; --dy: -52px; --r: 6deg; --n: 1; }
+  .sw-visual--hero .sw-piece--3 { --dx: -56px; --dy: 38px; --r: 5deg; --n: 2; }
+  .sw-visual--hero .sw-piece--4 { --dx: 76px; --dy: 44px; --r: -7deg; --n: 3; }
+  .sw-visual--hero .sw-loose { animation: sw-loose-out 700ms ease 1300ms both; }
+  .sw-visual--hero .sw-solid { animation: sw-fade-in 700ms ease 1300ms both; }
+  .sw-visual--hero .sw-content { animation: sw-content-in 900ms ease 1500ms both; }
+  .sw-visual--hero .sw-link { stroke-dasharray: 1; animation: sw-draw 800ms var(--ease-out) 2100ms both; }
+  .sw-visual--hero .sw-link--2 { animation-delay: 2350ms; }
+  .sw-visual--hero .sw-hub { transform-box: fill-box; transform-origin: center; animation: sw-pop 500ms var(--ease-out) 2900ms both; }
+  .sw-visual--hero .sw-shell-line { stroke-dasharray: 1; animation: sw-draw 1400ms var(--ease-io) 2400ms both; }
+  .sw-visual--hero .sw-shell-bg { animation: sw-fade-in 900ms ease 3100ms both; }
+  .sw-visual--hero .sw-header { animation: sw-header-in 800ms var(--ease-out) 3200ms both; }
+  .js .capability-diagram .sw-row { opacity: 0; transform: translateY(6px); transition: opacity 500ms ease calc(var(--i) * 110ms + 100ms), transform 600ms var(--ease-out) calc(var(--i) * 110ms + 100ms); }
+  .js .capability-diagram .sw-module { fill: #3d5f48; transition: fill 500ms ease 900ms; }
+  .js .capability-diagram .sw-newrow { opacity: 0; transform: translateY(-14px); transition: opacity 400ms ease 900ms, transform 700ms var(--ease-out) 900ms; }
+  .js .capability-diagram .sw-typed { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 900ms var(--ease-out) 200ms; }
+  .js .capability-diagram .sw-knob { transform: translateX(-14px); transition: transform 500ms var(--ease-out) 1000ms; }
+  .js .capability-diagram .sw-card-new { opacity: 0; transform: translateY(10px); transition: opacity 400ms ease 1700ms, transform 600ms var(--ease-out) 1700ms; }
+  .js .capability-diagram .sw-advance { transform: translateX(-61px); transition: transform 900ms var(--ease-expo) 400ms; }
+  .js .capability-diagram .sw-tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 500ms ease 1300ms; }
+  .js .capability-diagram .sw-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 600ms ease calc(var(--k, 0) * 140ms + 700ms); }
+  .js .capability-diagram .sw-hubcore { transform-box: fill-box; transform-origin: center bottom; transform: scale(.85); opacity: .5; transition: transform 600ms var(--ease-out), opacity 600ms ease; }
+  .js .capability-diagram .sw-node { opacity: 0; transition: opacity 500ms ease calc(var(--k, 0) * 140ms + 300ms), transform 800ms var(--ease-out) calc(var(--k, 0) * 140ms + 300ms); }
+  .js .capability-diagram .sw-node--1 { --k: 0; transform: translate(36px, 12px); }
+  .js .capability-diagram .sw-node--2 { --k: 1; transform: translate(-56px, 26px); }
+  .js .capability-diagram .sw-node--3 { --k: 2; transform: translate(-52px, -8px); }
+  .js .capability-diagram .sw-node--4 { --k: 3; transform: translate(34px, -18px); }
+  .sw-line--1 { --k: 0; } .sw-line--2 { --k: 1; } .sw-line--3 { --k: 2; } .sw-line--4 { --k: 3; }
+  .js .capability-diagram.is-entering .sw-row { opacity: 1; transform: none; }
+  .js .capability-diagram.is-entering .sw-module { fill: #91b497; }
+  .js .capability-diagram.is-entering .sw-newrow { opacity: 1; transform: none; }
+  .js .capability-diagram.is-entering .sw-typed { transform: scaleX(1); }
+  .js .capability-diagram.is-entering .sw-knob { transform: none; }
+  .js .capability-diagram.is-entering .sw-card-new { opacity: 1; transform: none; }
+  .js .capability-diagram.is-entering .sw-btn { animation: sw-press 450ms ease 1500ms; transform-box: fill-box; transform-origin: center; }
+  .js .capability-diagram.is-entering .sw-advance { transform: none; }
+  .js .capability-diagram.is-entering .sw-tick { stroke-dashoffset: 0; }
+  .js .capability-diagram.is-entering .sw-line { stroke-dashoffset: 0; }
+  .js .capability-diagram.is-entering .sw-hubcore { transform: none; opacity: 1; }
+  .js .capability-diagram.is-entering .sw-node { opacity: 1; transform: none; }
+  @supports (animation-timeline: view()) {
+    .software-proof img { animation: proof-approach linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .software-process li > span::after { transform-origin: top; animation: process-connect linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+  }
+}
+@keyframes sw-gather { from { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } to { transform: none; } }
+@keyframes sw-loose-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sw-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sw-content-in { from { opacity: .15; } to { opacity: 1; } }
+@keyframes sw-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sw-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes sw-header-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes sw-press { 0%, 100% { transform: scale(1); } 45% { transform: scale(.92); } }
+@keyframes proof-approach { from { transform: translateY(30px); } to { transform: translateY(0); } }
+@keyframes process-connect { from { transform: scaleY(.1); } to { transform: scaleY(1); } }
+@media (max-width: 800px) {
+  .software-hero, .software-problem__inner, .software-proof__inner, .software-process, .software-faq { grid-template-columns: 1fr; }
+  .software-hero { padding-block: 30px 90px; }
+  .assembly { max-width: 360px; justify-self: center; }
+  .software-capabilities__list article { grid-template-columns: 36px 1fr; }
+  .software-capabilities__list article p { grid-column: 2; }
+  .capability-diagram { grid-column: 2; justify-self: start; width: min(55%, 200px); }
+  .software-capabilities, .software-process { padding-block: 80px; }
+  .software-faq { padding-bottom: 100px; }
+  .software__nav .nav-cta { display: none; }
+}

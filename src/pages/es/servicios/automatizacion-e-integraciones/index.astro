@@ -1,0 +1,10 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import Automation from "../../../../components/automation/automation.astro";
+import { automation } from "../../../../data/automation";
+import { getRoute, getAlternates } from "../../../../data/routes.mjs";
+const route = getRoute("automation", "es");
+---
+<Layout lang="es" metadata={automation.es.metadata} role="Estudio de software" canonicalPath={route.path} alternates={getAlternates(route)}>
+  <Automation lang="es" />
+</Layout>

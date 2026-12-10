@@ -1,0 +1,161 @@
+---
+import "../../styles/arcos.css";
+import "./partnerships.css";
+import PartnershipVisual from "./partnership-visual.astro";
+import { partnerships } from "../../data/partnerships";
+import { getRoute, getTranslation } from "../../data/routes.mjs";
+
+interface Props { lang: "en" | "es" }
+const { lang } = Astro.props;
+const t = partnerships[lang];
+const home = getRoute("home", lang).path;
+const marfen = getRoute("marfen", lang).path;
+const serviceHrefs = [getRoute("web-development", lang).path, getRoute("custom-software", lang).path, getRoute("automation", lang).path];
+const translation = getTranslation(getRoute("partnership", lang), lang === "es" ? "en" : "es");
+const contact = `${home}?service=partnership#contact`;
+const cardHrefs = [marfen, serviceHrefs[0]];
+const modeKinds = ["m1", "m2", "m3", "m4"] as const;
+const num = (i: number) => String(i + 1).padStart(2, "0");
+---
+<div class="ar partnerships">
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="hdr shell">
+    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
+    <nav class="cnav pt-nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="pt-hero shell" aria-labelledby="pt-title">
+      <div class="pt-hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{t.eyebrow}</p>
+        <h1 id="pt-title">{t.title}</h1>
+        <p class="pt-lead">{t.intro}</p>
+        <div class="pt-actions"><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><a class="lnk" href="#collaboration">{t.flowLabel} <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="pt-hero__visual" aria-hidden="true"><PartnershipVisual kind="hero" /></div>
+    </section>
+
+    <section class="pt-challenge" aria-labelledby="pt-challenge-title"><div class="shell pt-challenge__inner">
+      <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / {t.challengeLabel}</p><h2 id="pt-challenge-title">{t.challenge}</h2><p class="pt-challenge__intro">{t.challengeIntro}</p></div>
+      <ul class="pt-situations">{t.situations.map((item, i) => <li><span aria-hidden="true">{num(i)}</span><p>{item}</p></li>)}</ul>
+    </div></section>
+
+    <section class="pt-modes shell" aria-labelledby="pt-modes-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / {t.modesLabel}</p>
+      <h2 id="pt-modes-title">{t.modesTitle}</h2>
+      <div class="pt-modes__grid">{t.modes.map(([title, body], i) => <article>
+        <div class="pt-mode" aria-hidden="true"><PartnershipVisual kind={modeKinds[i]} /></div>
+        <p class="pt-number">{num(i)}</p><h3>{title}</h3><p>{body}</p>
+      </article>)}</div>
+      <p class="pt-modes__note">{t.modesNote}</p>
+      <nav class="pt-links" aria-label={t.servicesLabel}>{t.serviceLinks.map((label, i) => <a class="lnk lnk--out" href={serviceHrefs[i]}>{label} <span aria-hidden="true">↗</span></a>)}</nav>
+    </section>
+
+    <section class="pt-flow" id="collaboration" aria-labelledby="pt-flow-title"><div class="shell">
+      <div class="pt-flow__head"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>03 / {t.flowLabel}</p><h2 id="pt-flow-title">{t.flowTitle}</h2><p>{t.flowIntro}</p></div>
+      <div class="pt-stage" data-pt-stage>
+        <div class="pt-stage__scene">
+          <p class="pt-stage__tag"><span class="dot" aria-hidden="true"></span>{t.flowTag}</p>
+          <PartnershipVisual kind="scene" labels={t.lanes} />
+        </div>
+        <ol class="pt-stage__steps" aria-label={t.flowAria}>{t.flowSteps.map(([title, body], i) => <li data-pt-step><span aria-hidden="true">{num(i)}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+      </div>
+      <p class="pt-stage__caption">{t.flowCaption}</p>
+    </div></section>
+
+    <section class="pt-proof shell" aria-labelledby="pt-proof-title">
+      <div class="pt-proof__head"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>04 / {t.proofLabel}</p><h2 id="pt-proof-title">{t.proofTitle}</h2><p>{t.proofIntro}</p></div>
+      <div class="pt-proof__cards">{t.proofCards.map((card, i) => <article>
+        <figure class="pt-browser">
+          <div class="pt-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{i === 0 ? "marfen.com.ar" : lang === "es" ? "mgalvan.dev/es" : "mgalvan.dev"}</span></div>
+          {i === 0
+            ? <img src="/studio/marfen-pos-720.webp" srcset="/studio/marfen-pos-720.webp 720w, /studio/marfen-pos-1440.webp 1440w" sizes="(min-width: 900px) 46vw, 100vw" width="2880" height="1800" alt={card.alt} loading="lazy" decoding="async" />
+            : <img src={`/studio/web-evidence-${lang}-card.webp`} width="960" height="600" sizes="(min-width: 900px) 46vw, 100vw" alt={card.alt} loading="lazy" decoding="async" />}
+        </figure>
+        <p class="pt-proof__tag">{card.tag}</p><h3>{card.title}</h3><p>{card.body}</p>
+        <a class="lnk lnk--out" href={cardHrefs[i]}>{card.link} <span aria-hidden="true">↗</span></a>
+      </article>)}</div>
+      <ul class="pt-aspects">{t.proofAspects.map((aspect) => <li>{aspect}</li>)}</ul>
+      <p class="pt-proof__more">{t.proofMore} <a class="lnk lnk--out" href={serviceHrefs[1]}>{t.serviceLinks[1]} <span aria-hidden="true">↗</span></a> <a class="lnk lnk--out" href={serviceHrefs[2]}>{t.serviceLinks[2]} <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="pt-principles" aria-labelledby="pt-principles-title"><div class="shell">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>05 / {t.principlesLabel}</p>
+      <h2 id="pt-principles-title">{t.principlesTitle}</h2>
+      <ul class="pt-principles__grid">{t.principles.map(([title, body], i) => <li><span aria-hidden="true">{num(i)}</span><h3>{title}</h3><p>{body}</p></li>)}</ul>
+      <p class="pt-principles__note">{t.principlesNote}</p>
+    </div></section>
+
+    <section class="pt-faq shell" aria-labelledby="pt-faq-title"><h2 id="pt-faq-title">{t.faqTitle}</h2><div>{t.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+
+    <section class="pt-close" aria-labelledby="pt-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="pt-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
+</div>
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const modes = document.querySelectorAll<HTMLElement>(".pt-mode");
+  const stage = document.querySelector<HTMLElement>("[data-pt-stage]");
+  if (!("IntersectionObserver" in window)) {
+    modes.forEach((mode) => mode.classList.add("is-visible"));
+  } else if (!reduce) {
+    const lifecycle = new AbortController();
+    addEventListener("pagehide", (event) => {
+      if (!event.persisted) lifecycle.abort();
+    }, { once: true });
+
+    const reveal = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0.35 });
+    modes.forEach((mode) => reveal.observe(mode));
+
+    if (stage) {
+      const items = [...stage.querySelectorAll<HTMLElement>("[data-pt-step]")];
+      const parts = [...stage.querySelectorAll<SVGElement>("[data-from]")];
+      const wide = matchMedia("(min-width: 900px)");
+      let current = -1;
+      let pending = 0;
+      const apply = (index: number) => {
+        if (index === current) return;
+        current = index;
+        stage.dataset.step = String(index);
+        items.forEach((item, i) => item.classList.toggle("is-active", i === index));
+        parts.forEach((part) => part.classList.toggle("is-on", Number(part.dataset.from) <= index));
+      };
+      const update = () => {
+        pending = 0;
+        const line = innerHeight * (wide.matches ? 0.5 : 0.66);
+        let index = 0;
+        items.forEach((item, i) => {
+          if (item.getBoundingClientRect().top <= line) index = i;
+        });
+        apply(index);
+      };
+      const request = () => {
+        if (!pending) pending = requestAnimationFrame(update);
+      };
+      const watch = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          addEventListener("scroll", request, { passive: true, signal: lifecycle.signal });
+          addEventListener("resize", request, { passive: true, signal: lifecycle.signal });
+          request();
+        } else {
+          removeEventListener("scroll", request);
+          removeEventListener("resize", request);
+          request();
+        }
+      }, { rootMargin: "20% 0px 20% 0px" });
+      stage.classList.add("is-live");
+      update();
+      watch.observe(stage);
+      lifecycle.signal.addEventListener("abort", () => {
+        cancelAnimationFrame(pending);
+        reveal.disconnect();
+        watch.disconnect();
+      });
+    }
+  }
+</script>

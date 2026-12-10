@@ -1,0 +1,59 @@
+---
+interface Props { kind: "hero" | "process" | "integration" | "sync" | "ai" }
+const { kind } = Astro.props;
+---
+{kind === "hero" ? (
+  <svg class="visual visual--hero" viewBox="0 0 480 440" fill="none" aria-hidden="true">
+    <path d="M24 405V223C24 103 120 24 240 24s216 79 216 199v182" stroke="#78977e" />
+    <path d="M122 206h54m128 0h54" stroke="#59745e" stroke-width="2" />
+    <path d="m165 200 11 6-11 6m128-12 11 6-11 6" stroke="#59745e" stroke-width="2" />
+    <g class="visual__hero-order">
+      <rect x="51" y="143" width="75" height="125" rx="5" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M66 164h45M66 177h32M66 201h45M66 213h37" stroke="#78977e" stroke-width="4" stroke-linecap="round" />
+      <path d="M67 241h19" stroke="#1e3d29" stroke-width="4" stroke-linecap="round" />
+    </g>
+    <g class="visual__hero-engine">
+      <rect x="177" y="112" width="126" height="188" rx="63" fill="#d4e3d2" stroke="#1e3d29" stroke-width="2" />
+      <rect x="200" y="164" width="80" height="85" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M214 184h30m-30 16h49m-49 16h24" stroke="#78977e" stroke-width="4" stroke-linecap="round" />
+      <path class="visual__check" d="m244 229 8 8 15-17" stroke="#24643c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g class="visual__hero-result">
+      <rect x="354" y="143" width="75" height="125" rx="5" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M369 163h45m-45 16h45m-45 16h45m-45 16h45" stroke="#78977e" stroke-width="4" stroke-linecap="round" />
+      <path d="M369 239h24" stroke="#24643c" stroke-width="5" stroke-linecap="round" />
+      <circle cx="411" cy="244" r="16" fill="#1e3d29" />
+      <path d="m404 244 5 5 9-11" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+) : (
+  <svg class:list={["visual", `visual--${kind}`]} viewBox="0 0 240 150" fill="none" aria-hidden="true">
+    {kind === "process" && <g>
+      <rect x="20" y="47" width="49" height="61" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+      <path d="M30 62h28M30 72h20M30 82h24" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <path d="M70 77h25m-7-5 7 5-7 5" stroke="#1e3d29" stroke-width="2" />
+      <g class="visual__action"><rect x="98" y="51" width="42" height="53" rx="21" fill="#91b497" stroke="#1e3d29" stroke-width="2" /><path d="m110 77 6 6 12-14" stroke="#1e3d29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <path d="M143 77h25m-7-5 7 5-7 5" stroke="#1e3d29" stroke-width="2" />
+      <g class="visual__result"><rect x="171" y="51" width="49" height="53" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M181 65h29M181 75h19M181 87h26" stroke="#24643c" stroke-width="3" stroke-linecap="round" /></g>
+    </g>}
+    {kind === "integration" && <g>
+      <rect x="16" y="43" width="66" height="66" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M16 58h66M27 71h22M27 82h34M27 93h27" stroke="#78977e" stroke-width="3" />
+      <rect x="158" y="43" width="66" height="66" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M158 58h66M169 71h32M169 82h20M169 93h29" stroke="#78977e" stroke-width="3" />
+      <path d="M86 69h65m-8-6 8 6-8 6M154 86H89m8-6-8 6 8 6" stroke="#1e3d29" stroke-width="2" />
+      <rect class="visual__request" x="90" y="64" width="12" height="10" rx="2" fill="#24643c" /><rect class="visual__response" x="138" y="81" width="12" height="10" rx="2" fill="#91b497" />
+    </g>}
+    {kind === "sync" && <g>
+      <rect x="17" y="39" width="76" height="77" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M17 58h76M17 77h76M17 96h76M42 39v77" stroke="#78977e" stroke-width="2" />
+      <rect x="147" y="39" width="76" height="77" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M147 58h76M147 77h76M147 96h76M172 39v77" stroke="#78977e" stroke-width="2" />
+      <path d="M99 76h40m-8-6 8 6-8 6" stroke="#1e3d29" stroke-width="2" />
+      <path d="M50 68h30m-30 19h24" stroke="#24643c" stroke-width="4" stroke-linecap="round" /><path class="visual__record" d="M180 68h30m-30 19h24" stroke="#24643c" stroke-width="4" stroke-linecap="round" />
+    </g>}
+    {kind === "ai" && <g>
+      <path d="M25 41h58v74H25z" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M35 55h37M35 65h27M35 75h35M35 85h20M35 95h31" stroke="#78977e" stroke-width="3" stroke-linecap="round" />
+      <path d="M85 77h18m-6-5 6 5-6 5" stroke="#1e3d29" stroke-width="2" />
+      <rect x="105" y="54" width="36" height="46" rx="18" fill="#1e3d29" /><path d="M116 69h14m-14 8h14m-14 8h14" stroke="#d4e3d2" stroke-width="2" />
+      <path d="M143 77h14m-6-5 6 5-6 5" stroke="#1e3d29" stroke-width="2" />
+      <g class="visual__classified"><rect x="160" y="43" width="55" height="18" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><rect x="160" y="69" width="55" height="18" rx="3" fill="#91b497" stroke="#1e3d29" stroke-width="2" /><rect x="160" y="95" width="55" height="18" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M169 52h27m-27 26h32m-32 26h22" stroke="#1e3d29" stroke-width="3" stroke-linecap="round" /></g>
+    </g>}
+  </svg>
+)}

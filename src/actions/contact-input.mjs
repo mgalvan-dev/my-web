@@ -35,6 +35,7 @@ export const SERVICE_LABELS = Object.freeze({
   software: Object.freeze({ es: "Software a medida", en: "Custom software" }),
   ai: Object.freeze({ es: "Inteligencia artificial aplicada", en: "Applied artificial intelligence" }),
   maintenance: Object.freeze({ es: "Mantenimiento y evolución", en: "Maintenance and evolution" }),
+  partnership: Object.freeze({ es: "Colaboraciones tecnológicas", en: "Development partnerships" }),
   unsure: Object.freeze({ es: "Otro / todavía no lo sé", en: "Something else / not sure yet" }),
 });
 

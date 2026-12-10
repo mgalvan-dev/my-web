@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { after, before, describe, test } from "node:test";
 import { chromium } from "playwright";
 
-import { CASE_PATHS, HOME_ROUTES, PUBLIC_ROUTES, SERVICE_IDS } from "../fixtures/studio-contract.mjs";
+import { CASE_PATHS, HOME_ROUTES, PUBLIC_ROUTES, PARTNERSHIP_ROUTES, SERVICE_IDS, SERVICE_ROUTES } from "../fixtures/studio-contract.mjs";
 import { startDevServer } from "./server.mjs";
 
 const dictionaries = {
@@ -99,6 +99,516 @@ const fillLead = async (page, overrides = {}) => {
 };
 
 describe("navigation", () => {
+  test("web hero stages wireframe, design and responsive states and rests on the finished composition", async () => {
+    for (const width of [375, 1280]) {
+      const reduced = await openPage("/es/servicios/desarrollo-web/", { width });
+      const wireOpacity = await reduced.page.locator(".web-hero__wire").evaluate((element) => getComputedStyle(element).opacity);
+      const phoneWireOpacity = await reduced.page.locator(".web-hero__phone-wire").evaluate((element) => getComputedStyle(element).opacity);
+      assert.equal(wireOpacity, "0");
+      assert.equal(phoneWireOpacity, "0");
+      assert.equal(await reduced.page.locator(".web-hero__phone").evaluate((element) => getComputedStyle(element).animationName), "none");
+      await reduced.context.close();
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/servicios/desarrollo-web/`);
+      const names = await page.evaluate(() => ["wire", "phone-wire", "phone", "design", "cta"].map((part) => getComputedStyle(document.querySelector(`.web-hero__${part}`)).animationName));
+      assert.deepEqual(names, ["web-wire", "web-wire", "web-pop-in", "web-rise", "web-grow-x"]);
+      assert.equal(await page.locator(".web-hero__dot").count(), 3);
+      await context.close();
+    }
+  });
+  test("the evidence stage pins, holds each chapter and never overlaps its frames", async () => {
+    const viewports = [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }];
+    for (const lang of ["es", "en"]) {
+      const path = lang === "es" ? "/es/servicios/desarrollo-web/" : "/services/web-development/";
+      for (const viewport of viewports) {
+        const context = await browser.newContext({ viewport, reducedMotion: "no-preference" });
+        const page = await context.newPage();
+        await page.goto(`${server.baseUrl}${path}`, { waitUntil: "networkidle" });
+        const stage = page.locator("[data-web-stage]");
+        assert.equal(await stage.evaluate((element) => element.classList.contains("is-live")), true);
+        const at = async (fraction) => {
+          await stage.evaluate((element, f) => {
+            const top = parseFloat(element.style.getPropertyValue("--top"));
+            const run = parseFloat(element.style.getPropertyValue("--run"));
+            scrollTo({ top: scrollY + element.getBoundingClientRect().top - top + f * run, behavior: "instant" });
+          }, fraction);
+          await page.waitForTimeout(1100);
+          return stage.evaluate((element) => {
+            const rect = (selector) => element.querySelector(selector).getBoundingClientRect();
+            const browserRect = rect(".web-browser");
+            const phoneRect = rect(".web-phone");
+            const railRect = rect(".web-stage__rail");
+            const stickyRect = rect("[data-web-sticky]");
+            const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+            return {
+              s: Number(element.style.getPropertyValue("--s")),
+              chapter: element.dataset.chapter,
+              stickyTop: Math.round(stickyRect.top),
+              stickyHeight: Math.round(stickyRect.height),
+              overlaps: overlap(browserRect, phoneRect) || overlap(browserRect, railRect) || overlap(phoneRect, railRect),
+              browserTransform: getComputedStyle(element.querySelector(".web-browser__view img")).transform,
+              phoneTransform: getComputedStyle(element.querySelector(".web-phone__view img")).transform,
+            };
+          });
+        };
+        const first = await at(0.02);
+        const stillFirst = await at(0.12);
+        const transition = await at(0.2);
+        const second = await at(0.3);
+        const stillSecond = await at(0.45);
+        await stage.evaluate((element) => {
+          const top = parseFloat(element.style.getPropertyValue("--top"));
+          const run = parseFloat(element.style.getPropertyValue("--run"));
+          scrollTo({ top: scrollY + element.getBoundingClientRect().top - top + 0.98 * run, behavior: "instant" });
+        });
+        await page.waitForTimeout(80);
+        const easing = await stage.evaluate((element) => Number(element.style.getPropertyValue("--s")));
+        assert.ok(easing > stillSecond.s && easing < 1, `${viewport.width} follows smoothly, got ${easing}`);
+        const last = await at(0.98);
+        const label = `${lang} ${viewport.width}`;
+        assert.equal(first.s, 0, label);
+        assert.equal(stillFirst.s, 0, label);
+        assert.ok(transition.s > 0 && transition.s < 0.333, `${label} ${JSON.stringify(transition)}`);
+        assert.ok(Math.abs(second.s - 1 / 3) < 0.005 && Math.abs(stillSecond.s - 1 / 3) < 0.005, label);
+        assert.equal(last.s, 1, label);
+        assert.equal(last.chapter, "3");
+        assert.equal(stillFirst.stickyTop, second.stickyTop, label);
+        assert.ok(second.stickyHeight <= viewport.height, `${label} sticky ${second.stickyHeight}`);
+        assert.ok(second.stickyTop >= 0, label);
+        for (const reading of [first, transition, second, last]) assert.equal(reading.overlaps, false, `${label} ${JSON.stringify(reading)}`);
+        assert.notEqual(second.phoneTransform, "none", label);
+        if (viewport.width < 800) assert.equal(second.browserTransform, "none", label);
+        else assert.notEqual(second.browserTransform, "none", label);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, label);
+        await context.close();
+      }
+      const staticPage = await openPage(path, { javaScriptEnabled: false });
+      assert.equal(await staticPage.page.locator("[data-web-stage]").evaluate((element) => element.classList.contains("is-live")), false);
+      assert.equal(await staticPage.page.locator(".web-browser__view img").evaluate((element) => getComputedStyle(element).transform), "none");
+      assert.equal(await staticPage.page.locator(".web-aspects li").count(), 6);
+      await staticPage.context.close();
+      const reducedPage = await openPage(path);
+      assert.equal(await reducedPage.page.locator("[data-web-stage]").evaluate((element) => element.classList.contains("is-live")), false);
+      await reducedPage.context.close();
+    }
+  });
+  test("web methodology uses four distinct functional illustrations that animate once on entry", async () => {
+    const staticPage = await openPage("/services/web-development/", { javaScriptEnabled: false });
+    const markup = await staticPage.page.locator(".web-process__icon").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
+    assert.equal(markup.length, 4);
+    assert.equal(new Set(markup).size, 4);
+    assert.equal(await staticPage.page.locator(".web-process li svg[aria-hidden=\"true\"]").count(), 4);
+    await staticPage.context.close();
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });
+    const page = await context.newPage();
+    await page.goto(`${server.baseUrl}/services/web-development/`);
+    const third = page.locator(".web-process li").nth(2);
+    await third.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelectorAll(".web-process li")[2]?.classList.contains("is-visible"));
+    assert.equal(await third.locator(".web-process__code--1").evaluate((element) => getComputedStyle(element).animationName), "web-draw");
+    await context.close();
+  });
+  test("web development pages preserve locale and offer editable web contact", async () => {
+    for (const route of [
+      { path: "/services/web-development/", home: "/", lang: "en" },
+      { path: "/es/servicios/desarrollo-web/", home: "/es/", lang: "es" },
+    ]) {
+      const { page, context } = await openPage(route.path);
+      assert.equal(await page.locator(".web-capabilities article").count(), 4);
+      assert.equal(await page.locator(".web-faq details").count(), 6);
+      assert.deepEqual(await page.locator(".web-proof img").evaluateAll((images) => images.map((image) => image.getAttribute("src"))), [`/studio/web-evidence-${route.lang}-desktop.webp`, `/studio/web-evidence-${route.lang}-mobile.webp`]);
+      await page.locator(".web-hero a.btn").click();
+      await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "web" && url.hash === "#contact");
+      assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
+      assert.equal(await page.locator("#service").inputValue(), "web");
+      await page.locator("#service").selectOption("software");
+      assert.equal(await page.locator("#service").inputValue(), "software");
+      const success = await captureSuccessResponse();
+      await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
+      await fillLead(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await waitForState(page, "success");
+      await context.close();
+      const noJs = await openPage(route.path, { width: 375, javaScriptEnabled: false });
+      assert.equal(await noJs.page.locator(".web-proof img").count(), 2);
+      assert.equal(await noJs.page.locator(".web-aspects li").count(), 6);
+      await noJs.page.locator(".web-hero a.btn").click();
+      assert.equal(await noJs.page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+      await noJs.context.close();
+    }
+  });
+  test("automation illustrations have distinct static scenes and respect reduced motion", async () => {
+    for (const width of [375, 1280]) {
+      const staticPage = await openPage("/es/servicios/automatizacion-e-integraciones/", { width, javaScriptEnabled: false });
+      for (const kind of ["hero", "process", "integration", "sync", "ai"]) {
+        assert.equal(await staticPage.page.locator(`.visual--${kind}`).count(), 1);
+      }
+      assert.equal(await staticPage.page.locator(".visual__hero-result").evaluate((el) => getComputedStyle(el).animationName), "none");
+      await staticPage.context.close();
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/servicios/automatizacion-e-integraciones/`);
+      const diagram = page.locator(".auto-diagram").nth(1);
+      await diagram.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll(".auto-diagram")[1]?.classList.contains("is-visible"));
+      assert.equal(await diagram.locator(".visual__request").evaluate((el) => getComputedStyle(el).animationName), "visual-request");
+      await context.close();
+    }
+  });
+  test("automation pulses run on entry and leave a static accessible fallback", async () => {
+    for (const width of [375, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/servicios/automatizacion-e-integraciones/`);
+      assert.equal(await page.locator(".auto-flow__pulse").count(), 4);
+      assert.equal(await page.locator(".auto-flow__node svg").count(), 5);
+      const first = page.locator(".auto-flow li").first();
+      await first.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector(".auto-flow li")?.classList.contains("is-visible"));
+      const animation = await first.locator(".auto-flow__pulse").evaluate((element) => getComputedStyle(element).animationName);
+      assert.equal(animation, width < 800 ? "flow-pulse-vertical" : "flow-pulse");
+      assert.equal(await page.locator(".auto-flow li p").count(), 5);
+      await context.close();
+      const noMotion = await openPage("/es/servicios/automatizacion-e-integraciones/", { width, javaScriptEnabled: false });
+      assert.equal(await noMotion.page.locator(".auto-flow__pulse").first().evaluate((element) => getComputedStyle(element).animationName), "none");
+      assert.equal(await noMotion.page.locator(".auto-flow li p").count(), 5);
+      assert.equal(await noMotion.page.locator(".auto-flow__node svg").count(), 5);
+      await noMotion.context.close();
+    }
+  });
+  test("automation pages lead to editable localized contact with simulated delivery", async () => {
+    for (const route of [
+      { path: "/services/automation-and-integrations/", home: "/", lang: "en" },
+      { path: "/es/servicios/automatizacion-e-integraciones/", home: "/es/", lang: "es" },
+    ]) {
+      const { page, context } = await openPage(route.path);
+      assert.equal(await page.locator(".auto-flow li").count(), 5);
+      assert.equal(await page.locator(".auto-faq details").count(), 6);
+      await page.locator(".auto-hero a.btn").click();
+      await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "automation" && url.hash === "#contact");
+      assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
+      assert.equal(await page.locator("#service").inputValue(), "automation");
+      await page.locator("#service").selectOption("web");
+      assert.equal(await page.locator("#service").inputValue(), "web");
+      const success = await captureSuccessResponse();
+      await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
+      await fillLead(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await waitForState(page, "success");
+      await context.close();
+      const noJs = await openPage(route.path, { width: 375, javaScriptEnabled: false });
+      assert.equal(await noJs.page.locator(".auto-flow li").count(), 5);
+      await noJs.page.locator(".auto-hero a.btn").click();
+      assert.equal(await noJs.page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+      await noJs.context.close();
+    }
+  });
+  test("custom software illustrations retain complete static content without JavaScript or motion", async () => {
+    for (const width of [375, 1280]) {
+      const { page, context } = await openPage("/es/servicios/software-a-medida/", { width, javaScriptEnabled: false });
+      assert.equal(await page.locator(".software-capabilities article").count(), 4);
+      assert.equal(await page.locator(".sw-visual--hero .sw-piece").count(), 4);
+      assert.equal(await page.locator(".sw-visual--hero .sw-piece").first().evaluate((element) => getComputedStyle(element).animationName), "none");
+      assert.equal(await page.locator(".sw-visual--hero .sw-loose").first().evaluate((element) => getComputedStyle(element).opacity), "0");
+      const markup = new Set();
+      for (const diagram of await page.locator(".capability-diagram").all()) {
+        await diagram.scrollIntoViewIfNeeded();
+        assert.equal(await diagram.isVisible(), true);
+        assert.equal(await diagram.locator("svg").count(), 1);
+        markup.add(await diagram.innerHTML());
+      }
+      assert.equal(markup.size, 4);
+      assert.equal(await page.locator(".software-process li").count(), 4);
+      await context.close();
+    }
+  });
+  test("custom software illustrations animate on entry and settle in their final state", async () => {
+    for (const width of [375, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/servicios/software-a-medida/`);
+      assert.equal(await page.locator(".sw-visual--hero .sw-piece").first().evaluate((element) => getComputedStyle(element).animationName), "sw-gather");
+      assert.equal(await page.locator(".capability-diagram.is-entering").count(), 0);
+      assert.equal(await page.locator(".capability-diagram--1 .sw-newrow").evaluate((element) => getComputedStyle(element).opacity), "0");
+      for (const index of [1, 2, 3, 4]) {
+        const diagram = page.locator(`.capability-diagram--${index}`);
+        await diagram.scrollIntoViewIfNeeded();
+        await page.waitForFunction((i) => document.querySelector(`.capability-diagram--${i}`)?.classList.contains("is-entering"), index);
+      }
+      await page.waitForTimeout(2600);
+      assert.equal(await page.locator(".capability-diagram--1 .sw-newrow").evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await page.locator(".capability-diagram--3 .sw-advance").evaluate((element) => getComputedStyle(element).transform), "none");
+      assert.equal(await page.locator(".capability-diagram--4 .sw-node").first().evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await context.close();
+    }
+  });
+  test("the footer wordmark rises on every commercial page and stays complete without motion", async () => {
+    const pages = ["/", "/es/", "/work/marfen/", "/es/trabajos/marfen/", ...SERVICE_ROUTES.map((route) => route.path), ...PARTNERSHIP_ROUTES.map((route) => route.path)];
+    for (const width of [375, 1280]) {
+      for (const path of pages) {
+        const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+        const page = await context.newPage();
+        await page.goto(`${server.baseUrl}${path}`);
+        const wordmark = page.locator(".foot__w");
+        assert.equal(await page.locator("html").getAttribute("data-footer"), "ready", path);
+        assert.equal(await page.locator(".foot").evaluate((element) => element.classList.contains("is-in")), false, path);
+        await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+        await page.waitForFunction(() => document.querySelector(".foot")?.classList.contains("is-in"));
+        await page.waitForTimeout(1600);
+        const box = await wordmark.evaluate((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const ink = range.getBoundingClientRect();
+          return { inkLeft: ink.left, inkRight: ink.right, viewport: innerWidth, transform: getComputedStyle(element).transform };
+        });
+        assert.ok(box.inkLeft >= 0 && box.inkRight <= box.viewport, path);
+        assert.notEqual(box.transform, "none", path);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, path);
+        await context.close();
+      }
+    }
+    for (const path of pages) {
+      const { page, context } = await openPage(path, { width: 375 });
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      const matrix = await page.locator(".foot__w").evaluate((element) => getComputedStyle(element).transform);
+      assert.notEqual(matrix, "matrix(1, 0, 0, 1, 0, 0)", path);
+      assert.equal(await page.locator(".foot__w").isVisible(), true, path);
+      await context.close();
+    }
+    for (const path of pages) {
+      const { page, context } = await openPage(path, { width: 375, javaScriptEnabled: false });
+      const ty = await page.locator(".foot__w").evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).f);
+      assert.ok(ty >= 0 && ty < 40, path);
+      await context.close();
+    }
+  });
+  test("the Marfen chapter title never overlaps the product capture", async () => {
+    for (const path of ["/es/servicios/software-a-medida/", "/services/custom-software-development/"]) {
+      for (const width of [320, 375, 600, 801, 1024, 1280, 1440, 1600, 1920, 2560]) {
+        const { page, context } = await openPage(path, { width });
+        const result = await page.evaluate(() => {
+          const range = document.createRange();
+          range.selectNodeContents(document.querySelector(".software-proof h2"));
+          const image = document.querySelector(".software-proof img").getBoundingClientRect();
+          const clear = [...range.getClientRects()].every((box) => box.right <= image.left || box.left >= image.right || box.bottom <= image.top || box.top >= image.bottom);
+          return { clear, overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.equal(result.clear, true, `${path} ${width}`);
+        assert.equal(result.overflow, false, `${path} ${width}`);
+        await context.close();
+      }
+    }
+  });
+  test("partnership pages link to a localized contact with an editable partnership intent and no personal data in the URL", async () => {
+    for (const route of [
+      { path: "/partnerships/", home: "/", lang: "en" },
+      { path: "/es/colaboraciones/", home: "/es/", lang: "es" },
+    ]) {
+      for (const selector of [".pt-hero a.btn", ".pt-close a.btn", ".pt-nav .nav-cta"]) {
+        const { page, context } = await openPage(route.path);
+        const hrefs = await page.locator(selector).evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+        assert.deepEqual(hrefs, [`${route.home}?service=partnership#contact`], `${route.path} ${selector}`);
+        await context.close();
+      }
+      const { page, context } = await openPage(route.path);
+      await page.locator(".pt-hero a.btn").click();
+      await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "partnership" && url.hash === "#contact");
+      assert.deepEqual([...new URL(page.url()).searchParams.keys()], ["service"]);
+      assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
+      assert.equal(await page.locator("#service").inputValue(), "partnership");
+      await page.locator("#service").selectOption("software");
+      assert.equal(await page.locator("#service").inputValue(), "software");
+      await page.locator("#service").selectOption("partnership");
+      const success = await captureSuccessResponse();
+      await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
+      await fillLead(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await waitForState(page, "success");
+      assert.equal(await page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+      await context.close();
+      const noJs = await openPage(route.path, { width: 375, javaScriptEnabled: false });
+      await noJs.page.locator(".pt-hero a.btn").click();
+      assert.equal(await noJs.page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+      await noJs.context.close();
+    }
+  });
+  test("both homes link to the partnership page from the services chapter", async () => {
+    for (const [home, target] of [["/", "/partnerships/"], ["/es/", "/es/colaboraciones/"]]) {
+      const { page, context } = await openPage(home);
+      assert.equal(await page.locator(`.svc__partners a[href="${target}"]`).count(), 1);
+      await page.locator(`.svc__partners a[href="${target}"]`).click();
+      await page.waitForURL((url) => url.pathname === target);
+      assert.equal(await page.locator("h1").count(), 1);
+      await context.close();
+    }
+  });
+  test("partnership illustrations retain complete static content without JavaScript or motion", async () => {
+    for (const path of ["/es/colaboraciones/", "/partnerships/"]) {
+      for (const width of [375, 1280]) {
+        const { page, context } = await openPage(path, { width, javaScriptEnabled: false });
+        assert.equal(await page.locator(".pt-modes article").count(), 4);
+        assert.equal(await page.locator(".pt-stage__steps li").count(), 5);
+        assert.equal(await page.locator(".pt-visual--hero .pt-result").evaluate((element) => getComputedStyle(element).animationName), "none");
+        const markup = new Set();
+        for (const mode of await page.locator(".pt-mode").all()) {
+          await mode.scrollIntoViewIfNeeded();
+          assert.equal(await mode.isVisible(), true);
+          markup.add(await mode.innerHTML());
+        }
+        assert.equal(markup.size, 4);
+        const hidden = await page.locator("[data-from]").evaluateAll((parts) => parts.filter((part) => Number(getComputedStyle(part).opacity) < 1).length);
+        assert.equal(hidden, 0);
+        assert.equal(await page.locator(".pt-ghost").first().evaluate((element) => getComputedStyle(element).opacity), "0");
+        assert.match(await page.locator(".pt-stage__caption").innerText(), /conceptual/i);
+        assert.match(await page.locator(".pt-stage__tag").innerText(), /conceptual/i);
+        await context.close();
+      }
+    }
+  });
+  test("the partnership hero, modes and collaboration scene animate on a native scroll and settle in their final state", async () => {
+    for (const [width, height] of [[1280, 800], [390, 844]]) {
+      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/colaboraciones/`);
+      assert.equal(await page.locator(".pt-design").evaluate((element) => getComputedStyle(element).animationName), "pt-in-l");
+      assert.equal(await page.locator(".pt-result").evaluate((element) => getComputedStyle(element).animationName), "pt-rise");
+      assert.equal(await page.locator(".pt-mode.is-visible").count(), 0);
+      assert.equal(await page.locator("[data-pt-stage].is-live").count(), 1);
+      assert.equal(await page.locator("[data-pt-stage]").getAttribute("data-step"), "0");
+      for (let index = 0; index < 4; index += 1) {
+        await page.locator(".pt-mode").nth(index).scrollIntoViewIfNeeded();
+        await page.waitForFunction((i) => document.querySelectorAll(".pt-mode")[i]?.classList.contains("is-visible"), index);
+      }
+      await page.waitForTimeout(2800);
+      assert.match(await page.locator(".pt-m2-badge").evaluate((element) => getComputedStyle(element).transform), /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+      assert.equal(await page.locator(".pt-ring").evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+      assert.equal(await page.locator(".pt-built--3").evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await context.close();
+    }
+  });
+  test("the collaboration scene follows native scroll through five readable states without overlapping its text", async () => {
+    const viewports = [[390, 844], [768, 1024], [1024, 768], [1280, 600], [1440, 900], [1920, 1080]];
+    for (const path of ["/es/colaboraciones/", "/partnerships/"]) {
+      for (const [width, height] of viewports) {
+        const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
+        const page = await context.newPage();
+        await page.goto(`${server.baseUrl}${path}`);
+        const counts = [];
+        for (const index of [0, 1, 2, 3, 4, 3, 2, 1, 0]) {
+          await page.evaluate(([i, wide]) => {
+            const item = document.querySelectorAll("[data-pt-step]")[i];
+            const line = innerHeight * (wide ? 0.5 : 0.66);
+            scrollTo({ top: scrollY + item.getBoundingClientRect().top - line + 6, behavior: "instant" });
+          }, [index, width >= 900]);
+          await page.waitForFunction((i) => document.querySelector("[data-pt-stage]")?.dataset.step === String(i), index);
+          await page.waitForTimeout(120);
+          const state = await page.evaluate((i) => {
+            const scene = document.querySelector(".pt-stage__scene").getBoundingClientRect();
+            const item = document.querySelectorAll("[data-pt-step]")[i];
+            const range = document.createRange();
+            range.selectNodeContents(item.querySelector("div"));
+            const text = range.getBoundingClientRect();
+            const disjoint = scene.right <= text.left || scene.left >= text.right || scene.bottom <= text.top || scene.top >= text.bottom;
+            return {
+              disjoint,
+              sceneInside: scene.top >= -1 && scene.bottom <= innerHeight + 1,
+              textInside: text.top >= 0 && text.bottom <= innerHeight,
+              on: document.querySelectorAll("[data-from].is-on").length,
+              opacity: getComputedStyle(item).opacity,
+              overflow: document.documentElement.scrollWidth > innerWidth,
+            };
+          }, index);
+          assert.equal(state.disjoint, true, `${path} ${width}x${height} step ${index} overlap`);
+          assert.equal(state.sceneInside, true, `${path} ${width}x${height} step ${index} scene`);
+          assert.equal(state.textInside, true, `${path} ${width}x${height} step ${index} text`);
+          assert.equal(state.opacity, "1");
+          assert.equal(state.overflow, false);
+          counts[index] = state.on;
+        }
+        assert.ok(counts[0] < counts[1] && counts[1] < counts[2] && counts[2] < counts[3] && counts[3] < counts[4], `${path} ${width}x${height} ${counts}`);
+        assert.equal(counts[4], await page.locator("[data-from]").count());
+        await context.close();
+      }
+    }
+  });
+  test("partnership headings, columns and the hero never overflow or overlap across resolutions", async () => {
+    const sizes = [[320, 640], [375, 667], [600, 900], [768, 1024], [801, 700], [1024, 768], [1280, 600], [1440, 900], [1920, 1080], [2560, 1300]];
+    for (const path of ["/es/colaboraciones/", "/partnerships/"]) {
+      for (const [width, height] of sizes) {
+        const { page, context } = await openPage(path, { width, height });
+        const result = await page.evaluate(() => {
+          const rects = (element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            return [...range.getClientRects()];
+          };
+          const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+          const problems = [];
+          for (const heading of document.querySelectorAll("main h1, main h2, main h3")) {
+            const parent = heading.parentElement.getBoundingClientRect();
+            if (rects(heading).some((box) => box.right > parent.right + 1 || box.left < parent.left - 1)) problems.push(`overflow: ${heading.textContent}`);
+          }
+          const visual = document.querySelector(".pt-hero__visual").getBoundingClientRect();
+          for (const element of document.querySelectorAll(".pt-hero__copy h1, .pt-hero__copy .pt-lead, .pt-hero__copy .pt-actions")) {
+            if (rects(element).some((box) => overlap(box, visual))) problems.push(`hero overlap: ${element.className || element.tagName}`);
+          }
+          for (const card of document.querySelectorAll(".pt-proof__cards article")) {
+            const figure = card.querySelector("figure").getBoundingClientRect();
+            for (const element of card.querySelectorAll(":scope > p, :scope > h3, :scope > a")) {
+              if (rects(element).some((box) => overlap(box, figure))) problems.push(`evidence overlap: ${element.tagName}`);
+            }
+          }
+          for (const article of document.querySelectorAll(".pt-modes article")) {
+            const box = article.getBoundingClientRect();
+            for (const element of article.querySelectorAll("h3, p")) {
+              if (rects(element).some((rect) => rect.right > box.right + 1)) problems.push(`mode overflow: ${element.textContent}`);
+            }
+          }
+          return { problems, overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.deepEqual(result.problems, [], `${path} ${width}x${height}`);
+        assert.equal(result.overflow, false, `${path} ${width}x${height}`);
+        await context.close();
+      }
+    }
+  });
+  test("custom software pages link to localized contact with an editable service", async () => {
+    for (const route of [
+      { path: "/services/custom-software-development/", home: "/", lang: "en" },
+      { path: "/es/servicios/software-a-medida/", home: "/es/", lang: "es" },
+    ]) {
+      const { page, context } = await openPage(route.path);
+      await page.locator(".software-hero a.btn").click();
+      await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "software" && url.hash === "#contact");
+      assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
+      assert.equal(await page.locator("#service").inputValue(), "software");
+      await page.locator("#service").selectOption("web");
+      assert.equal(await page.locator("#service").inputValue(), "web");
+      const success = await captureSuccessResponse();
+      await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
+      await fillLead(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await waitForState(page, "success");
+      await context.close();
+    }
+  });
+  test("software language switch and no-JavaScript contact alternatives remain available", async () => {
+    const { page, context } = await openPage("/services/custom-software-development/");
+    await page.locator("header a.lang").click();
+    await page.waitForURL("**/es/servicios/software-a-medida/");
+    assert.equal(await page.locator("html").getAttribute("lang"), "es");
+    await context.close();
+    const noJs = await openPage("/es/servicios/software-a-medida/", { javaScriptEnabled: false });
+    assert.equal(await noJs.page.locator("h1").isVisible(), true);
+    await noJs.page.locator(".software-hero a.btn").click();
+    await noJs.page.waitForURL("**/es/?service=software#contact");
+    assert.equal(await noJs.page.locator("#contact-form").isVisible(), false);
+    assert.equal(await noJs.page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+    await noJs.context.close();
+  });
   test("the four public routes answer 200 with one h1 and resolve every internal anchor", async () => {
     for (const route of PUBLIC_ROUTES) {
       const { page, context, response } = await openPage(route.path);

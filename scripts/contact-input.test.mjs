@@ -63,8 +63,8 @@ test("company is optional and limited to 120 characters", () => {
   assert.ok(issueFor(parse({ company: "c".repeat(121) }), "company"));
 });
 
-test("service accepts the five catalog ids and unsure, and rejects anything else", () => {
-  for (const service of ["web", "automation", "software", "ai", "maintenance", "unsure"]) {
+test("service accepts the six catalog ids and unsure, and rejects anything else", () => {
+  for (const service of ["web", "automation", "software", "ai", "maintenance", "partnership", "unsure"]) {
     assert.equal(parse({ service }).data?.service, service);
   }
   for (const service of ["custom-software", "website", "automation-ai", "pricing"]) {
@@ -167,4 +167,15 @@ test("the send request replies to the lead and carries the idempotency key", () 
   assert.equal(payload.replyTo, "ada@example.com");
   assert.equal(payload.subject, "Nueva consulta: Desarrollo web");
   assert.equal(options.idempotencyKey, buildIdempotencyKey(inquiry));
+});
+
+test("the partnership service is accepted, labelled in both languages and keeps the other ids valid", () => {
+  assert.equal(parse({ service: "partnership" }).data?.service, "partnership");
+  const spanish = buildContactEmail({ ...validInput, service: "partnership" });
+  assert.equal(spanish.subject, "Nueva consulta: Colaboraciones tecnológicas");
+  const english = buildContactEmail({ ...validInput, locale: "en", service: "partnership" });
+  assert.equal(english.subject, "New inquiry: Development partnerships");
+  for (const service of ["web", "automation", "software", "ai", "maintenance", "unsure"]) {
+    assert.equal(parse({ service }).success, true, service);
+  }
 });

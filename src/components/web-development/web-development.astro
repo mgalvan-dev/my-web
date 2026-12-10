@@ -1,0 +1,210 @@
+---
+import "../../styles/arcos.css";
+import "./web-development.css";
+import { webDevelopment } from "../../data/web-development";
+import { getRoute, getTranslation } from "../../data/routes.mjs";
+interface Props { lang: "en" | "es" }
+const { lang } = Astro.props;
+const t = webDevelopment[lang];
+const home = getRoute("home", lang).path;
+const software = getRoute("custom-software", lang).path;
+const translation = getTranslation(getRoute("web-development", lang), lang === "es" ? "en" : "es");
+const contact = `${home}?service=web#contact`;
+const evidence = { desktop: { width: 1280, height: 3200 }, mobile: { width: 585, height: 5064 } };
+const evidenceHost = lang === "es" ? "mgalvan.dev/es" : "mgalvan.dev";
+---
+<div class="ar web-service">
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="hdr shell">
+    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
+    <nav class="cnav web-service__nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="web-hero shell" aria-labelledby="web-title">
+      <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{t.eyebrow}</p><h1 id="web-title">{t.title}</h1><p class="web-lead">{t.intro}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div>
+      <div class="web-hero__visual" aria-hidden="true"><svg viewBox="0 0 500 440" fill="none">
+        <path d="M26 416V230C26 105 120 25 250 25s224 80 224 205v186" stroke="#78977e" />
+        <rect x="58" y="107" width="340" height="229" rx="5" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" />
+        <path d="M58 135h340" stroke="#1e3d29" stroke-width="2" /><circle cx="73" cy="121" r="3" fill="#78977e" /><circle cx="84" cy="121" r="3" fill="#78977e" />
+        <g class="web-hero__wire">
+          <path d="M81 135v201M231 135v201M369 135v201M58 160h340M58 295h340" stroke="#a8bba9" stroke-width="1" stroke-dasharray="2 4" />
+          <path d="M330 121h18M356 121h18" stroke="#b4beb4" stroke-width="3" stroke-linecap="round" />
+          <path d="M81 164h124M81 182h97M81 202h115" stroke="#b4beb4" stroke-width="3" stroke-linecap="round" />
+          <rect x="81" y="230" width="89" height="25" rx="2" stroke="#8a9a8c" stroke-width="1.5" stroke-dasharray="4 3" />
+          <rect x="231" y="160" width="138" height="135" stroke="#8a9a8c" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M231 160 369 295M369 160 231 295" stroke="#b4beb4" stroke-width="1" />
+        </g>
+        <path class="web-hero__line web-hero__line--1" d="M81 164h124" stroke="#91b497" stroke-width="6" stroke-linecap="round" />
+        <path class="web-hero__line web-hero__line--2" d="M81 182h97" stroke="#91b497" stroke-width="6" stroke-linecap="round" />
+        <path class="web-hero__line web-hero__line--3" d="M81 202h115" stroke="#91b497" stroke-width="6" stroke-linecap="round" />
+        <rect class="web-hero__cta" x="81" y="230" width="89" height="25" rx="2" fill="#1e3d29" />
+        <path class="web-hero__design" d="M231 295v-61a69 69 0 0 1 138 0v61z" fill="#b5d1b8" stroke="#1e3d29" stroke-width="2" />
+        <g class="web-hero__phone-wire">
+          <rect x="354" y="210" width="73" height="137" rx="8" stroke="#8a9a8c" stroke-width="2" stroke-dasharray="4 3" />
+          <path d="M366 234h48m-48 11h34m-34 12h43" stroke="#b4beb4" stroke-width="3" stroke-linecap="round" />
+          <rect x="366" y="269" width="27" height="10" rx="2" stroke="#8a9a8c" stroke-width="1.5" stroke-dasharray="3 2" />
+          <rect x="375" y="296" width="34" height="28" stroke="#b4beb4" stroke-width="1" />
+        </g>
+        <g class="web-hero__phone"><rect x="354" y="210" width="73" height="137" rx="8" fill="#f8f8f2" stroke="#1e3d29" stroke-width="3" />
+        <path d="M366 234h48m-48 11h34m-34 12h43" stroke="#91b497" stroke-width="4" stroke-linecap="round" /><rect x="366" y="269" width="27" height="10" rx="2" fill="#1e3d29" /><path d="M375 324v-14a17 17 0 0 1 34 0v14z" fill="#b5d1b8" /></g>
+        <circle class="web-hero__dot web-hero__dot--1" cx="233" cy="392" r="4" fill="#78977e" />
+        <circle class="web-hero__dot web-hero__dot--2" cx="250" cy="392" r="4" fill="#78977e" />
+        <circle class="web-hero__dot web-hero__dot--3" cx="267" cy="392" r="4" fill="#78977e" />
+      </svg></div>
+    </section>
+    <section class="web-challenge" aria-labelledby="web-challenge-title"><div class="shell web-challenge__inner"><div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / {lang === "es" ? "El desafío" : "The challenge"}</p><h2 id="web-challenge-title">{t.challenge}</h2><p>{t.challengeIntro}</p></div><ul>{t.problems.map((problem, i) => <li><span aria-hidden="true">0{i + 1}</span>{problem}</li>)}</ul></div></section>
+    <section class="web-capabilities shell" aria-labelledby="web-capabilities-title"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / {lang === "es" ? "Capacidades" : "Capabilities"}</p><h2 id="web-capabilities-title">{t.capabilitiesTitle}</h2><div class="web-capabilities__grid">{t.capabilities.map(([title, body], i) => <article><div class="web-diagram" aria-hidden="true"><svg viewBox="0 0 240 150" fill="none">
+      {i === 0 && <g><rect x="30" y="24" width="180" height="104" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M30 43h180M46 58h58M46 70h41M46 82h51" stroke="#78977e" stroke-width="3" /><path class="web-diagram__detail" d="M125 112V89a31 31 0 0 1 62 0v23z" fill="#a8c8ad" /><path d="M46 102h42" stroke="#1e3d29" stroke-width="4" /></g>}
+      {i === 1 && <g><rect x="37" y="23" width="166" height="106" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M56 50h100M56 64h72M56 78h88" stroke="#78977e" stroke-width="4" stroke-linecap="round" /><rect class="web-diagram__detail" x="56" y="92" width="64" height="19" rx="2" fill="#1e3d29" /><path d="m131 104 16 5-7 3-3 7z" fill="#24643c" /></g>}
+      {i === 2 && <g><rect x="28" y="25" width="184" height="102" rx="4" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M28 43h184" stroke="#78977e" stroke-width="2" /><circle cx="47" cy="34" r="4" stroke="#1e3d29" /><path d="m51 38 4 4" stroke="#1e3d29" /><g class="web-diagram__detail"><rect x="43" y="55" width="43" height="34" rx="3" fill="#b5d1b8" /><rect x="98" y="55" width="43" height="34" rx="3" fill="#d4e3d2" /><rect x="153" y="55" width="43" height="34" rx="3" fill="#b5d1b8" /></g><path d="M43 100h30m25 0h30m25 0h30" stroke="#1e3d29" stroke-width="3" /></g>}
+      {i === 3 && <g><rect x="20" y="40" width="81" height="73" rx="3" fill="#f8f8f2" stroke="#78977e" stroke-width="2" stroke-dasharray="4 3" /><path d="M31 54h57M31 64h37M31 75h50" stroke="#a2b3a3" stroke-width="3" /><path d="M106 76h27m-8-6 8 6-8 6" stroke="#1e3d29" stroke-width="2" /><g class="web-diagram__detail"><rect x="139" y="33" width="81" height="80" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M149 48h58m-58 10h36" stroke="#24643c" stroke-width="4" /><path d="M165 100V86a18 18 0 0 1 36 0v14z" fill="#a8c8ad" /></g></g>}
+    </svg></div><p class="web-number">0{i + 1}</p><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+    <section class="web-proof" aria-labelledby="web-proof-title"><div class="shell">
+      <div class="web-proof__heading"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{t.proofLabel}</p><h2 id="web-proof-title">{t.proofTitle}</h2><div><p>{t.proof}</p><p>{t.proofDetail}</p><a class="lnk lnk--out" href={home}>{t.proofLink} <span aria-hidden="true">↗</span></a></div></div>
+      <div class="web-stage" data-web-stage>
+        <div class="web-stage__sticky" data-web-sticky>
+          <div class="web-stage__canvas">
+            <figure class="web-browser">
+              <div class="web-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{evidenceHost}</span></div>
+              <div class="web-browser__view"><img src={`/studio/web-evidence-${lang}-desktop.webp`} width={evidence.desktop.width} height={evidence.desktop.height} alt={t.imageAlt} loading="lazy" decoding="async" /></div>
+            </figure>
+            <figure class="web-phone">
+              <div class="web-phone__view"><img src={`/studio/web-evidence-${lang}-mobile.webp`} width={evidence.mobile.width} height={evidence.mobile.height} alt={t.mobileAlt} loading="lazy" decoding="async" /></div>
+            </figure>
+          </div>
+          <div class="web-stage__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <ul class="web-aspects">{t.aspects.map((aspect) => <li>{aspect}</li>)}</ul>
+    </div></section>
+    <section class="web-process shell" aria-labelledby="web-process-title"><div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>03 / {lang === "es" ? "Nuestro enfoque" : "Our approach"}</p><h2 id="web-process-title">{t.processTitle}</h2></div><ol>{t.process.map(([title, body], i) => <li><svg class="web-process__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      {i === 0 && <g><rect x="14" y="9" width="36" height="48" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><rect x="24" y="4" width="16" height="9" rx="2" fill="#d4e3d2" stroke="#1e3d29" stroke-width="2" /><rect x="20" y="22" width="8" height="8" rx="1" stroke="#1e3d29" stroke-width="1.5" /><rect x="20" y="33" width="8" height="8" rx="1" stroke="#1e3d29" stroke-width="1.5" /><rect x="20" y="44" width="8" height="8" rx="1" stroke="#78977e" stroke-width="1.5" stroke-dasharray="2 2" /><path d="M33 26h11M33 37h8M33 48h10" stroke="#78977e" stroke-width="2.5" stroke-linecap="round" /><path class="web-process__tick web-process__tick--1" pathLength="1" d="m21.5 26 2.5 2.5 4-5" stroke="#24643c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path class="web-process__tick web-process__tick--2" pathLength="1" d="m21.5 37 2.5 2.5 4-5" stroke="#24643c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>}
+      {i === 1 && <g><rect x="5" y="11" width="54" height="42" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M5 19h54" stroke="#1e3d29" stroke-width="1.5" /><rect class="web-process__fill" x="10" y="25" width="22" height="22" fill="#b5d1b8" stroke="#1e3d29" stroke-width="1.5" /><rect x="10" y="25" width="22" height="22" stroke="#1e3d29" stroke-width="1.5" stroke-dasharray="3 2" /><path d="M10 25 32 47M32 25 10 47" stroke="#78977e" stroke-width="1" /><path d="M38 27h15M38 34h11M38 41h14" stroke="#78977e" stroke-width="2.5" stroke-linecap="round" /><rect x="8" y="23" width="4" height="4" fill="#1e3d29" /><rect x="30" y="23" width="4" height="4" fill="#1e3d29" /><rect x="8" y="45" width="4" height="4" fill="#1e3d29" /><rect x="30" y="45" width="4" height="4" fill="#1e3d29" /></g>}
+      {i === 2 && <g><rect x="5" y="9" width="54" height="46" rx="3" fill="#1e3d29" stroke="#1e3d29" stroke-width="2" /><path d="M5 19h54" stroke="#78977e" stroke-width="1.5" /><circle cx="11" cy="14" r="1.6" fill="#78977e" /><circle cx="17" cy="14" r="1.6" fill="#78977e" /><path class="web-process__code web-process__code--1" pathLength="1" d="m21 31-8 8 8 8" stroke="#d4e3d2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path class="web-process__code web-process__code--2" pathLength="1" d="m43 31 8 8-8 8" stroke="#d4e3d2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path class="web-process__code web-process__code--3" pathLength="1" d="M36 28 28 50" stroke="#91b497" stroke-width="2.5" stroke-linecap="round" /></g>}
+      {i === 3 && <g><rect x="5" y="16" width="44" height="36" rx="3" fill="#f8f8f2" stroke="#1e3d29" stroke-width="2" /><path d="M5 24h44M12 31h18M12 38h26" stroke="#78977e" stroke-width="2" stroke-linecap="round" /><g class="web-process__badge"><circle cx="46" cy="45" r="13" fill="#91b497" stroke="#1e3d29" stroke-width="2" /><path d="m40 45 4.5 4.5 8-9.5" stroke="#1e3d29" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g><path class="web-process__rise" d="M44 5h13v13M57 5 43 19" stroke="#24643c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g>}
+    </svg><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></section>
+    <section class="web-faq shell" aria-labelledby="web-faq-title"><h2 id="web-faq-title">{t.faqTitle}</h2><div>{t.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+    <section class="web-close" aria-labelledby="web-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="web-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><p><a class="lnk lnk--out" href={software}>{t.softwareLink} <span aria-hidden="true">↗</span></a></p></div></section>
+  </main>
+  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
+</div>
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    const lifecycle = new AbortController();
+    addEventListener("pagehide", (event) => {
+      if (!event.persisted) lifecycle.abort();
+    }, { once: true });
+
+    const reveal = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0.25 });
+    document.querySelectorAll(".web-diagram").forEach((item) => reveal.observe(item));
+
+    const stepReveal = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        stepReveal.unobserve(entry.target);
+      }
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".web-process li").forEach((item) => stepReveal.observe(item));
+
+    const stage = document.querySelector<HTMLElement>("[data-web-stage]");
+    const sticky = document.querySelector<HTMLElement>("[data-web-sticky]");
+    if (stage && sticky) {
+      const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+      const ease = (f: number) => {
+        if (f <= 0.375) return 0;
+        if (f >= 0.625) return 1;
+        const x = (f - 0.375) / 0.25;
+        return x * x * (3 - 2 * x);
+      };
+      let run = 0;
+      let top = 0;
+      let pending = 0;
+      let lastKey = "";
+      let target = 0;
+      let current = 0;
+      let follow = 0;
+      let lastTick = 0;
+      let primed = false;
+      const measure = () => {
+        const height = sticky.offsetHeight;
+        top = Math.max(12, (innerHeight - height) / 2);
+        run = innerHeight * 2.4;
+        stage.style.setProperty("--top", `${top.toFixed(0)}px`);
+        stage.style.setProperty("--run", `${run.toFixed(0)}px`);
+        stage.style.height = `${(height + run).toFixed(0)}px`;
+      };
+      const apply = () => {
+        stage.style.setProperty("--s", current.toFixed(4));
+        stage.dataset.chapter = String(Math.round(current * 3));
+      };
+      const tick = (now: number) => {
+        const dt = Math.min(64, lastTick ? now - lastTick : 16);
+        lastTick = now;
+        current += (target - current) * (1 - Math.exp(-dt / 110));
+        if (Math.abs(target - current) < 0.0004) current = target;
+        apply();
+        if (current === target) {
+          follow = 0;
+          lastTick = 0;
+        } else {
+          follow = requestAnimationFrame(tick);
+        }
+      };
+      const update = () => {
+        pending = 0;
+        const rect = stage.getBoundingClientRect();
+        const p = clamp((top - rect.top) / run, 0, 1);
+        const t = p * 3;
+        const index = Math.min(2, Math.floor(t));
+        target = (index + ease(t - index)) / 3;
+        const key = `${p.toFixed(3)}|${target.toFixed(3)}`;
+        if (key === lastKey) return;
+        lastKey = key;
+        stage.style.setProperty("--p", p.toFixed(3));
+        if (!primed) {
+          primed = true;
+          current = target;
+          apply();
+        } else if (!follow && current !== target) {
+          follow = requestAnimationFrame(tick);
+        }
+      };
+      const request = () => {
+        if (!pending) pending = requestAnimationFrame(update);
+      };
+      const remeasure = () => {
+        measure();
+        lastKey = "";
+        request();
+      };
+      stage.classList.add("is-live");
+      measure();
+      const watch = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          addEventListener("scroll", request, { passive: true, signal: lifecycle.signal });
+          addEventListener("resize", remeasure, { passive: true, signal: lifecycle.signal });
+          remeasure();
+        } else {
+          removeEventListener("scroll", request);
+          removeEventListener("resize", remeasure);
+        }
+      }, { rootMargin: "30% 0px 30% 0px" });
+      watch.observe(stage);
+      lifecycle.signal.addEventListener("abort", () => {
+        cancelAnimationFrame(follow);
+        reveal.disconnect();
+        stepReveal.disconnect();
+        watch.disconnect();
+      });
+      request();
+    }
+  }
+</script>

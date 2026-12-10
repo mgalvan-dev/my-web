@@ -1,0 +1,85 @@
+---
+import "../../styles/arcos.css";
+import "./custom-software.css";
+import SoftwareVisual from "./software-visual.astro";
+import { customSoftware } from "../../data/custom-software";
+import { getRoute, getTranslation } from "../../data/routes.mjs";
+
+interface Props { lang: "en" | "es" }
+const { lang } = Astro.props;
+const content = customSoftware[lang];
+const home = getRoute("home", lang).path;
+const marfen = getRoute("marfen", lang).path;
+const translation = getTranslation(getRoute("custom-software", lang), lang === "es" ? "en" : "es");
+const contact = `${home}?service=software#contact`;
+---
+<div class="ar software">
+  <a class="skip" href="#main">{content.skip}</a>
+  <header class="hdr shell">
+    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{content.role}</small></span></a>
+    <nav class="cnav software__nav" aria-label={content.navLabel}>
+      <a href={home}>{content.navHome}</a>
+      <a href={marfen}>{content.navWork}</a>
+      {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={content.switchLabel}>{translation.lang.toUpperCase()}</a>}
+      <a class="nav-cta" href={contact}>{content.action} <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="software-hero shell" aria-labelledby="software-title">
+      <div class="software-hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{content.eyebrow}</p>
+        <h1 id="software-title">{content.title}</h1>
+        <p class="software-lead">{content.intro}</p>
+        <div class="software-actions"><a class="btn" href={contact}>{content.action} <span aria-hidden="true">↗</span></a><a class="lnk lnk--out" href={marfen}>{content.caseLink} <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="assembly" aria-hidden="true"><SoftwareVisual kind="hero" /></div>
+    </section>
+    <section class="software-problem" aria-labelledby="problem-title">
+      <div class="shell software-problem__inner">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / {lang === "es" ? "El desafío" : "The challenge"}</p><h2 id="problem-title">{content.problemTitle}</h2><p class="software-problem__intro">{content.problemIntro}</p></div>
+        <ul class="software-problems">{content.problems.map((problem, i) => <li><span aria-hidden="true">0{i + 1}</span><p>{problem}</p></li>)}</ul>
+      </div>
+    </section>
+    <section class="software-capabilities shell" aria-labelledby="capabilities-title">
+      <div class="software-capabilities__head"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / {lang === "es" ? "Capacidades" : "Capabilities"}</p><h2 id="capabilities-title">{content.capabilitiesTitle}</h2></div>
+      <div class="software-capabilities__list">{content.capabilities.map(([title, body], i) => <article>
+        <span aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{body}</p>
+        <div class:list={["capability-diagram", `capability-diagram--${i + 1}`]} aria-hidden="true"><SoftwareVisual kind={["systems", "webapp", "tools", "platform"][i] as "systems" | "webapp" | "tools" | "platform"} /></div>
+      </article>)}</div>
+    </section>
+    <section class="software-proof" aria-labelledby="proof-title">
+      <div class="shell software-proof__inner">
+        <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{content.proofLabel}</p><h2 id="proof-title">{content.proofTitle}</h2><p>{content.proof}</p><p>{content.proofDetail}</p><a class="lnk lnk--out" href={marfen}>{content.caseLink} <span aria-hidden="true">↗</span></a></div>
+        <figure><img src="/studio/marfen-pos-1440.webp" srcset="/studio/marfen-pos-720.webp 720w, /studio/marfen-pos-1440.webp 1440w, /studio/marfen-pos.webp 2880w" sizes="(min-width: 900px) 55vw, 100vw" width="2880" height="1800" alt={content.imageAlt} loading="lazy" decoding="async" /><figcaption>{content.demo}</figcaption></figure>
+      </div>
+    </section>
+    <section class="software-process shell" aria-labelledby="software-process-title">
+      <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>03 / {lang === "es" ? "Nuestro enfoque" : "Our approach"}</p><h2 id="software-process-title">{content.processTitle}</h2></div>
+      <ol>{content.process.map(([title, body], i) => <li><span aria-hidden="true">0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+    </section>
+    <section class="software-faq shell" aria-labelledby="software-faq-title">
+      <h2 id="software-faq-title">{content.faqTitle}</h2>
+      <div>{content.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </section>
+    <section class="software-close" aria-labelledby="software-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {content.role}</p><h2 id="software-close-title">{content.closing}</h2><p>{content.closingBody}</p><a class="btn" href={contact}>{content.action} <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{content.role}</small></span></a><a href={home}>{content.navHome} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
+</div>
+<script>
+  const diagrams = document.querySelectorAll(".capability-diagram");
+  if (!("IntersectionObserver" in window)) {
+    diagrams.forEach((diagram) => diagram.classList.add("is-entering"));
+  } else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-entering");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.35 });
+    diagrams.forEach((diagram) => observer.observe(diagram));
+    addEventListener("pagehide", (event) => {
+      if (!event.persisted) observer.disconnect();
+    }, { once: true });
+  }
+</script>

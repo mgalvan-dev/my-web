@@ -1,0 +1,10 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import WebDevelopment from "../../../../components/web-development/web-development.astro";
+import { webDevelopment } from "../../../../data/web-development";
+import { getRoute, getAlternates } from "../../../../data/routes.mjs";
+const route = getRoute("web-development", "es");
+---
+<Layout lang="es" metadata={webDevelopment.es.metadata} role="Estudio de software" canonicalPath={route.path} alternates={getAlternates(route)}>
+  <WebDevelopment lang="es" />
+</Layout>

@@ -52,7 +52,7 @@ test("every visible dictionary string has content", () => {
 });
 
 test("the services catalog follows the shared service ids in the approved order", () => {
-  assert.deepEqual(SERVICE_IDS, ["web", "automation", "software", "ai", "maintenance"]);
+  assert.deepEqual(SERVICE_IDS, ["web", "automation", "software", "ai", "maintenance", "partnership"]);
   for (const dictionary of [english, spanish]) {
     assert.deepEqual(dictionary.services.items.map(({ id }) => id), SERVICE_IDS);
   }

@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Estudio de software a medida en Argentina | mgalvan.dev",
-    "description": "Estudio de software en Santiago del Estero, Argentina. Sitios web, software a medida, automatización e integraciones e IA aplicada para empresas.",
+    "title": "Estudio de software a medida para empresas | mgalvan.dev",
+    "description": "Estudio de software con base en Argentina y trabajo remoto para Latinoamérica y otros mercados. Desarrollo web, software a medida y automatización.",
     "ogImageAlt": "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos"
   },
   "navigation": {
@@ -85,6 +85,14 @@
         "signal": "Tu solución necesita continuidad.",
         "example": "Soporte y mejoras acordadas.",
         "cta": "Consultar por este servicio"
+      },
+      {
+        "id": "partnership",
+        "title": "Colaboraciones tecnológicas",
+        "description": "Colaboramos con agencias, estudios y consultoras aportando capacidades técnicas para proyectos definidos.",
+        "signal": "Tu agencia, estudio o consultora necesita un socio técnico para un proyecto.",
+        "example": "Desarrollo, integraciones o evolución dentro de un alcance acordado.",
+        "cta": "Consultar por una colaboración"
       }
     ],
     "cta": "Consultar por un proyecto"

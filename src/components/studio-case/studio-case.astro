@@ -1,6 +1,7 @@
 ---
 import "../../styles/arcos.css";
 import { marfenCase } from "../../data/marfen-case";
+import { getRoute, getTranslation } from "../../data/routes.mjs";
 
 interface Props {
     lang: "en" | "es";
@@ -9,7 +10,9 @@ interface Props {
 const { lang } = Astro.props;
 const content = marfenCase[lang];
 const es = lang === "es";
-const home = es ? "/es/" : "/";
+const home = getRoute("home", lang).path;
+const translation = getTranslation(getRoute("marfen", lang), es ? "en" : "es");
+const softwareHref = getRoute("custom-software", lang).path;
 const labels = es
     ? {
         skip: "Ir al contenido",
@@ -67,7 +70,8 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
         <nav class="cnav" aria-label={labels.nav}>
             <a href={home}>{labels.home}</a>
             <a href={`${home}#services`}>{labels.services}</a>
-            <a class="lang" href={es ? "/work/marfen/" : "/es/trabajos/marfen/"} hreflang={es ? "en" : "es"} lang={es ? "en" : "es"} aria-label={labels.language}>{es ? "EN" : "ES"}</a>
+            <a href={softwareHref}>{es ? "Software a medida" : "Custom software"}</a>
+            {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={labels.language}>{es ? "EN" : "ES"}</a>}
             <a class="nav-cta" href={`${home}#contact`} data-analytics-event="contact_cta_click" data-analytics-placement="case_nav">{content.contactCta} <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -160,7 +164,7 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
         </section>
     </main>
 
-    <footer class="foot" data-io>
+    <footer class="foot">
         <div class="shell">
             <div class="cs-foot">
                 <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{role}</small></span></a>

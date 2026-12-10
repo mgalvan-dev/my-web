@@ -5,6 +5,7 @@ import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-sans/700.css";
 import type { CVPageMetadata } from "../data/cv/types";
 import { SITE_URL } from "../consts";
+import { getRoute, getAlternates } from "../data/routes.mjs";
 import styles from "./CVLayout.module.css";
 
 interface Props {
@@ -12,12 +13,14 @@ interface Props {
 }
 
 const { metadata } = Astro.props;
-const canonicalURL = new URL(metadata.canonical, SITE_URL).href;
+const route = getRoute("cv", metadata.lang);
+const alternates = getAlternates(route).map(({ lang, href }) => ({ hreflang: lang, href: new URL(href, SITE_URL).href }));
+const canonicalURL = new URL(route.path, SITE_URL).href;
 const ogImageURL = SITE_URL + "/social/og-software-studio-v2.png";
 const ogImageAlt = metadata.lang === "es"
     ? "mgalvan.dev — Estudio de software"
     : "mgalvan.dev — Software Studio";
-const alternateLanguage = metadata.alternates.find(
+const alternateLanguage = alternates.find(
     (alternate) => alternate.hreflang !== metadata.lang && ["en", "es"].includes(alternate.hreflang),
 );
 const ogLocale = metadata.lang === "en" ? "en_US" : "es_AR";
@@ -39,7 +42,7 @@ const ogAlternateLocale = alternateLanguage
         <meta name="theme-color" content="#ffffff" />
         <link rel="canonical" href={canonicalURL} />
         {
-            metadata.alternates.map((alternate) => (
+            alternates.map((alternate) => (
                 <link
                     rel="alternate"
                     hreflang={alternate.hreflang}

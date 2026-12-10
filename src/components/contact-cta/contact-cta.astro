@@ -311,6 +311,11 @@ const serviceOptions: { value: ContactServiceId; label: string }[] = [
 
     if (form && submit) {
         renewSubmissionId(form);
+        const requestedService = new URLSearchParams(window.location.search).get("service");
+        const serviceSelect = getControl(form, "service");
+        if (requestedService && serviceSelect instanceof HTMLSelectElement && [...serviceSelect.options].some((option) => option.value === requestedService)) {
+            serviceSelect.value = requestedService;
+        }
 
         document.addEventListener("click", (event) => {
             if (!(event.target instanceof Element)) return;
