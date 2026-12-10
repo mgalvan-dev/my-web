@@ -23,7 +23,7 @@
     "@fontsource/geist-sans": "^5.2.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "astro": "^7.2.4",
+    "astro": "^7.4.7",
     "resend": "^6.27.0"
   },
   "devDependencies": {
