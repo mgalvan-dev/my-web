@@ -2,7 +2,7 @@
 
 Institutional website for mgalvan.dev, a founder-led software studio offering digital services to businesses and building its own products. Marfen is an in-production retail management product.
 
-The site is a static bilingual Astro project with a Vercel Action for contact. The current strategy and execution checkpoints live in `docs/specs/software-studio-repositioning.md` and `docs/plans/software-studio-implementation.md`.
+The site is a static bilingual Astro project with a Vercel Action for contact. The current Organic Growth V1 strategy and planned commercial architecture live in `docs/seo/organic-growth-v1.md`. Earlier repositioning checkpoints live in `docs/specs/software-studio-repositioning.md` and `docs/plans/software-studio-implementation.md`.
 
 ## Routes
 
@@ -40,6 +40,7 @@ Navigation: Work · Services · Studio · Contact. The home language switch keep
 │   │   └── contact-input.mjs  # schema, localized validation, email and idempotency helpers
 │   ├── components/            # institutional home, case study and shared contact
 │   ├── data/
+│   │   ├── routes.mjs            # published route and translation registry
 │   │   ├── cv/                # CV-only source data
 │   │   ├── marfen-case.ts     # bilingual Marfen case study
 │   │   └── service-ids.mjs    # shared service ids for UI, Action and analytics
@@ -105,16 +106,18 @@ No names, emails, companies or messages are sent. Vercel records custom events o
 | `pnpm qa:lab <url> <dir> [runs]` | Measure throttled mobile FCP, LCP, CLS, TBT and transfer size |
 | `pnpm export:cv` | Generate printable CV PDF variants |
 
-Release validation:
+Release validation (build from a clean output; `dist/` and `.vercel/output/` are generated and ignored):
 
 ```sh
+pnpm check
 pnpm test
 pnpm test:e2e
-pnpm check
-pnpm build
+rm -rf dist .vercel/output && pnpm build
 pnpm verify:seo
 git diff --check
 ```
+
+The publication and rollback procedure, the security review and the release criteria live in `docs/seo/organic-growth-v1.md` ("Release Readiness"). On Vercel Preview deployments (staging) the contact Action answers success without sending email, and pages are served with `noindex`; real delivery can only be checked in production. Never promote a Preview deployment to production.
 
 For local captures serve the build with `python3 -m http.server 4322 --bind 127.0.0.1 --directory .vercel/output/static`. Captures go to `.qa/`, which is not versioned.
 

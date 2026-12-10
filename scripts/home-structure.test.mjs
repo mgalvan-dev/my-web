@@ -3,6 +3,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 import { CASE_PATHS, SERVICE_IDS } from "./fixtures/studio-contract.mjs";
+import { getRoute, getAlternates } from "../src/data/routes.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -34,10 +35,9 @@ test("both homes render the shared Studio component inside the localized layout"
     assert.match(route, /<Studio dictionary=\{dictionary\} lang=\{config\.lang\} \/>/);
     assert.match(route, new RegExp(`lang:\\s*"${locale}" as const`));
     assert.match(route, /metadata:\s*dictionary\.metadata/);
-    assert.match(route, new RegExp(`canonicalPath:\\s*"${locale === "en" ? "/" : "/es/"}"`));
-    assert.match(route, /\{ lang: "en", href: "\/" \}/);
-    assert.match(route, /\{ lang: "es", href: "\/es\/" \}/);
-    assert.match(route, /\{ lang: "x-default", href: "\/" \}/);
+    assert.match(route, /canonicalPath:\s*getRoute\("home"/);
+    assert.equal(getRoute("home", locale).path, locale === "en" ? "/" : "/es/");
+    assert.equal(getAlternates(getRoute("home", locale)).length, 3);
     assert.match(route, /knowsAbout:\s*dictionary\.services\.items\.map/);
     assert.doesNotMatch(route, /<Header\b|<Hero\b|<ProblemSection\b|<Capabilities\b/);
     assert.doesNotMatch(route, /<Fit\b|<ProfessionalCase\b|<Journal\b/);
@@ -72,7 +72,7 @@ test("only the hero renders an h1 and the case study keeps one top-level heading
 test("header and footer navigation keep the institutional order and language switch", () => {
   assert.match(studio, /href="#projects">\{t\.work\}<\/a><a href="#services">\{t\.services\}<\/a><a href="#about">\{t\.studio\}<\/a>/);
   assert.match(studio, /href="#contact"[^>]*data-analytics-placement="nav"/);
-  assert.match(studio, /href=\{es \? "\/" : "\/es\/"\} hreflang=\{es \? "en" : "es"\} data-language-switch/);
+  assert.match(studio, /href=\{translation\.path\} hreflang=\{translation\.lang\} data-language-switch/);
   assert.match(studio, /document\.getElementById\(id\)/);
   assert.match(studio, /link\.hash = id/);
   assert.match(studio, /<nav aria-label=\{d\.footer\.navigationLabel\}><ul><li><a href="#projects">\{t\.work\}<\/a><\/li><li><a href="#services">\{t\.services\}<\/a><\/li><li><a href="#about">\{t\.studio\}<\/a><\/li><li><a href="#contact">\{t\.contact\}<\/a><\/li>/);
@@ -90,7 +90,7 @@ test("the four service cards keep their ids, order and contextual inquiry", () =
 });
 
 test("Marfen links to the equivalent case page and its official product", () => {
-  assert.match(studio, /const caseHref = es \? "\/es\/trabajos\/marfen\/" : "\/work\/marfen\/"/);
+  assert.match(studio, /const caseHref = getRoute\("marfen", lang\)\.path/);
   assert.match(studio, /href=\{caseHref\}/);
   assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
   assert.match(studio, /href="#services">\{t\.skipToServices\}/);
@@ -109,15 +109,14 @@ test("both case routes declare reciprocal asymmetric alternates and the shared c
   for (const [locale, path] of Object.entries(caseRoutes)) {
     const route = await read(path);
     assert.match(route, new RegExp(`lang="${locale}"`));
-    assert.match(route, new RegExp(`canonicalPath="${CASE_PATHS[locale]}"`));
-    assert.match(route, /\{ lang: "en", href: "\/work\/marfen\/" \}/);
-    assert.match(route, /\{ lang: "es", href: "\/es\/trabajos\/marfen\/" \}/);
-    assert.match(route, /\{ lang: "x-default", href: "\/work\/marfen\/" \}/);
+    assert.match(route, /canonicalPath=\{getRoute\("marfen"/);
+    assert.equal(getRoute("marfen", locale).path, CASE_PATHS[locale]);
+    assert.equal(getAlternates(getRoute("marfen", locale)).length, 3);
     assert.match(route, new RegExp(`<StudioCase lang="${locale}" \/>`));
     assert.doesNotMatch(route, /\/es\/work\/marfen\//);
     assert.doesNotMatch(route, /"\/trabajos\/marfen\/"/);
   }
-  assert.match(studioCase, /href=\{es \? "\/work\/marfen\/" : "\/es\/trabajos\/marfen\/"\}/);
+  assert.match(studioCase, /href=\{translation\.path\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
   assert.match(studioCase, /href="https:\/\/marfen\.com\.ar\/"/);
@@ -138,7 +137,9 @@ test("CV routes stay available without links from the institutional journey", as
   const cvLayout = await read("src/layouts/CVLayout.astro");
   assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
   const config = await read("astro.config.mjs");
-  assert.match(config, /pathname\.startsWith\("\/cv\/"\)/);
+  assert.match(config, /route\.published && route\.indexable/);
+  assert.equal(getRoute("cv", "en").indexable, false);
+  assert.equal(getRoute("cv", "es").indexable, false);
 });
 
 test("Astro stays static with the Vercel Action boundary, redirects and a bounded Action body", async () => {
@@ -234,7 +235,9 @@ test("staging is noindexed through the host header and the preview build, produc
   assert.equal(staging.source, "/(.*)");
   assert.deepEqual(staging.headers, [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
   const production = vercelConfig.headers.filter(({ has }) => !has);
-  assert.deepEqual(production.map(({ source }) => source), ["/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf"]);
+  assert.deepEqual(production.map(({ source }) => source), ["/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf", "/(.*)"]);
+  assert.deepEqual(production.at(-1).headers.map(({ key }) => key), ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]);
+  assert.ok(production.slice(0, 2).every(({ headers }) => headers.some(({ key, value }) => key === "X-Robots-Tag" && value === "noindex, nofollow, noarchive")));
   const layout = await read("src/layouts/Layout.astro");
   assert.match(layout, /process\.env\.VERCEL_ENV === "preview"/);
   assert.match(layout, /"noindex, nofollow, noarchive"/);
@@ -244,6 +247,7 @@ test("staging is noindexed through the host header and the preview build, produc
 test("no page introduces excluded route families or manual API endpoints", async () => {
   const pageFiles = await listFiles("src/pages");
   for (const pageFile of pageFiles) {
+    if (["src/pages/es/servicios/software-a-medida/index.astro", "src/pages/services/custom-software-development/index.astro", "src/pages/es/servicios/automatizacion-e-integraciones/index.astro", "src/pages/services/automation-and-integrations/index.astro", "src/pages/es/servicios/desarrollo-web/index.astro", "src/pages/services/web-development/index.astro"].includes(pageFile)) continue;
     assert.doesNotMatch(
       pageFile,
       /(?:^|[/_.-])(?:servicios?|services?|blogs?|sectors?|sector|diagn[oó]sticos?|diagnostics?|pricing|precios)(?=$|[/_.-])/i,

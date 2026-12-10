@@ -4,6 +4,8 @@ import test from "node:test";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
+const contactInputImport = /import\s*\{\s*buildSendRequest\s*,\s*contactInputSchema\s*,\s*isHoneypotSubmission\s*,?\s*\}\s*from\s*"\.\/contact-input\.mjs"/;
+const buildContactRequest = /buildSendRequest\s*\(\s*input\s*,\s*\{\s*from\s*,\s*to\s*:\s*CONTACT_EMAIL_ADDRESS\s*,?\s*\}\s*\)/;
 const listFiles = async (directory) => {
   const entries = await readdir(new URL(directory, root), { withFileTypes: true });
   const nested = await Promise.all(
@@ -31,7 +33,7 @@ test("the contact Action validates with the shared schema and short-circuits the
   const action = await read("src/actions/index.ts");
   assert.match(action, /import \{ ActionError, defineAction \} from "astro:actions"/);
   assert.match(action, /import \{ Resend \} from "resend"/);
-  assert.match(action, /import \{ buildSendRequest, contactInputSchema, isHoneypotSubmission \} from "\.\/contact-input\.mjs"/);
+  assert.match(action, contactInputImport);
   assert.match(action, /contact:\s*defineAction\(\{\s*accept:\s*"form",\s*input:\s*contactInputSchema/);
 
   const honeypot = action.indexOf("if (isHoneypotSubmission(input))");
@@ -44,7 +46,7 @@ test("the contact Action validates with the shared schema and short-circuits the
 test("the Action sends through Resend with the reply-to and idempotency options", async () => {
   const action = await read("src/actions/index.ts");
   assert.match(action, /import\.meta\.env\.RESEND_FROM_EMAIL/);
-  assert.match(action, /buildSendRequest\(input, \{ from, to: CONTACT_EMAIL_ADDRESS \}\)/);
+  assert.match(action, buildContactRequest);
   assert.match(action, /resend\.emails\.send\(payload, options\)/);
   assert.match(action, /code:\s*"INTERNAL_SERVER_ERROR"/);
   assert.doesNotMatch(action, /code:\s*"BAD_REQUEST"/);
@@ -52,6 +54,21 @@ test("the Action sends through Resend with the reply-to and idempotency options"
   const logs = [...action.matchAll(/console\.error\(([^;]+)\);/g)].map(([, args]) => args);
   assert.equal(logs.length, 2);
   for (const args of logs) assert.doesNotMatch(args, /input|payload|email|message|name:\s*input/);
+});
+
+test("contact Action source contracts tolerate formatting without accepting missing dependencies or arguments", () => {
+  for (const source of [
+    'import { buildSendRequest, contactInputSchema, isHoneypotSubmission } from "./contact-input.mjs"',
+    'import {\n  buildSendRequest,\n  contactInputSchema,\n  isHoneypotSubmission,\n} from "./contact-input.mjs"',
+  ]) assert.match(source, contactInputImport);
+  assert.doesNotMatch('import { buildSendRequest, contactInputSchema } from "./contact-input.mjs"', contactInputImport);
+  assert.doesNotMatch('import { buildSendRequest, contactInputSchema, isHoneypotSubmission } from "./other.mjs"', contactInputImport);
+  for (const source of [
+    "buildSendRequest(input, { from, to: CONTACT_EMAIL_ADDRESS })",
+    "buildSendRequest(input, {\n  from,\n  to: CONTACT_EMAIL_ADDRESS,\n})",
+  ]) assert.match(source, buildContactRequest);
+  assert.doesNotMatch("buildSendRequest(input, { from })", buildContactRequest);
+  assert.doesNotMatch("buildSendRequest(input, { from, to: other })", buildContactRequest);
 });
 
 test("only the Action reads mail credentials or talks to the network", async () => {
@@ -173,7 +190,7 @@ test("submissions go through the Action and only succeed after the server confir
   assert.match(source, /new CustomEvent\("contact:result"/);
   assert.match(source, /setAttribute\("aria-invalid", "true"\)/);
   assert.match(source, /removeAttribute\("aria-invalid"\)/);
-  assert.doesNotMatch(source, /window\.location|location\.href|navigate\(|\btrack\s*\(/);
+  assert.doesNotMatch(source, /(?:window\.)?location(?:\.href)?\s*=|location\.(?:assign|replace)\(|navigate\(|\btrack\s*\(/);
 });
 
 test("service calls to action preselect the matching option", async () => {

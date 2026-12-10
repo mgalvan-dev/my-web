@@ -63,7 +63,7 @@
 | T7.1 | Validación con 3–5 personas del ICP | CP6 | — | pendiente | |
 | T7.2 | Preview y prueba real de contacto | CP6 | D10, D02 | hecha | Preview desplegado (protegido con Vercel Authentication); la prueba real se hizo en producción (§17.9) |
 | T7.3 | Aprobación y publicación | T7.1, T7.2 | D10 | hecha | Marco ordenó publicar el 30/11; `origin/main` 6952e97 → a0b2662. T7.1 queda como validación posterior |
-| T7.4 | Verificación posterior a la publicación | T7.3 | — | hecha | §17.9; falta confirmar la recepción del email de prueba |
+| T7.4 | Verificación posterior a la publicación | T7.3 | — | hecha | §17.9; recepción del email de prueba validada por el propietario del estudio el 10/12/2026 |
 
 ---
 
@@ -1040,7 +1040,7 @@ Riesgos pendientes:
   - `qa:screens` contra producción sin hallazgos;
   - POST de otro origen a la Action → 403;
   - payload inválido del mismo origen → 400 con mensajes en español.
-- Envío real controlado con el formulario nuevo (18:02 UTC, servicio “Sitios web”): Action 200 y estado de éxito. Falta que Marco confirme la recepción (asunto “Nueva consulta: Sitios web y landing pages”, responder a apunta a `test@example.com`).
+- Envío real controlado con el formulario nuevo (18:02 UTC, servicio “Sitios web”): Action 200 y estado de éxito. Recepción validada por el propietario del estudio el 10/12/2026 (asunto “Nueva consulta: Sitios web y landing pages”, responder a apunta a `test@example.com`).
 - Rollback: Instant Rollback en Vercel al deployment de producción anterior (commit `6952e97`), o `git revert --no-edit 6952e97..a0b2662` y push.
 - Pendientes posteriores:
   - regla de rate limiting del WAF (§17.3);

@@ -73,8 +73,7 @@ test("work section keeps Marfen as the only own product in production", () => {
     }
   }
   assert.match(studio, /id="products"/);
-  assert.match(studio, /\/es\/trabajos\/marfen\//);
-  assert.match(studio, /\/work\/marfen\//);
+  assert.match(studio, /getRoute\("marfen", lang\)/);
   assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
   assert.doesNotMatch(studio, /Dam Squad|Helmcode|selectedWork/i);
 });
@@ -108,7 +107,7 @@ test("the four service cards keep the approved order, copy and preselection hook
     const { services } = dictionaries[locale];
     assert.deepEqual(
       services.items.map(({ id }) => id),
-      ["web", "automation", "software", "ai", "maintenance"],
+      ["web", "automation", "software", "ai", "maintenance", "partnership"],
       `${locale} contact catalog`,
     );
     assert.ok(services.items.every(({ cta }) => cta.trim().length > 0), `${locale} service CTA`);

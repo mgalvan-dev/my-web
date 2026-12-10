@@ -1,5 +1,7 @@
 # Arquitectura de información SEO (propuesta, no implementada)
 
+> Registro histórico: el mapa aprobado vigente está en [organic-growth-v1.md](organic-growth-v1.md).
+
 **Estado:** diseño para revisión. No se crea ninguna página, blog ni ruta nueva en esta fase. Cualquier implementación requiere aprobar antes la estrategia y validar las hipótesis de `keyword-strategy.md` con datos de Search Console.
 
 ## 1. Principios
@@ -21,6 +23,8 @@
 /es/servicios/software-a-medida/                  ↔ /services/custom-software/
 /es/servicios/automatizacion-e-integraciones/     ↔ /services/automation-integrations/
 /es/servicios/inteligencia-artificial/            ↔ /services/applied-ai/
+
+/es/colaboraciones/                              ↔ /partnerships/            (Fase 3.4, implementada localmente)
 
 (condicional) /es/estudio-de-software-santiago-del-estero/        (ver sección 5)
 (futuro)      /es/recursos/<articulo>/  ↔  /resources/<article>/   (ver content-roadmap.md)

@@ -1,5 +1,18 @@
 # Dirección de arte — mgalvan.dev
 
+## Principios vigentes para páginas comerciales
+
+Aplicar desde el inicio de desarrollo web, colaboraciones B2B y futuras páginas:
+
+- El significado precede a la estética y la estética precede a la animación.
+- Arcos/Puente es un lenguaje visual de marca, no una obligación de usar solo geometría abstracta.
+- Las ilustraciones deben comunicar conceptos funcionales reconocibles y corresponder específicamente al contenido que acompañan.
+- Si dos ilustraciones pueden intercambiarse sin perder significado, revisar su dirección conceptual.
+- El movimiento debe representar acciones, transformaciones o relaciones significativas, sin alterar animaciones ya aprobadas.
+- Mantener alternativas estáticas, accesibilidad y rendimiento.
+
+La revisión humana aprobó la dirección artística de automatización e integraciones, incluido el refinamiento semántico del hero, capacidades y ejemplo práctico. Las propuestas anteriores se conservan a continuación como registro histórico, no como una limitación para nuevas composiciones.
+
 **Estado:** dirección C refinada aprobada en arquitectura visual, composición general, paleta, tipografía, jerarquía y presentación institucional. Isotipo 03 Puente aprobado. El fundador autoriza el uso de capturas sintéticas del entorno demo, sujeto a comprobación de privacidad y procedencia. Implementación autorizada; despliegue no autorizado. Referencias: [AXUS](https://axusanalytics.com/), [ustwo](https://ustwo.com/), [thoughtbot](https://thoughtbot.com/), [10Clouds](https://www.10clouds.com/) y [Netguru](https://www.netguru.com/); no se reproducen sus recursos ni composiciones.
 
 ## Ajustes finales — identidad pendiente

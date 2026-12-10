@@ -49,11 +49,11 @@ Se hizo **un único envío sintético** desde producción, identificado como «P
 
 | # | Incidencia | Gravedad |
 |---|---|---|
-| 1 | Confirmar la recepción del correo de prueba | Pendiente del fundador |
-| 2 | Limitación de frecuencia de la Action no verificada | Media |
+| 1 | Recepción del correo de prueba | Resuelta: validada por el propietario del estudio el 10/12/2026 |
+| 2 | Limitación de frecuencia de la Action no verificada | Media; mitigación sin coste definida (regla de Vercel Firewall) en `docs/seo/organic-growth-v1.md`, «Release Readiness» |
 | 3 | Transición entre páginas sin revisar en Chrome o Safari reales | Baja |
-| 4 | Plan de Vercel Analytics (eventos personalizados: Pro/Enterprise) y filtro de entorno | Baja |
-| 5 | Safari real y móviles físicos sin probar; imagen social propia del caso; página 404 propia | Baja |
+| 4 | Plan de Vercel Analytics (eventos personalizados: Pro/Enterprise) y filtro de entorno | Baja; decidido: se mantiene sin eventos personalizados |
+| 5 | Safari real y móviles físicos sin probar (se hará en la validación de staging); imagen social propia del caso; página 404 propia (fuera de alcance por ahora) | Baja |
 
 No hubo incidencias críticas ni se aplicó rollback.
 
@@ -67,7 +67,7 @@ No hubo incidencias críticas ni se aplicó rollback.
 
 ## 7. Acciones manuales posteriores
 
-1. **Confirmar la recepción** del correo de prueba (sección 3).
+1. ~~Confirmar la recepción del correo de prueba (sección 3).~~ Hecho: el propietario del estudio confirmó el 10/12/2026 que el correo del formulario llega a su bandeja.
 2. **Search Console** (propiedad de dominio): *Sitemaps* → `sitemap-index.xml` → Enviar; *Inspección de URL* de las cuatro páginas → *Solicitar indexación*; inspeccionar `/cv/en/`, `/cv/es/` y los dos PDF → «Excluida por la etiqueta noindex»; no actuar sobre las 7 URLs excluidas por redirección; revisar el informe de páginas a los 3, 7 y 14 días.
 3. **Vercel:** regla de limitación de frecuencia en Firewall sobre `/_actions/contact/`; confirmar el plan de Analytics y filtrar por entorno Production.
 4. **Revisar la transición** home → caso en un Chrome y un Safari reales.

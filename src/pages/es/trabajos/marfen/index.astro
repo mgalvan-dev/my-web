@@ -3,6 +3,7 @@ import Layout from "../../../../layouts/Layout.astro";
 import StudioCase from "../../../../components/studio-case/studio-case.astro";
 import { marfenCase } from "../../../../data/marfen-case";
 import dictionary from "../../../../dictionaries/es.json";
+import { getRoute, getAlternates } from "../../../../data/routes.mjs";
 ---
 
 <Layout
@@ -12,12 +13,8 @@ import dictionary from "../../../../dictionaries/es.json";
     page="case"
     ogImage="/social/og-marfen-es-v1.png"
     knowsAbout={dictionary.services.items.map(({ title }) => title)}
-    canonicalPath="/es/trabajos/marfen/"
-    alternates={[
-        { lang: "en", href: "/work/marfen/" },
-        { lang: "es", href: "/es/trabajos/marfen/" },
-        { lang: "x-default", href: "/work/marfen/" },
-    ]}
+    canonicalPath={getRoute("marfen", "es").path}
+    alternates={getAlternates(getRoute("marfen", "es"))}
 >
     <StudioCase lang="es" />
 </Layout>

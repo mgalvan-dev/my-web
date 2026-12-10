@@ -69,7 +69,7 @@ test("CV metadata and exporter support reciprocal locales", async () => {
   assert.match(layout, /rel="canonical"/);
   assert.match(layout, /hreflang/);
   assert.match(layout, /metadata\.lang/);
-  assert.match(layout, /metadata\.alternates/);
+  assert.match(layout, /getAlternates\(route\)/);
   assert.match(exporter, /const targets =/);
   assert.match(exporter, /targets\.en/);
   assert.match(exporter, /targets\.es/);

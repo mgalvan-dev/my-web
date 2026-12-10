@@ -74,8 +74,8 @@ const homeURL = new URL(es ? "/es/" : "/", SITE_URL).href;
 const webPageId = `${canonicalURL}#webpage`;
 const breadcrumbId = `${canonicalURL}#breadcrumb`;
 const organizationDescription = es
-    ? "Estudio de software con base en Santiago del Estero, Argentina. Desarrolla sitios web, software a medida, automatizaciones e integraciones e inteligencia artificial aplicada para empresas."
-    : "Software Studio based in Santiago del Estero, Argentina. It builds websites, custom software, automation and integrations, and applied AI for businesses.";
+    ? "Estudio de software con base en Santiago del Estero, Argentina. Trabaja de forma remota con empresas en Latinoamérica y otros mercados."
+    : "Software studio based in Santiago del Estero, Argentina, working remotely with businesses internationally.";
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -95,7 +95,6 @@ const structuredData = {
                 addressRegion: "Santiago del Estero",
                 addressCountry: "AR",
             },
-            areaServed: { "@type": "Country", name: "Argentina" },
             knowsLanguage: ["es", "en"],
             knowsAbout,
             contactPoint: {
@@ -243,6 +242,9 @@ const structuredData = {
 
     <body>
         <slot />
+        <script>
+            import "../scripts/footer-reveal";
+        </script>
     </body>
 </html>
 

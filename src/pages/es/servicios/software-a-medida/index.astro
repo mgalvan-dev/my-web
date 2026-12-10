@@ -1,0 +1,10 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import CustomSoftware from "../../../../components/custom-software/custom-software.astro";
+import { customSoftware } from "../../../../data/custom-software";
+import { getRoute, getAlternates } from "../../../../data/routes.mjs";
+const route = getRoute("custom-software", "es");
+---
+<Layout lang="es" metadata={customSoftware.es.metadata} role="Estudio de software" canonicalPath={route.path} alternates={getAlternates(route)}>
+  <CustomSoftware lang="es" />
+</Layout>

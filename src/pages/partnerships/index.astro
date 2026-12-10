@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Partnerships from "../../components/partnerships/partnerships.astro";
+import { partnerships } from "../../data/partnerships";
+import { getRoute, getAlternates } from "../../data/routes.mjs";
+const route = getRoute("partnership", "en");
+---
+<Layout lang="en" metadata={partnerships.en.metadata} role="Software Studio" canonicalPath={route.path} alternates={getAlternates(route)}>
+  <Partnerships lang="en" />
+</Layout>

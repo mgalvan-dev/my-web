@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Custom software studio in Argentina | mgalvan.dev",
-    "description": "Software studio based in Santiago del Estero, Argentina. Websites, custom software, automation and integrations, and applied AI for businesses.",
+    "title": "Custom software studio for businesses | mgalvan.dev",
+    "description": "Software studio based in Argentina, working remotely worldwide. Web development, custom software, automation and integrations for businesses.",
     "ogImageAlt": "mgalvan.dev — Software Studio, Puente mark and concentric arches"
   },
   "navigation": {
@@ -85,6 +85,14 @@
         "signal": "Your solution needs continuity.",
         "example": "Agreed support and improvements.",
         "cta": "Discuss this service"
+      },
+      {
+        "id": "partnership",
+        "title": "Development partnerships",
+        "description": "We partner with agencies, studios and consultancies, bringing technical expertise to defined projects.",
+        "signal": "Your agency, studio or consultancy needs a technical partner for a project.",
+        "example": "Development, integrations or evolution within an agreed scope.",
+        "cta": "Discuss a partnership"
       }
     ],
     "cta": "Discuss a project"

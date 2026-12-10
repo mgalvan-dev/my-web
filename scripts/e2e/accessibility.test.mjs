@@ -116,6 +116,46 @@ const measureContrast = () => {
 
 const widths = [320, 390, 768, 1024, 1440];
 
+test("footer language and X links have non-overlapping targets and visible keyboard focus", async () => {
+  for (const route of HOME_ROUTES) {
+    for (const width of widths) {
+      const { page, context } = await openPage(route.path, width);
+      const targets = page.locator(".foot [data-language-switch], .foot a[href='https://x.com/mgalvan_dev']");
+      assert.equal(await targets.count(), 2);
+      for (const target of await targets.all()) {
+        const box = await target.boundingBox();
+        assert.ok(box && box.width >= 24 && box.height >= 24, `${route.path}@${width}: ${await target.textContent()} ${JSON.stringify(box)}`);
+        await target.scrollIntoViewIfNeeded();
+        await page.evaluate(() => document.body.focus());
+        let reached = false;
+        for (let index = 0; index < 90; index += 1) {
+          await page.keyboard.press("Tab");
+          if (await target.evaluate((element) => element === document.activeElement)) {
+            reached = true;
+            break;
+          }
+        }
+        assert.ok(reached, `${route.path}@${width}: target is reachable by keyboard`);
+        assert.ok(await target.evaluate((element) => {
+          const style = getComputedStyle(element);
+          return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+        }));
+        const overlap = await target.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return [...document.querySelectorAll("a, button, summary, input:not([type=hidden]), select, textarea")]
+            .filter((other) => other !== element && other.getClientRects().length && getComputedStyle(other).visibility !== "hidden")
+            .some((other) => {
+              const box = other.getBoundingClientRect();
+              return rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top;
+            });
+        });
+        assert.equal(overlap, false, `${route.path}@${width}: overlapping target`);
+      }
+      await context.close();
+    }
+  }
+});
+
 for (const route of PUBLIC_ROUTES) {
   for (const width of widths) {
     test(`text and control contrast meet WCAG AA on ${route.path} at ${width}px`, async () => {
@@ -148,7 +188,7 @@ test("keyboard users reach the skip link first and always see the focus", async 
       if (!stop) break;
       stops.push(stop);
     }
-    assert.ok(stops.length >= (route.path.includes("marfen") ? 8 : 25), `${route.path}: ${stops.length} focus stops`);
+    assert.ok(stops.length >= (HOME_ROUTES.some((home) => home.path === route.path) ? 25 : 8), `${route.path}: ${stops.length} focus stops`);
     assert.equal(stops[0].href, "#main", route.path);
     for (const stop of stops) assert.ok(stop.outlined, `${route.path}: ${stop.label} has no visible focus`);
     if (route.path === "/" || route.path === "/es/") {

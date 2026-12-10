@@ -3,18 +3,15 @@ import Layout from "../layouts/Layout.astro";
 import Studio from "../components/studio/studio.astro";
 import dictionaryJson from "../dictionaries/en.json";
 import type { Dictionary } from "../models/dictionary.model";
+import { getRoute, getAlternates } from "../data/routes.mjs";
 
 const dictionary = dictionaryJson as Dictionary;
 
 const config = {
     lang: "en" as const,
     metadata: dictionary.metadata,
-    alternates: [
-        { lang: "en", href: "/" },
-        { lang: "es", href: "/es/" },
-        { lang: "x-default", href: "/" },
-    ],
-    canonicalPath: "/",
+    alternates: getAlternates(getRoute("home", "en")),
+    canonicalPath: getRoute("home", "en").path,
     role: dictionary.footer.role,
     knowsAbout: dictionary.services.items.map(({ title }) => title),
     page: "home" as const,

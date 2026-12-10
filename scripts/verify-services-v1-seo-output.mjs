@@ -1,6 +1,7 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { routes, getAlternates } from "../src/data/routes.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE_ORIGIN = "https://mgalvan.dev";
@@ -15,9 +16,9 @@ const HOME_PAGES = {
   "/": {
     file: "index.html",
     lang: "en",
-    title: "Custom software studio in Argentina | mgalvan.dev",
+    title: "Custom software studio for businesses | mgalvan.dev",
     description:
-      "Software studio based in Santiago del Estero, Argentina. Websites, custom software, automation and integrations, and applied AI for businesses.",
+      "Software studio based in Argentina, working remotely worldwide. Web development, custom software, automation and integrations for businesses.",
     ogImage: OG_IMAGES.institutional,
     ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
     canonical: `${SITE_ORIGIN}/`,
@@ -30,9 +31,9 @@ const HOME_PAGES = {
   "/es/": {
     file: "es/index.html",
     lang: "es",
-    title: "Estudio de software a medida en Argentina | mgalvan.dev",
+    title: "Estudio de software a medida para empresas | mgalvan.dev",
     description:
-      "Estudio de software en Santiago del Estero, Argentina. Sitios web, software a medida, automatización e integraciones e IA aplicada para empresas.",
+      "Estudio de software con base en Argentina y trabajo remoto para Latinoamérica y otros mercados. Desarrollo web, software a medida y automatización.",
     ogImage: OG_IMAGES.institutional,
     ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
     canonical: `${SITE_ORIGIN}/es/`,
@@ -77,6 +78,76 @@ const CASE_PAGES = {
   },
 };
 
+const SERVICE_PAGES = {
+  "/services/web-development/": {
+    file: "services/web-development/index.html",
+    lang: "en",
+    title: "Professional Web Development for Businesses | mgalvan.dev",
+    description: "We design and build websites, landing pages and digital experiences that help businesses strengthen their online presence and create new opportunities.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
+  },
+  "/es/servicios/desarrollo-web/": {
+    file: "es/servicios/desarrollo-web/index.html",
+    lang: "es",
+    title: "Desarrollo web profesional para empresas | mgalvan.dev",
+    description: "Diseñamos y desarrollamos sitios web, landing pages y experiencias digitales para empresas que buscan mejorar su presencia online y generar oportunidades de negocio.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
+  },
+  "/services/automation-and-integrations/": {
+    file: "services/automation-and-integrations/index.html",
+    lang: "en",
+    title: "Business Process Automation & Systems Integration | mgalvan.dev",
+    description: "We automate business processes and integrate systems and APIs to reduce manual work and connect the tools your business relies on.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
+  },
+  "/es/servicios/automatizacion-e-integraciones/": {
+    file: "es/servicios/automatizacion-e-integraciones/index.html",
+    lang: "es",
+    title: "Automatización de procesos e integraciones de sistemas | mgalvan.dev",
+    description: "Automatizamos procesos empresariales e integramos sistemas y APIs para reducir tareas manuales y conectar las herramientas que utiliza tu negocio.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
+  },
+  "/services/custom-software-development/": {
+    file: "services/custom-software-development/index.html",
+    lang: "en",
+    title: "Custom Software Development for Businesses | mgalvan.dev",
+    description: "We design and build custom software, internal tools and web applications that help businesses simplify operations and support sustainable growth.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
+  },
+  "/es/servicios/software-a-medida/": {
+    file: "es/servicios/software-a-medida/index.html",
+    lang: "es",
+    title: "Desarrollo de software a medida para empresas | mgalvan.dev",
+    description: "Diseñamos y desarrollamos software a medida, sistemas de gestión y aplicaciones web para empresas que necesitan simplificar sus operaciones y crecer.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
+  },
+};
+
+const PARTNERSHIP_PAGES = {
+  "/partnerships/": {
+    file: "partnerships/index.html",
+    lang: "en",
+    title: "Software Development Partner for Agencies | mgalvan.dev",
+    description: "We partner with agencies, design studios and consultancies to deliver websites, custom software and integrations through project-based collaboration.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
+  },
+  "/es/colaboraciones/": {
+    file: "es/colaboraciones/index.html",
+    lang: "es",
+    title: "Socio tecnológico para agencias y estudios | mgalvan.dev",
+    description: "Colaboramos con agencias, estudios de diseño y consultoras aportando desarrollo web, ingeniería de software e integraciones para proyectos digitales.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
+  },
+};
+
 const CV_PAGES = {
   "/cv/en/": {
     file: "cv/en/index.html",
@@ -112,10 +183,17 @@ const CV_PAGES = {
   },
 };
 
+for (const entry of routes.filter((route) => route.published)) {
+  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "case" ? CASE_PAGES : entry.type === "service" ? SERVICE_PAGES : entry.type === "partnership" ? PARTNERSHIP_PAGES : entry.type === "cv" ? CV_PAGES : null;
+  if (!pages) continue;
+  const page = pages[entry.path];
+  if (!page) continue;
+  page.canonical = new URL(entry.path, SITE_ORIGIN).href;
+  page.alternates = Object.fromEntries(getAlternates(entry).map(({ lang, href }) => [lang, new URL(href, SITE_ORIGIN).href]));
+}
+
 const REQUIRED_ROUTES = new Set([
-  ...Object.keys(HOME_PAGES),
-  ...Object.keys(CASE_PAGES),
-  ...Object.keys(CV_PAGES),
+  ...routes.filter((route) => route.published).map((route) => route.path),
 ]);
 const failures = [];
 
@@ -228,7 +306,7 @@ async function listFiles(directory) {
 }
 
 async function hasRequiredPages(staticRoot) {
-  const pages = [...Object.values(HOME_PAGES), ...Object.values(CASE_PAGES), ...Object.values(CV_PAGES)];
+  const pages = [...Object.values(HOME_PAGES), ...Object.values(CASE_PAGES), ...Object.values(SERVICE_PAGES), ...Object.values(PARTNERSHIP_PAGES), ...Object.values(CV_PAGES)];
   for (const page of pages) {
     if (!(await isFile(join(staticRoot, page.file)))) return false;
   }
@@ -381,7 +459,7 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
   check(webPage?.isPartOf?.["@id"] === `${SITE_ORIGIN}/#website`, `${route}: WebPage must belong to the WebSite`);
   check(webPage?.name === page.title && webPage?.description === page.description, `${route}: WebPage name and description must mirror the metadata`);
   check(organization?.address?.addressLocality === "Santiago del Estero" && organization?.address?.addressCountry === "AR", `${route}: Organization address is incorrect`);
-  check(organization?.areaServed?.name === "Argentina", `${route}: Organization areaServed is incorrect`);
+  check(organization?.areaServed?.name !== "Argentina", `${route}: Organization areaServed must not restrict the studio to Argentina`);
   check(application?.applicationCategory === "BusinessApplication", `${route}: SoftwareApplication category is missing`);
   if (isCase) {
     check(breadcrumb?.itemListElement?.length === 2, `${route}: BreadcrumbList must have two items`);
@@ -423,6 +501,69 @@ async function verifySocialImage(staticRoot) {
     }
   }
   check(images.length === 3, "exactly three versioned social images must be verified");
+}
+
+export function inventoryFailures(pages, inventory) {
+  const errors = [];
+  const published = inventory.filter((route) => route.published);
+  const paths = new Set();
+  const identities = new Set();
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const route of published) {
+    const identity = `${route.id}:${route.lang}`;
+    if (paths.has(route.path) || identities.has(identity)) errors.push(`${route.path}: duplicate route or translation`);
+    paths.add(route.path);
+    identities.add(identity);
+    const html = pages[route.path];
+    if (!html) {
+      errors.push(`${route.path}: missing published HTML`);
+      continue;
+    }
+    const title = getTitle(html);
+    const description = getMeta(html, "name", "description");
+    if (!title || !description) errors.push(`${route.path}: missing title or description`);
+    if (route.indexable && title && titles.has(title)) errors.push(`${route.path}: duplicate title`);
+    if (route.indexable && description && descriptions.has(description)) errors.push(`${route.path}: duplicate description`);
+    if (route.indexable) {
+      titles.add(title);
+      descriptions.add(description);
+    }
+    if (getHtmlLanguage(html) !== route.lang) errors.push(`${route.path}: incorrect language`);
+    const canonical = getTags(html, "link").filter((tag) => getAttribute(tag, "rel") === "canonical");
+    if (canonical.length !== 1 || getAttribute(canonical[0], "href") !== new URL(route.path, SITE_ORIGIN).href) errors.push(`${route.path}: invalid canonical`);
+    const robots = getMeta(html, "name", "robots") ?? "";
+    if (route.indexable ? !/(?:^|,)\s*index\b/i.test(robots) || /(?:^|,)\s*noindex\b/i.test(robots) : !/(?:^|,)\s*noindex\b/i.test(robots)) errors.push(`${route.path}: incorrect robots`);
+    const expected = getAlternates(route, inventory);
+    const actual = getAlternateLinks(html);
+    const alternateTags = getTags(html, "link").filter((tag) => getAttribute(tag, "hreflang"));
+    if (alternateTags.length !== expected.length || actual.size !== expected.length || expected.some(({ lang, href }) => actual.get(lang) !== new URL(href, SITE_ORIGIN).href)) errors.push(`${route.path}: incorrect alternates`);
+    for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try { JSON.parse(match[1]); } catch { errors.push(`${route.path}: invalid JSON-LD`); }
+    }
+  }
+  for (const route of published) {
+    const html = pages[route.path];
+    if (!html) continue;
+    for (const tag of getTags(html, "a")) {
+      const href = getAttribute(tag, "href");
+      if (!href || /^(?:mailto:|tel:|javascript:)/i.test(href)) continue;
+      let url;
+      try { url = new URL(href, new URL(route.path, SITE_ORIGIN)); } catch { errors.push(`${route.path}: invalid link ${href}`); continue; }
+      if (url.origin !== SITE_ORIGIN) continue;
+      const target = pages[url.pathname];
+      if (!target) {
+        if (url.pathname.endsWith(".pdf")) continue;
+        errors.push(`${route.path}: missing internal page ${url.pathname}`);
+      } else if (url.hash) {
+        let fragment;
+        try { fragment = decodeURIComponent(url.hash.slice(1)); } catch { errors.push(`${route.path}: invalid fragment ${url.hash}`); continue; }
+        const ids = getTags(target, "[a-z][a-z0-9-]*").map((item) => getAttribute(item, "id"));
+        if (!ids.includes(fragment)) errors.push(`${route.path}: missing fragment ${url.pathname}#${fragment}`);
+      }
+    }
+  }
+  return errors;
 }
 
 export function socialMetadataFailures(html, route, page) {
@@ -473,17 +614,18 @@ async function verifySitemapAndRobots(staticRoot) {
     const targetPath = join(staticRoot, url.pathname.replace(/^\/+/, ""));
     const target = await readText(targetPath, `${relative(ROOT, staticRoot)} sitemap target`);
     if (target === null) continue;
-    for (const match of target.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/gi)) {
+    for (const match of target.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/gi)) {
       sitemapUrls.push(match[1]);
+      const route = routes.find((entry) => new URL(entry.path, SITE_ORIGIN).href === match[1] && entry.published && entry.indexable);
+      if (route) {
+        const tags = getTags(match[2], "xhtml:link");
+        const expected = getAlternates(route);
+        check(tags.length === expected.length && expected.every(({ lang, href }) => tags.some((tag) => getAttribute(tag, "hreflang") === lang && getAttribute(tag, "href") === new URL(href, SITE_ORIGIN).href)), `${route.path}: sitemap alternates mismatch`);
+      }
     }
   }
 
-  const requiredSitemapUrls = [
-    `${SITE_ORIGIN}/`,
-    `${SITE_ORIGIN}/es/`,
-    `${SITE_ORIGIN}/work/marfen/`,
-    `${SITE_ORIGIN}/es/trabajos/marfen/`,
-  ];
+  const requiredSitemapUrls = routes.filter((route) => route.published && route.indexable).map((route) => new URL(route.path, SITE_ORIGIN).href);
   for (const url of requiredSitemapUrls) {
     check(sitemapUrls.includes(url), `${relative(ROOT, staticRoot)}: sitemap is missing ${url}`);
   }
@@ -502,9 +644,9 @@ async function verifySitemapAndRobots(staticRoot) {
       check(false, `${relative(ROOT, staticRoot)}: sitemap contains an invalid URL`);
       continue;
     }
-    check(!/\/(?:servicios?|services?|api)(?:\/|$)/i.test(pathname), `${relative(ROOT, staticRoot)}: sitemap contains an out-of-scope route ${pathname}`);
     check(allowedSitemapRoutes.has(pathname), `${relative(ROOT, staticRoot)}: sitemap contains an unapproved route ${pathname}`);
   }
+  check(new Set(sitemapUrls).size === sitemapUrls.length, `${relative(ROOT, staticRoot)}: duplicate sitemap URL`);
 
   const robots = await readText(join(staticRoot, "robots.txt"), `${relative(ROOT, staticRoot)} robots.txt`);
   if (robots !== null) {
@@ -520,13 +662,11 @@ function routeFromStaticHtml(staticRoot, path) {
 }
 
 async function verifyStaticRouteBoundary(staticRoots) {
-  const bannedRoute = /\/(?:servicios?|services?|api|blog|sectores?|diagn[oó]sticos?)(?:\/|$)/i;
   for (const staticRoot of staticRoots) {
     for (const path of await listFiles(staticRoot)) {
       if (!path.endsWith(".html")) continue;
       const route = routeFromStaticHtml(staticRoot, path);
       check(REQUIRED_ROUTES.has(route), `${relative(ROOT, staticRoot)}: out-of-scope HTML route ${route}`);
-      check(!bannedRoute.test(route), `${relative(ROOT, staticRoot)}: banned route ${route}`);
     }
   }
 }
@@ -667,10 +807,23 @@ async function main() {
 
   if (staticRoots.length > 0) {
     const primaryRoot = staticRoots.find((path) => path.endsWith(join(".vercel", "output", "static"))) ?? staticRoots[0];
+    const inventoryPages = {};
+    for (const route of routes.filter((entry) => entry.published)) {
+      const file = route.path === "/" ? "index.html" : `${route.path.slice(1)}index.html`;
+      const html = await readText(join(primaryRoot, file), route.path);
+      if (html !== null) inventoryPages[route.path] = html;
+    }
+    failures.push(...inventoryFailures(inventoryPages, routes));
     for (const [route, page] of Object.entries(HOME_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
     for (const [route, page] of Object.entries(CASE_PAGES)) {
+      await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
+    }
+    for (const [route, page] of Object.entries(SERVICE_PAGES)) {
+      await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
+    }
+    for (const [route, page] of Object.entries(PARTNERSHIP_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
     for (const [route, page] of Object.entries(CV_PAGES)) {
