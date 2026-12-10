@@ -1,5 +1,7 @@
 # Auditoría SEO técnica — mgalvan.dev
 
+> Registro histórico: las decisiones vigentes de Organic Growth V1 están en [organic-growth-v1.md](organic-growth-v1.md).
+
 **Fecha:** 2 de diciembre de 2026 · **Rama:** `develop` · **Alcance:** las cuatro páginas institucionales (`/`, `/es/`, `/work/marfen/`, `/es/trabajos/marfen/`), CV, PDF, `robots.txt`, sitemap y redirecciones.
 
 ## 1. Método y límites

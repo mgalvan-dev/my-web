@@ -1,5 +1,7 @@
 # Plan de medición — Search Console, analítica y conversiones
 
+> Registro histórico: consultar la distinción vigente entre aceptación y entrega en [organic-growth-v1.md](organic-growth-v1.md).
+
 **Principio:** la métrica de negocio es la generación de consultas y oportunidades comerciales desde búsquedas orgánicas. Las visitas, impresiones y clics son indicadores intermedios y no se presentan como resultados.
 
 ## 1. Línea base (Search Console, 1/12/2025–30/11/2026)
