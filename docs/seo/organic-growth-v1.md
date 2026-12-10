@@ -1,6 +1,6 @@
 # Organic Growth V1 — Foundations
 
-**Estado:** arquitectura comercial de Organic Growth V1 completa y aprobada visualmente (Fases 3.1 a 3.4). Release candidate verificado localmente (Fase 3.5.1, ver «Release Readiness»); sin commits, push ni despliegue. Siguiente: publicación en staging y producción (Fase 3.5). Este documento prevalece sobre decisiones estratégicas anteriores en `docs/seo/`; los informes históricos conservan el contexto de su fecha.
+**Estado:** Organic Growth V1 **publicado en producción** (Fase 3.5, ver «Publicación en producción»). Pendientes humanos: confirmar la recepción del correo sintético y las acciones de Search Console. Este documento prevalece sobre decisiones estratégicas anteriores en `docs/seo/`; los informes históricos conservan el contexto de su fecha.
 
 ## Estrategia y alcance
 
@@ -211,6 +211,42 @@ Las rutas `/es/servicios/software-a-medida/` y `/services/custom-software-develo
 El layout `Layout.astro` continúa gestionando metadata y JSON-LD; `studio.astro`, `studio-case.astro` y `contact-cta.astro` son puntos de reutilización para las páginas posteriores. Las páginas futuras deberán declarar metadata localizada, URL registrada, relaciones editoriales y CTA contextual. Las páginas de servicio existentes enlazan al formulario de la home del mismo idioma con un identificador de servicio no personal; el selector valida la opción y sigue siendo editable. Mantener casos enlazados cuando sean relevantes y autorizados.
 
 No se incorpora un CMS ni Content Collections por adelantado. Evaluar colecciones nativas cuando exista una necesidad real de varias entradas tipadas y contenido editorial repetible. No exigir paridad de publicación si no hay una traducción de calidad.
+
+## Publicación en producción — Fase 3.5
+
+**Decisión.** El propietario autorizó la publicación directa en producción por no contar con un staging operativo; se omitió esa etapa (la revisión de Safari y móviles físicos se hará sobre producción). Se mantiene Vercel Hobby con riesgo comercial aceptado (sin certificar), presupuesto $0 y sin Fase 4.
+
+**Preparación aplicada.**
+- **Parche de seguridad:** `astro@7.4.7`; los avisos de producción bajaron de 88 a 62 y desapareció el crítico de `astro` (queda `cross-spawn`, solo Windows y en herramientas de build).
+- **Cabeceras:** `vercel.json` envía `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` y `Permissions-Policy` restrictiva (sin CSP, pospuesta); verificadas en producción sin romper recursos ni scripts.
+- **Protección del formulario:** regla de Vercel Firewall «Contact form rate limit» (ruta que empieza por `/_actions/contact`, 5 solicitudes por IP cada 600 s, respuesta 429; sin coste), creada y publicada con la CLI autorizada del propietario. La protección existente se mantiene (origen, honeypot, límites, idempotencia).
+- **Espaciado:** único ajuste visual, el párrafo de colaboraciones de la nota de continuidad de la home.
+- **Configuración de Vercel:** rama de producción `main`; `RESEND_API_KEY` y `RESEND_FROM_EMAIL` presentes solo en Production (valores no expuestos).
+
+**Gates antes de publicar:** `pnpm check` 0 errores y 0 avisos; `pnpm test` 118 / 118 (se añadió una prueba de cabeceras y se amplió la de staging; línea base 117); `pnpm test:e2e` 98 / 98; build limpio; `pnpm verify:seo` correcto; `pnpm qa:screens` sin hallazgos; `git diff --check` limpio.
+
+**Git.** Commits en `develop`: `a01a2e0` (páginas, registro de rutas y cabeceras), `4a36adb` (astro 7.4.7) y `fca6a2e` (documentación). Tag de rollback anotado y publicado: `pre-organic-growth-v1` → `1015cff` (último estado de producción anterior). Merge `--no-ff` `86a2910` en `main` y push; sin force push. El despliegue de producción construido desde `main` quedó en estado Ready en unos 25 segundos. No se promovió ningún despliegue Preview.
+
+**Validación postdeploy en `https://mgalvan.dev`.**
+- 12 páginas comerciales y 2 CV: 200; las 12 con `meta robots` `index, follow, max-image-preview:large` y sin `X-Robots-Tag` (producción no heredó `noindex`); los CV con `noindex, follow`; los 2 PDF con `X-Robots-Tag: noindex, nofollow, noarchive`.
+- Canonical, hreflang recíproco con `x-default`, `lang`, jerarquía de encabezados, JSON-LD y enlaces internos: sin problemas (salvo los menores ya conocidos).
+- Redirecciones 308: `/index.html`, `/en`, `/en/`, `/es/index.html`, `/partnerships/index.html`.
+- `robots.txt` correcto; `sitemap-index.xml` → `sitemap-0.xml` con exactamente las 12 URLs y sin CV.
+- Cabeceras de seguridad presentes junto con HSTS; `/docs/`, `/scripts/`, `/package.json`, `/.env` y `/.git/config` → 404; POST de origen ajeno a la Action → 403.
+- Navegador (24 cargas: 12 páginas × desktop y móvil): 0 errores de consola, 0 respuestas con error, 0 imágenes rotas, sin desbordes y footer animado activo en todas.
+- CTA: `partnership`, `software`, `automation` y `web` llegan a la home del idioma con la selección correcta; el selector incluye `partnership`.
+- Vercel Analytics y Speed Insights: sus scripts responden 200 (los datos acumulados se revisarán en el panel).
+
+**Envío sintético.** Se realizó un único envío de producción, identificado como «PRUEBA DE PUBLICACION», con el servicio `partnership` (id `ed13d58e-9601-43ac-b736-361604a94cf8`). La Action respondió éxito (Resend aceptó la petición), **pero la recepción no está confirmada**: queda pendiente la confirmación del propietario (asunto esperado «Nueva consulta: Colaboraciones tecnológicas»). No repetir el envío.
+
+**Rollback disponible.** Instant Rollback al despliegue anterior (Hobby solo permite el inmediatamente anterior) y `git revert -m 1 86a2910` en `main` sin force push, o referencia al tag `pre-organic-growth-v1`. No fue necesario.
+
+**Pendientes humanos.**
+1. Confirmar la recepción del correo sintético.
+2. Search Console: enviar o actualizar `sitemap-index.xml`; solicitar indexación de las 8 URL nuevas (colaboraciones, software, automatización y desarrollo web en ES y EN) y revisar a los 3, 7 y 14 días.
+3. Revisar Safari y móviles físicos sobre producción.
+4. Revisar en los primeros días el consumo de Resend (100 correos/día) y la actividad de la regla del Firewall.
+5. Riesgos aceptados: condiciones comerciales de Vercel Hobby; CSP pospuesta; ruta `/_image/` innecesaria.
 
 ## Release Readiness — Fase 3.5.1
 
