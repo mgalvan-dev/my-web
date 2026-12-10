@@ -50,7 +50,7 @@ Se hizo **un único envío sintético** desde producción, identificado como «P
 | # | Incidencia | Gravedad |
 |---|---|---|
 | 1 | Recepción del correo de prueba | Resuelta: validada por el propietario del estudio el 10/12/2026 |
-| 2 | Limitación de frecuencia de la Action no verificada | Media; mitigación sin coste definida (regla de Vercel Firewall) en `docs/seo/organic-growth-v1.md`, «Release Readiness» |
+| 2 | Limitación de frecuencia de la Action | Mitigada: regla de Vercel Firewall publicada (5 solicitudes por IP cada 10 minutos); vigilar el consumo de Resend |
 | 3 | Transición entre páginas sin revisar en Chrome o Safari reales | Baja |
 | 4 | Plan de Vercel Analytics (eventos personalizados: Pro/Enterprise) y filtro de entorno | Baja; decidido: se mantiene sin eventos personalizados |
 | 5 | Safari real y móviles físicos sin probar (se hará en la validación de staging); imagen social propia del caso; página 404 propia (fuera de alcance por ahora) | Baja |
@@ -72,3 +72,7 @@ No hubo incidencias críticas ni se aplicó rollback.
 3. **Vercel:** regla de limitación de frecuencia en Firewall sobre `/_actions/contact/`; confirmar el plan de Analytics y filtrar por entorno Production.
 4. **Revisar la transición** home → caso en un Chrome y un Safari reales.
 5. **Siguiente fase** (ya decidida): páginas de software a medida y desarrollo web, y dos artículos mensuales (`docs/seo/`).
+
+## 8. Publicación de Organic Growth V1 (Fase 3.5)
+
+Publicada en producción desde `main` (merge `86a2910`, tag de rollback `pre-organic-growth-v1` sobre `1015cff`), sin staging por decisión del propietario. Incluye las 12 páginas comerciales ES/EN, `astro@7.4.7`, cabeceras de seguridad, la regla de Firewall de limitación de frecuencia de la Action y el identificador de contacto `partnership`. Validación postdeploy completa y detalles en `docs/seo/organic-growth-v1.md` («Publicación en producción»). Un único envío sintético con `partnership` quedó aceptado por la Action; **la recepción está pendiente de confirmación del propietario**. La incidencia 2 de la sección 5 queda mitigada con la regla de Firewall.
