@@ -1,6 +1,6 @@
 # Organic Growth V1 — Foundations
 
-**Estado:** Organic Growth V1 **publicado en producción** (Fase 3.5, ver «Publicación en producción»). Pendientes humanos: confirmar la recepción del correo sintético y las acciones de Search Console. Este documento prevalece sobre decisiones estratégicas anteriores en `docs/seo/`; los informes históricos conservan el contexto de su fecha.
+**Estado:** arquitectura comercial de Organic Growth V1 completa (14 páginas comerciales ES/EN). Fase 3.5 publicada y Fase 3.6/3.6.1 (Inteligencia artificial aplicada) en publicación directa a producción, sin staging (ver «Publicación en producción» y «Cierre de las Fases 3.6 y 3.6.1»). Pendientes humanos: confirmar la recepción del correo sintético y las acciones de Search Console. Este documento prevalece sobre decisiones estratégicas anteriores en `docs/seo/`; los informes históricos conservan el contexto de su fecha.
 
 ## Estrategia y alcance
 
@@ -18,6 +18,55 @@ La investigación comercial preliminar orienta las siguientes rutas aprobadas pa
 | Marfen | `/es/trabajos/marfen/` | `/work/marfen/` |
 
 ## Arquitectura técnica
+
+### Inteligencia artificial aplicada — Fase 3.6
+
+**Estado.** Fases 3.6 y 3.6.1 cerradas: implementadas, verificadas y **aprobadas visualmente por el propietario** (hero, ilustraciones y animaciones, capítulo principal, evidencia de sistemas internos, composición desktop y mobile, copy ES/EN, footer y experiencia profesional previa del fundador). Se publican directamente en producción, sin staging. El inventario definitivo es de **14 páginas comerciales indexables y 2 CV HTML no indexables** (con sus PDF excluidos), lo que completa la arquitectura comercial de Organic Growth V1.
+
+**Posicionamiento.** Capacidad de ingeniería aplicada a problemas concretos, no una agencia genérica de IA ni un proveedor de chatbots. Sin promesas de autonomía sin controles, precisión total, ahorros, sustitución de personas, modelos propios ni cumplimiento normativo; sin clientes ni métricas inventados. El hilo editorial es el criterio ya declarado: no toda necesidad requiere IA.
+
+**Investigación comercial preliminar** (fuentes públicas gratuitas; sin volúmenes medidos). La investigación previa de `keyword-strategy.md` (SERP observadas) se complementó con las sugerencias públicas de búsqueda:
+- «consultoría en inteligencia artificial para empresas» y «… automatizaciones y agentes IA» muestran intención comercial; «inteligencia artificial para empresas» y «aplicada a negocios» arrastran intención formativa (cursos, PDF) y «integración de inteligencia artificial» deriva a educación y ámbitos académicos.
+- En inglés, «AI agent development services/company», «custom AI solutions for business/startups/small businesses» y «AI integration services» son comerciales; «enterprise AI integration» se mezcla con productos concretos (GitHub, QuickBooks).
+- «desarrollo de soluciones con inteligencia artificial» no produjo señal útil.
+- Conclusión: la metadata aprobada ya cubre los términos de intención comercial (agentes, asistentes, integraciones) y no se modificó. Es intención inferida, no volumen; el competidor local observado (agencias de automatización con IA para pymes) no muestra el ángulo «cuándo no usar IA». DuckDuckGo bloqueó la consulta automatizada y no se eludió.
+
+**Alternativas del hero.**
+
+| Alternativa | Decisión |
+|---|---|
+| A. Documentos sin estructura que atraviesan una arcada «intérprete», donde se marcan los datos relevantes, y llegan como un registro estructurado y revisado | **Elegida**: muestra interpretación y transformación (de la información a la acción) con objetos reconocibles |
+| B. Una pregunta que consulta fuentes y vuelve como respuesta con citas | Reservada para la capacidad de conocimiento; sola solo explica un caso |
+| C. Un flujo de bloques conectados | Descartada: es conexión sin interpretación y repite automatización |
+
+**Hero.** Tres documentos (correo, factura, mensaje) entran con fragmentos que se resaltan; una línea de lectura recorre la arcada una vez, cuyos tres campos (persona, fecha, importe) tienen su glifo; los fragmentos viajan hasta un registro estructurado, donde se llenan los campos y se confirma con una marca y un botón de aprobación. Evita cerebros, robots, esferas y nodos. La secuencia dura unos 4,5 s, corre una vez y su estado final es el estático.
+
+**Capacidades** (cada una con lógica de movimiento propia):
+
+| Capacidad | Ilustración | Movimiento |
+|---|---|---|
+| Agentes y asistentes | Contexto, agente, tres herramientas dentro de un límite discontinuo y una puerta de aprobación | La solicitud entra, el agente elige una herramienta, la puerta de aprobación se confirma y la herramienta se activa |
+| Sistemas de conocimiento | Pila de fuentes, consulta y respuesta con citas | Las fuentes relevantes avanzan, se trazan los vínculos y la respuesta se escribe con sus citas |
+| Procesamiento de información | Documento con fragmentos marcados y tabla de campos con etiqueta de clasificación | Los fragmentos marcados viajan a las celdas y se asigna la clasificación |
+| Integración en productos | Aplicación existente con un panel de sugerencia (aceptar / editar) | El panel entra, propone, se acepta y el campo se completa |
+
+**Capítulo principal: «Mucho más que un modelo de inteligencia artificial».** Escenario conceptual con una arcada central (el sistema) y cinco estados: solicitud, recuperación de contexto desde fuentes, interpretación y plan, herramientas dentro de un perímetro de permisos y validación con revisión humana antes del resultado. Reutiliza el motor sticky de colaboraciones: scroll nativo, estados que aparecen y desaparecen al ir hacia atrás, relleno inicial para que la escena quede completa, escena fija arriba en móvil y paso activo marcado con borde y número (sin atenuar texto, por contraste AA). Etiquetado «Escenario conceptual» en la vista y en el pie, e indica que no todos los casos necesitan agentes autónomos ni la misma arquitectura.
+
+**Evidencia (refinada en la Fase 3.6.1).** La sección ya no usa Marfen como evidencia de IA ni comunica limitaciones internas de documentación. Ahora presenta, con la autorización del propietario, las prácticas internas del estudio —agentes especializados, investigación comercial asistida, organización y análisis de información, planificación de contenidos, integración con herramientas y flujos, contexto operativo persistente y revisión y aprobación humana— bajo el titular «Aplicamos inteligencia artificial en nuestra propia operación» (eyebrow «Ingeniería en la práctica · Sistemas propios»). La ilustración es una representación conceptual etiquetada como tal: tres carriles de tarea (investigación comercial, información y contenidos), cada uno con un agente especializado, herramientas genéricas, una columna de revisión humana y un resultado distinto, más una banda de contexto persistente; el movimiento breve (una vez, al entrar) traza los vínculos, activa los agentes, confirma la revisión y muestra el resultado. No se publican nombres de agentes, proveedores, modelos, conversaciones, prospectos ni datos operativos, y no se afirma que los componentes se hayan desarrollado desde cero («construimos sobre modelos y herramientas existentes»). Se distinguen tres niveles: sistemas internos del estudio (no son proyectos para clientes), experiencia profesional previa del fundador (Andulia, Helmcode 2025, y Estudialo AI, respaldados por el CV) y proyectos para clientes (no se presentan). Marfen queda solo como enlace contextual a ingeniería de software, sin sugerir que incorpora IA.
+
+**Atribución confirmada por el propietario.** Las referencias a Andulia, Helmcode y Estudialo AI son correctas y su publicación está autorizada bajo la atribución actual. La página mantiene diferenciados los sistemas internos del estudio, la experiencia profesional previa del fundador y los proyectos para clientes (no se presentan).
+
+**Arquitectura.** Ruta `applied-ai` (tipo `service`) en el registro: `/es/servicios/inteligencia-artificial-aplicada/` ↔ `/services/applied-ai/`; canonical, hreflang recíproco, `x-default` en inglés y sitemap con 14 URL. Archivos: `src/data/applied-ai.ts`, `src/components/applied-ai/` (página, visuales y estilos) y las dos páginas. Sin dependencias nuevas; el footer compartido se reutiliza.
+
+**Enlazado.** Enlace «Conocer el servicio» en la tarjeta de IA de ambas homes (único cambio en páginas existentes, sin tocar su composición ni animaciones). La página enlaza a automatización e integraciones (con la diferencia entre automatización e IA), software a medida y colaboraciones, y al caso Marfen.
+
+**Contacto.** Se reutiliza el identificador existente `ai`: los CTA van a `/<home>?service=ai#contact` conservando el idioma, con selección editable y sin datos personales en la URL; la Action, sus validaciones y la protección contra abuso no cambiaron. Pruebas con respuestas simuladas, sin envíos reales.
+
+**Quality gates.** `pnpm check` 0 errores y 0 avisos (3 hints heredados); `pnpm test` 124 / 124 (línea base 118); `pnpm test:e2e` 114 / 114 (línea base 98; la prueba de resoluciones de la nueva sección se corrigió tras un falso positivo propio y se volvió a ejecutar); build limpio, `pnpm verify:seo`, `pnpm qa:screens` (14 páginas × 7 anchos, sin hallazgos) y `git diff --check` correctos. Cobertura añadida: copy y metadata aprobados, términos y promesas excluidos, evidencia, inventario de 14 + 2, contacto, estático sin JavaScript, movimiento, cinco estados de la escena en seis resoluciones, desbordes y solapes en diez resoluciones y enlace desde las homes. Auditoría SEO propia sobre el HTML generado sin problemas (canonical, hreflang, selectores, jerarquía, JSON-LD, enlaces).
+
+**Rendimiento (laboratorio móvil, media de 3 corridas; no son datos de campo).** IA EN: LCP 764 ms, CLS 0,000, 169 KB; IA ES: LCP 764 ms, CLS 0,037, 170 KB (cambio de fuente en el primer pintado, mismo patrón que otras páginas ES/EN). El resto sin regresión (660–804 ms; la home ES tuvo una corrida atípica de 1,8 s, ya observada antes en esa página y sin relación con este cambio).
+
+**Riesgos y pendientes.** Aprobación visual del propietario; las keywords siguen siendo hipótesis; las automatizaciones y software no enlazan de vuelta a IA (ajuste opcional posterior). Publicación: mismo procedimiento de «Release Readiness» sin staging (commits, push a `develop`, merge `--no-ff` a `main`, tag de rollback nuevo y smoke tests); el sitemap pasará a 14 URL y conviene solicitar su indexación en Search Console.
 
 ### Colaboraciones tecnológicas — Fase 3.4
 
@@ -211,6 +260,16 @@ Las rutas `/es/servicios/software-a-medida/` y `/services/custom-software-develo
 El layout `Layout.astro` continúa gestionando metadata y JSON-LD; `studio.astro`, `studio-case.astro` y `contact-cta.astro` son puntos de reutilización para las páginas posteriores. Las páginas futuras deberán declarar metadata localizada, URL registrada, relaciones editoriales y CTA contextual. Las páginas de servicio existentes enlazan al formulario de la home del mismo idioma con un identificador de servicio no personal; el selector valida la opción y sigue siendo editable. Mantener casos enlazados cuando sean relevantes y autorizados.
 
 No se incorpora un CMS ni Content Collections por adelantado. Evaluar colecciones nativas cuando exista una necesidad real de varias entradas tipadas y contenido editorial repetible. No exigir paridad de publicación si no hay una traducción de calidad.
+
+## Cierre de las Fases 3.6 y 3.6.1 — Publicación de Inteligencia artificial aplicada
+
+**Decisión.** Publicación directa en producción, sin staging, con Vercel Hobby (riesgo comercial documentado, sin certificar), presupuesto $0 y sin Fase 4. No se modificaron hosting, DNS, Firewall ni dependencias (Astro 7.4.7); la Action, la regla de rate limiting y las cabeceras de seguridad se conservan.
+
+**Inventario definitivo (14 + 2).** Home, caso Marfen, software a medida, automatización e integraciones, desarrollo web, inteligencia artificial aplicada y colaboraciones tecnológicas, cada una en ES y EN (14 páginas indexables), más `/cv/es/` y `/cv/en/` (`noindex`) con sus PDF (`X-Robots-Tag: noindex, nofollow, noarchive`). Rutas nuevas: `/es/servicios/inteligencia-artificial-aplicada/` y `/services/applied-ai/`.
+
+**Quality gates finales (corrida completa, build desde salida limpia).** `pnpm check` 0 errores y 0 avisos (3 hints heredados); `pnpm test` 124 / 124; `pnpm test:e2e` 114 / 114 en una única corrida completa; `pnpm build`, `pnpm verify:seo`, `pnpm qa:screens` (14 páginas × 7 anchos, sin hallazgos) y `git diff --check` correctos. Sin debilitar pruebas ni eliminar cobertura.
+
+**Git y rollback.** Commits en `develop`, tag de rollback anotado `pre-applied-ai-v1` sobre el estado de `main` previo a este release (`ea2312b`; el tag `pre-organic-growth-v1` no se modifica) y merge `--no-ff` a `main`, sin force push. Rollback: Instant Rollback al despliegue anterior y `git revert -m 1 <merge>` en `main`, tomando `pre-applied-ai-v1` como referencia.
 
 ## Publicación en producción — Fase 3.5
 
