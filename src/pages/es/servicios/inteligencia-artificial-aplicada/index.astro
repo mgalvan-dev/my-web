@@ -1,0 +1,10 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import AppliedAi from "../../../../components/applied-ai/applied-ai.astro";
+import { appliedAi } from "../../../../data/applied-ai";
+import { getRoute, getAlternates } from "../../../../data/routes.mjs";
+const route = getRoute("applied-ai", "es");
+---
+<Layout lang="es" metadata={appliedAi.es.metadata} role="Estudio de software" canonicalPath={route.path} alternates={getAlternates(route)}>
+  <AppliedAi lang="es" />
+</Layout>

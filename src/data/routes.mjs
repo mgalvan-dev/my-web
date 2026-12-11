@@ -7,6 +7,8 @@ export const routes = [
   { id: "custom-software", lang: "es", path: "/es/servicios/software-a-medida/", type: "service", published: true, indexable: true },
   { id: "automation", lang: "en", path: "/services/automation-and-integrations/", type: "service", published: true, indexable: true },
   { id: "automation", lang: "es", path: "/es/servicios/automatizacion-e-integraciones/", type: "service", published: true, indexable: true },
+  { id: "applied-ai", lang: "en", path: "/services/applied-ai/", type: "service", published: true, indexable: true },
+  { id: "applied-ai", lang: "es", path: "/es/servicios/inteligencia-artificial-aplicada/", type: "service", published: true, indexable: true },
   { id: "web-development", lang: "en", path: "/services/web-development/", type: "service", published: true, indexable: true },
   { id: "web-development", lang: "es", path: "/es/servicios/desarrollo-web/", type: "service", published: true, indexable: true },
   { id: "partnership", lang: "en", path: "/partnerships/", type: "partnership", published: true, indexable: true },

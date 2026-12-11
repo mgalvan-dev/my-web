@@ -247,7 +247,7 @@ test("staging is noindexed through the host header and the preview build, produc
 test("no page introduces excluded route families or manual API endpoints", async () => {
   const pageFiles = await listFiles("src/pages");
   for (const pageFile of pageFiles) {
-    if (["src/pages/es/servicios/software-a-medida/index.astro", "src/pages/services/custom-software-development/index.astro", "src/pages/es/servicios/automatizacion-e-integraciones/index.astro", "src/pages/services/automation-and-integrations/index.astro", "src/pages/es/servicios/desarrollo-web/index.astro", "src/pages/services/web-development/index.astro"].includes(pageFile)) continue;
+    if (["src/pages/es/servicios/software-a-medida/index.astro", "src/pages/services/custom-software-development/index.astro", "src/pages/es/servicios/automatizacion-e-integraciones/index.astro", "src/pages/services/automation-and-integrations/index.astro", "src/pages/es/servicios/desarrollo-web/index.astro", "src/pages/services/web-development/index.astro", "src/pages/es/servicios/inteligencia-artificial-aplicada/index.astro", "src/pages/services/applied-ai/index.astro"].includes(pageFile)) continue;
     assert.doesNotMatch(
       pageFile,
       /(?:^|[/_.-])(?:servicios?|services?|blogs?|sectors?|sector|diagn[oó]sticos?|diagnostics?|pricing|precios)(?=$|[/_.-])/i,

@@ -111,6 +111,22 @@ const SERVICE_PAGES = {
     ogImage: OG_IMAGES.institutional,
     ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
   },
+  "/services/applied-ai/": {
+    file: "services/applied-ai/index.html",
+    lang: "en",
+    title: "Applied AI Development & Integration Services | mgalvan.dev",
+    description: "We build AI agents, assistants and integrations that transform information and improve business processes, digital products and software systems.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
+  },
+  "/es/servicios/inteligencia-artificial-aplicada/": {
+    file: "es/servicios/inteligencia-artificial-aplicada/index.html",
+    lang: "es",
+    title: "Inteligencia Artificial Aplicada para Empresas | mgalvan.dev",
+    description: "Desarrollamos agentes, asistentes e integraciones de inteligencia artificial para transformar información y mejorar procesos, productos y sistemas empresariales.",
+    ogImage: OG_IMAGES.institutional,
+    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
+  },
   "/services/custom-software-development/": {
     file: "services/custom-software-development/index.html",
     lang: "en",
