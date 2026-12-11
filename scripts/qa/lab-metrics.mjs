@@ -12,6 +12,8 @@ const routes = [
   { id: "software-es", path: "/es/servicios/software-a-medida/" },
   { id: "automation-en", path: "/services/automation-and-integrations/" },
   { id: "automation-es", path: "/es/servicios/automatizacion-e-integraciones/" },
+  { id: "ai-en", path: "/services/applied-ai/" },
+  { id: "ai-es", path: "/es/servicios/inteligencia-artificial-aplicada/" },
   { id: "web-en", path: "/services/web-development/" },
   { id: "web-es", path: "/es/servicios/desarrollo-web/" },
   { id: "partnership-en", path: "/partnerships/" },

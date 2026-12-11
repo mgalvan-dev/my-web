@@ -1,0 +1,167 @@
+---
+import "../../styles/arcos.css";
+import "./applied-ai.css";
+import AiVisual from "./ai-visual.astro";
+import { appliedAi } from "../../data/applied-ai";
+import { getRoute, getTranslation } from "../../data/routes.mjs";
+
+interface Props { lang: "en" | "es" }
+const { lang } = Astro.props;
+const t = appliedAi[lang];
+const home = getRoute("home", lang).path;
+const marfen = getRoute("marfen", lang).path;
+const relatedHrefs = [getRoute("automation", lang).path, getRoute("custom-software", lang).path, getRoute("partnership", lang).path];
+const translation = getTranslation(getRoute("applied-ai", lang), lang === "es" ? "en" : "es");
+const contact = `${home}?service=ai#contact`;
+const capKinds = ["c1", "c2", "c3", "c4"] as const;
+const num = (i: number) => String(i + 1).padStart(2, "0");
+---
+<div class="ar applied-ai">
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="hdr shell">
+    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
+    <nav class="cnav ai-nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="ai-hero shell" aria-labelledby="ai-title">
+      <div class="ai-hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{t.eyebrow}</p>
+        <h1 id="ai-title">{t.title}</h1>
+        <p class="ai-lead">{t.intro}</p>
+        <div class="ai-actions"><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><a class="lnk" href="#system">{t.howLink} <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="ai-hero__visual" aria-hidden="true"><AiVisual kind="hero" /></div>
+    </section>
+
+    <section class="ai-challenge" aria-labelledby="ai-challenge-title"><div class="shell ai-challenge__inner">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / {t.challengeLabel}</p><h2 id="ai-challenge-title">{t.challenge}</h2><p class="ai-challenge__intro">{t.challengeIntro}</p>
+        <div class="ai-versus"><h3>{t.versus}</h3><p>{t.versusBody}</p><a class="lnk lnk--out" href={relatedHrefs[0]}>{t.related[0]} <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <ul class="ai-situations">{t.situations.map((item, i) => <li><span aria-hidden="true">{num(i)}</span><p>{item}</p></li>)}</ul>
+    </div></section>
+
+    <section class="ai-caps shell" aria-labelledby="ai-caps-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / {t.capsLabel}</p>
+      <h2 id="ai-caps-title">{t.capsTitle}</h2>
+      <div class="ai-caps__grid">{t.caps.map(([title, body], i) => <article>
+        <div class="ai-cap" aria-hidden="true"><AiVisual kind={capKinds[i]} /></div>
+        <p class="ai-number">{num(i)}</p><h3>{title}</h3><p>{body}</p>
+      </article>)}</div>
+      <p class="ai-caps__note">{t.capsNote}</p>
+      <nav class="ai-links" aria-label={t.relatedLabel}>{t.related.map((label, i) => <a class="lnk lnk--out" href={relatedHrefs[i]}>{label} <span aria-hidden="true">↗</span></a>)}</nav>
+    </section>
+
+    <section class="ai-flow" id="system" aria-labelledby="ai-flow-title"><div class="shell">
+      <div class="ai-flow__head"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>03 / {t.flowLabel}</p><h2 id="ai-flow-title">{t.flowTitle}</h2><p>{t.flowIntro}</p></div>
+      <div class="ai-stage" data-ai-stage>
+        <div class="ai-stage__scene">
+          <p class="ai-stage__tag"><span class="dot" aria-hidden="true"></span>{t.flowTag}</p>
+          <AiVisual kind="scene" labels={t.sceneLabels} />
+        </div>
+        <ol class="ai-stage__steps" aria-label={t.flowAria}>{t.flowSteps.map(([title, body], i) => <li data-ai-step><span aria-hidden="true">{num(i)}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+      </div>
+      <p class="ai-stage__caption">{t.flowCaption}</p>
+    </div></section>
+
+    <section class="ai-proof shell" aria-labelledby="ai-proof-title">
+      <div class="ai-proof__head"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>04 / {t.proofLabel}</p><h2 id="ai-proof-title">{t.proofTitle}</h2><p>{t.proofIntro}</p></div>
+      <div class="ai-proof__ops">
+        <figure class="ai-ops-figure">
+          <p class="ai-ops-tag"><span class="dot" aria-hidden="true"></span>{t.opsTag}</p>
+          <div class="ai-ops" aria-hidden="true"><AiVisual kind="ops" labels={t.opsLabels} /></div>
+          <figcaption>{t.opsCaption}</figcaption>
+        </figure>
+        <div class="ai-ops-list">
+          <h3>{t.opsPracticesLabel}</h3>
+          <ul>{t.opsPractices.map((item) => <li>{item}</li>)}</ul>
+          <p>{t.opsNote}</p>
+        </div>
+      </div>
+      <div class="ai-founder">
+        <div class="ai-founder__head"><h3>{t.founderLabel}</h3><p>{t.founderNote}</p></div>
+        <div class="ai-founder__items">{t.proofItems.map((item) => <article><p class="ai-proof__tag">{item.tag}</p><h4>{item.title}</h4><p>{item.body}</p></article>)}</div>
+      </div>
+      <p class="ai-proof__eng">{t.engLabel} <a class="lnk lnk--out" href={marfen}>{t.engLink} <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="ai-approach" aria-labelledby="ai-approach-title"><div class="shell">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>05 / {t.approachLabel}</p>
+      <h2 id="ai-approach-title">{t.approachTitle}</h2>
+      <ol class="ai-approach__grid">{t.approach.map(([title, body], i) => <li><span aria-hidden="true">{num(i)}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+      <p class="ai-approach__note">{t.approachNote}</p>
+    </div></section>
+
+    <section class="ai-faq shell" aria-labelledby="ai-faq-title"><h2 id="ai-faq-title">{t.faqTitle}</h2><div>{t.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+
+    <section class="ai-close" aria-labelledby="ai-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="ai-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
+</div>
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const caps = document.querySelectorAll<HTMLElement>(".ai-cap, .ai-ops");
+  const stage = document.querySelector<HTMLElement>("[data-ai-stage]");
+  if (!("IntersectionObserver" in window)) {
+    caps.forEach((cap) => cap.classList.add("is-visible"));
+  } else if (!reduce) {
+    const lifecycle = new AbortController();
+    addEventListener("pagehide", (event) => {
+      if (!event.persisted) lifecycle.abort();
+    }, { once: true });
+
+    const reveal = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0.35 });
+    caps.forEach((cap) => reveal.observe(cap));
+
+    if (stage) {
+      const items = [...stage.querySelectorAll<HTMLElement>("[data-ai-step]")];
+      const parts = [...stage.querySelectorAll<SVGElement>("[data-from]")];
+      const wide = matchMedia("(min-width: 900px)");
+      let current = -1;
+      let pending = 0;
+      const apply = (index: number) => {
+        if (index === current) return;
+        current = index;
+        stage.dataset.step = String(index);
+        items.forEach((item, i) => item.classList.toggle("is-active", i === index));
+        parts.forEach((part) => part.classList.toggle("is-on", Number(part.dataset.from) <= index));
+      };
+      const update = () => {
+        pending = 0;
+        const line = innerHeight * (wide.matches ? 0.5 : 0.66);
+        let index = 0;
+        items.forEach((item, i) => {
+          if (item.getBoundingClientRect().top <= line) index = i;
+        });
+        apply(index);
+      };
+      const request = () => {
+        if (!pending) pending = requestAnimationFrame(update);
+      };
+      const watch = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          addEventListener("scroll", request, { passive: true, signal: lifecycle.signal });
+          addEventListener("resize", request, { passive: true, signal: lifecycle.signal });
+        } else {
+          removeEventListener("scroll", request);
+          removeEventListener("resize", request);
+        }
+        request();
+      }, { rootMargin: "20% 0px 20% 0px" });
+      stage.classList.add("is-live");
+      update();
+      watch.observe(stage);
+      lifecycle.signal.addEventListener("abort", () => {
+        cancelAnimationFrame(pending);
+        reveal.disconnect();
+        watch.disconnect();
+      });
+    }
+  }
+</script>

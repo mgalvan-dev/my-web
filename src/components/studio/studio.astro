@@ -25,6 +25,7 @@ const caseHref = getRoute("marfen", lang).path;
 const softwareHref = getRoute("custom-software", lang).path;
 const automationHref = getRoute("automation", lang).path;
 const webHref = getRoute("web-development", lang).path;
+const aiHref = getRoute("applied-ai", lang).path;
 const partnershipHref = getRoute("partnership", lang).path;
 const lensFor = (natural: [number, number], region: [number, number, number]) => {
   const [width, height] = natural;
@@ -132,7 +133,7 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
               <div class="svc__d" id={`svc-panel-${id}`}>
                 <ServiceGraphics id={id} />
                 <p>{descriptions[i]}</p>
-                <div class="svc__cta"><a class="lnk lnk--out" href="#contact" data-service={id} data-analytics-event="service_cta_click" data-analytics-placement="service_card" data-analytics-service-id={id} aria-label={`${t.consult}: ${names[i]}`}>{t.consult} <span aria-hidden="true">↗</span></a>{id === "software" && <a class="lnk lnk--out" href={softwareHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "automation" && <a class="lnk lnk--out" href={automationHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "web" && <a class="lnk lnk--out" href={webHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}</div>
+                <div class="svc__cta"><a class="lnk lnk--out" href="#contact" data-service={id} data-analytics-event="service_cta_click" data-analytics-placement="service_card" data-analytics-service-id={id} aria-label={`${t.consult}: ${names[i]}`}>{t.consult} <span aria-hidden="true">↗</span></a>{id === "software" && <a class="lnk lnk--out" href={softwareHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "automation" && <a class="lnk lnk--out" href={automationHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "web" && <a class="lnk lnk--out" href={webHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}{id === "ai" && <a class="lnk lnk--out" href={aiHref}>{es ? "Conocer el servicio" : "Explore the service"} <span aria-hidden="true">↗</span></a>}</div>
               </div>
             </li>
           ))}

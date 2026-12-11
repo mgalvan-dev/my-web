@@ -20,6 +20,8 @@ export const SERVICE_ROUTES = [
   { id: "automation-es", path: "/es/servicios/automatizacion-e-integraciones/", file: "es/servicios/automatizacion-e-integraciones/index.html", lang: "es" },
   { id: "software-en", path: "/services/custom-software-development/", file: "services/custom-software-development/index.html", lang: "en" },
   { id: "software-es", path: "/es/servicios/software-a-medida/", file: "es/servicios/software-a-medida/index.html", lang: "es" },
+  { id: "ai-en", path: "/services/applied-ai/", file: "services/applied-ai/index.html", lang: "en" },
+  { id: "ai-es", path: "/es/servicios/inteligencia-artificial-aplicada/", file: "es/servicios/inteligencia-artificial-aplicada/index.html", lang: "es" },
 ];
 export const PARTNERSHIP_ROUTES = [
   { id: "partnership-en", path: "/partnerships/", file: "partnerships/index.html", lang: "en" },

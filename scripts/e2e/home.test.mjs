@@ -575,6 +575,195 @@ describe("navigation", () => {
       }
     }
   });
+  test("applied AI pages link to a localized contact with the existing ai service and no personal data in the URL", async () => {
+    for (const route of [
+      { path: "/services/applied-ai/", home: "/", lang: "en" },
+      { path: "/es/servicios/inteligencia-artificial-aplicada/", home: "/es/", lang: "es" },
+    ]) {
+      for (const selector of [".ai-hero a.btn", ".ai-close a.btn", ".ai-nav .nav-cta"]) {
+        const { page, context } = await openPage(route.path);
+        const hrefs = await page.locator(selector).evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+        assert.deepEqual(hrefs, [`${route.home}?service=ai#contact`], `${route.path} ${selector}`);
+        await context.close();
+      }
+      const { page, context } = await openPage(route.path);
+      await page.locator(".ai-hero a.btn").click();
+      await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "ai" && url.hash === "#contact");
+      assert.deepEqual([...new URL(page.url()).searchParams.keys()], ["service"]);
+      assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
+      assert.equal(await page.locator("#service").inputValue(), "ai");
+      await page.locator("#service").selectOption("software");
+      assert.equal(await page.locator("#service").inputValue(), "software");
+      await page.locator("#service").selectOption("ai");
+      const success = await captureSuccessResponse();
+      await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
+      await fillLead(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await waitForState(page, "success");
+      assert.equal(await page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+      await context.close();
+      const noJs = await openPage(route.path, { width: 375, javaScriptEnabled: false });
+      await noJs.page.locator(".ai-hero a.btn").click();
+      assert.equal(await noJs.page.locator('#contact a[href^="mailto:"]').first().isVisible(), true);
+      await noJs.context.close();
+    }
+  });
+  test("applied AI illustrations retain complete static content without JavaScript or motion", async () => {
+    for (const path of ["/es/servicios/inteligencia-artificial-aplicada/", "/services/applied-ai/"]) {
+      for (const width of [375, 1280]) {
+        const { page, context } = await openPage(path, { width, javaScriptEnabled: false });
+        assert.equal(await page.locator(".ai-caps article").count(), 4);
+        assert.equal(await page.locator(".ai-stage__steps li").count(), 5);
+        assert.equal(await page.locator(".ai-visual--hero .ai-result").evaluate((element) => getComputedStyle(element).animationName), "none");
+        const markup = new Set();
+        for (const cap of await page.locator(".ai-cap").all()) {
+          await cap.scrollIntoViewIfNeeded();
+          assert.equal(await cap.isVisible(), true);
+          markup.add(await cap.innerHTML());
+        }
+        assert.equal(markup.size, 4);
+        const hidden = await page.locator("[data-from]").evaluateAll((parts) => parts.filter((part) => Number(getComputedStyle(part).opacity) < 1).length);
+        assert.equal(hidden, 0);
+        assert.equal(await page.locator(".ai-c3-cell").first().evaluate((element) => getComputedStyle(element).opacity), "1");
+        assert.equal(await page.locator(".ai-c2-line").evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+        assert.match(await page.locator(".ai-stage__caption").innerText(), /conceptual/i);
+        assert.match(await page.locator(".ai-stage__tag").innerText(), /conceptual/i);
+        assert.match(await page.locator(".ai-ops-tag").innerText(), /conceptual/i);
+        assert.match(await page.locator(".ai-ops-figure figcaption").innerText(), /conceptual/i);
+        assert.equal(await page.locator(".ai-o-out").first().evaluate((element) => getComputedStyle(element).opacity), "1");
+        assert.equal(await page.locator(".ai-ops-list li").count(), 6);
+        await context.close();
+      }
+    }
+  });
+  test("the applied AI hero, capabilities and system scene animate on a native scroll and settle in their final state", async () => {
+    for (const [width, height] of [[1280, 800], [390, 844]]) {
+      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/servicios/inteligencia-artificial-aplicada/`);
+      assert.equal(await page.locator(".ai-result").evaluate((element) => getComputedStyle(element).animationName), "ai-in-r");
+      assert.equal(await page.locator(".ai-chip--1").evaluate((element) => getComputedStyle(element).animationName), "ai-travel");
+      assert.equal(await page.locator(".ai-cap.is-visible").count(), 0);
+      assert.equal(await page.locator("[data-ai-stage].is-live").count(), 1);
+      assert.equal(await page.locator("[data-ai-stage]").getAttribute("data-step"), "0");
+      for (let index = 0; index < 4; index += 1) {
+        await page.locator(".ai-cap").nth(index).scrollIntoViewIfNeeded();
+        await page.waitForFunction((i) => document.querySelectorAll(".ai-cap")[i]?.classList.contains("is-visible"), index);
+      }
+      await page.waitForTimeout(3000);
+      assert.equal(await page.locator(".ai-c2-line").evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+      assert.equal(await page.locator(".ai-c3-cell").first().evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await page.locator(".ai-c1-used").evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await page.locator(".ai-ops.is-visible").count(), 0);
+      await page.locator(".ai-ops").scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector(".ai-ops")?.classList.contains("is-visible"));
+      await page.waitForTimeout(4200);
+      assert.equal(await page.locator(".ai-o-out").first().evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await page.locator(".ai-o-link").first().evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await context.close();
+    }
+  });
+  test("the intelligent system scene follows native scroll through five readable states without overlapping its text", async () => {
+    const viewports = [[390, 844], [768, 1024], [1024, 768], [1280, 600], [1440, 900], [1920, 1080]];
+    for (const path of ["/es/servicios/inteligencia-artificial-aplicada/", "/services/applied-ai/"]) {
+      for (const [width, height] of viewports) {
+        const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
+        const page = await context.newPage();
+        await page.goto(`${server.baseUrl}${path}`);
+        const counts = [];
+        for (const index of [0, 1, 2, 3, 4, 3, 2, 1, 0]) {
+          await page.evaluate(([i, wide]) => {
+            const item = document.querySelectorAll("[data-ai-step]")[i];
+            const line = innerHeight * (wide ? 0.5 : 0.66);
+            scrollTo({ top: scrollY + item.getBoundingClientRect().top - line + 6, behavior: "instant" });
+          }, [index, width >= 900]);
+          await page.waitForFunction((i) => document.querySelector("[data-ai-stage]")?.dataset.step === String(i), index);
+          await page.waitForTimeout(120);
+          const state = await page.evaluate((i) => {
+            const scene = document.querySelector(".ai-stage__scene").getBoundingClientRect();
+            const item = document.querySelectorAll("[data-ai-step]")[i];
+            const range = document.createRange();
+            range.selectNodeContents(item.querySelector("div"));
+            const text = range.getBoundingClientRect();
+            const disjoint = scene.right <= text.left || scene.left >= text.right || scene.bottom <= text.top || scene.top >= text.bottom;
+            return {
+              disjoint,
+              sceneInside: scene.top >= -1 && scene.bottom <= innerHeight + 1,
+              textInside: text.top >= 0 && text.bottom <= innerHeight,
+              on: document.querySelectorAll("[data-from].is-on").length,
+              opacity: getComputedStyle(item).opacity,
+              overflow: document.documentElement.scrollWidth > innerWidth,
+            };
+          }, index);
+          assert.equal(state.disjoint, true, `${path} ${width}x${height} step ${index} overlap`);
+          assert.equal(state.sceneInside, true, `${path} ${width}x${height} step ${index} scene`);
+          assert.equal(state.textInside, true, `${path} ${width}x${height} step ${index} text`);
+          assert.equal(state.opacity, "1");
+          assert.equal(state.overflow, false);
+          counts[index] = state.on;
+        }
+        assert.ok(counts[0] < counts[1] && counts[1] < counts[2] && counts[2] < counts[3] && counts[3] < counts[4], `${path} ${width}x${height} ${counts}`);
+        assert.equal(counts[4], await page.locator("[data-from]").count());
+        await context.close();
+      }
+    }
+  });
+  test("applied AI headings, columns and the hero never overflow or overlap across resolutions", async () => {
+    const sizes = [[320, 640], [375, 667], [600, 900], [768, 1024], [801, 700], [1024, 768], [1280, 600], [1440, 900], [1920, 1080], [2560, 1300]];
+    for (const path of ["/es/servicios/inteligencia-artificial-aplicada/", "/services/applied-ai/"]) {
+      for (const [width, height] of sizes) {
+        const { page, context } = await openPage(path, { width, height });
+        const result = await page.evaluate(() => {
+          const rects = (element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            return [...range.getClientRects()];
+          };
+          const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+          const problems = [];
+          for (const heading of document.querySelectorAll("main h1, main h2, main h3")) {
+            const parent = heading.parentElement.getBoundingClientRect();
+            if (rects(heading).some((box) => box.right > parent.right + 1 || box.left < parent.left - 1)) problems.push(`overflow: ${heading.textContent}`);
+          }
+          const visual = document.querySelector(".ai-hero__visual").getBoundingClientRect();
+          for (const element of document.querySelectorAll(".ai-hero__copy h1, .ai-hero__copy .ai-lead, .ai-hero__copy .ai-actions")) {
+            if (rects(element).some((box) => overlap(box, visual))) problems.push(`hero overlap: ${element.className || element.tagName}`);
+          }
+          const ops = document.querySelector(".ai-ops").getBoundingClientRect();
+          for (const element of document.querySelectorAll(".ai-ops-list h3, .ai-ops-list li, .ai-ops-list p, .ai-founder h3, .ai-founder article, .ai-proof__eng")) {
+            if (rects(element).some((box) => overlap(box, ops))) problems.push(`evidence overlap: ${element.tagName}`);
+          }
+          for (const text of document.querySelectorAll(".ai-visual--ops .ai-o-lane > text")) {
+            const box = text.getBoundingClientRect();
+            const chip = text.previousElementSibling?.tagName === "rect" ? text.previousElementSibling.getBoundingClientRect() : null;
+            if (chip && (box.left < chip.left - 1 || box.right > chip.right + 1)) problems.push(`label overflow: ${text.textContent}`);
+          }
+          for (const article of document.querySelectorAll(".ai-caps article")) {
+            const box = article.getBoundingClientRect();
+            for (const element of article.querySelectorAll("h3, p")) {
+              if (rects(element).some((rect) => rect.right > box.right + 1)) problems.push(`mode overflow: ${element.textContent}`);
+            }
+          }
+          return { problems, overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.deepEqual(result.problems, [], `${path} ${width}x${height}`);
+        assert.equal(result.overflow, false, `${path} ${width}x${height}`);
+        await context.close();
+      }
+    }
+  });
+  test("the home service card links to the applied AI page and the services stay reachable", async () => {
+    for (const [home, target] of [["/", "/services/applied-ai/"], ["/es/", "/es/servicios/inteligencia-artificial-aplicada/"]]) {
+      const { page, context } = await openPage(home);
+      assert.equal(await page.locator(`#svc-panel-ai a[href="${target}"]`).count(), 1);
+      await page.locator(`#svc-panel-ai a[href="${target}"]`).evaluate((link) => link.click());
+      await page.waitForURL((url) => url.pathname === target);
+      assert.equal(await page.locator("h1").count(), 1);
+      for (const selector of [".ai-challenge a.lnk", ".ai-links a"]) assert.ok((await page.locator(selector).count()) >= 1, selector);
+      await context.close();
+    }
+  });
   test("custom software pages link to localized contact with an editable service", async () => {
     for (const route of [
       { path: "/services/custom-software-development/", home: "/", lang: "en" },
