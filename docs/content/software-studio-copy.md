@@ -41,7 +41,7 @@ Cuatro formas de abordar los desafíos digitales de tu empresa, con una mirada p
 
 **Desarrollo web.** Sitios, landing pages y plataformas que presentan tu empresa y facilitan el contacto con tus clientes.
 
-**Software a medida.** Sistemas y herramientas adaptados a tus procesos para organizar información y acompañar tu operación.
+**Software a medida.** Sistemas de gestión, plataformas digitales, herramientas internas y aplicaciones web y móviles a la medida de tu negocio.
 
 **Automatización e integraciones.** Conectamos herramientas y automatizamos tareas para reducir el trabajo manual repetitivo.
 
@@ -158,7 +158,7 @@ Four ways to address your company's digital challenges, with a focus on the busi
 
 **Web development.** Websites, landing pages and platforms that present your business and make it easier for customers to get in touch.
 
-**Custom software.** Systems and tools designed around your processes to organize information and support your operations.
+**Custom software.** Management systems, digital platforms, internal tools, and web and mobile applications tailored to your business.
 
 **Automation and integrations.** We connect tools and automate tasks to reduce repetitive manual work.
 
