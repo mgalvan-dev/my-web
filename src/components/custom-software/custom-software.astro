@@ -2,6 +2,7 @@
 import "../../styles/arcos.css";
 import "./custom-software.css";
 import SoftwareVisual from "./software-visual.astro";
+import MobileVisual from "./mobile-visual.astro";
 import { customSoftware } from "../../data/custom-software";
 import { getRoute, getTranslation } from "../../data/routes.mjs";
 
@@ -47,6 +48,16 @@ const contact = `${home}?service=software#contact`;
         <div class:list={["capability-diagram", `capability-diagram--${i + 1}`]} aria-hidden="true"><SoftwareVisual kind={["systems", "webapp", "tools", "platform"][i] as "systems" | "webapp" | "tools" | "platform"} /></div>
       </article>)}</div>
     </section>
+    <section class="software-mobile shell" aria-labelledby="mobile-title">
+      <div class="software-mobile__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{content.mobile.label}</p>
+        <h2 id="mobile-title">{content.mobile.title}</h2>
+        <p class="software-mobile__body">{content.mobile.body}</p>
+        <ul class="software-mobile__cases">{content.mobile.cases.map(([title, body], i) => <li><span aria-hidden="true">0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ul>
+        <a class="lnk lnk--out" href={contact}>{content.mobile.action} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="software-mobile__visual" aria-hidden="true"><MobileVisual /></div>
+    </section>
     <section class="software-proof" aria-labelledby="proof-title">
       <div class="shell software-proof__inner">
         <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{content.proofLabel}</p><h2 id="proof-title">{content.proofTitle}</h2><p>{content.proof}</p><p>{content.proofDetail}</p><a class="lnk lnk--out" href={marfen}>{content.caseLink} <span aria-hidden="true">↗</span></a></div>
@@ -66,7 +77,7 @@ const contact = `${home}?service=software#contact`;
   <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{content.role}</small></span></a><a href={home}>{content.navHome} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
 </div>
 <script>
-  const diagrams = document.querySelectorAll(".capability-diagram");
+  const diagrams = document.querySelectorAll(".capability-diagram, .software-mobile__visual");
   if (!("IntersectionObserver" in window)) {
     diagrams.forEach((diagram) => diagram.classList.add("is-entering"));
   } else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

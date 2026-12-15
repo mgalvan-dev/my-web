@@ -114,6 +114,16 @@ test("the four service cards keep the approved order, copy and preselection hook
   }
 });
 
+test("the custom software card names mobile applications without adding a fifth service", () => {
+  const mobile = { es: /aplicaciones web y móviles/, en: /web and mobile applications/ };
+  for (const [locale, copy] of Object.entries(studioCopy)) {
+    assert.equal(copy.serviceNames.length, 4, `${locale} service names`);
+    assert.match(copy.serviceDescriptions[1], mobile[locale], `${locale} software description`);
+    const software = dictionaries[locale].services.items.find(({ id }) => id === "software");
+    assert.equal(software.description, copy.serviceDescriptions[1], `${locale} catalog description`);
+  }
+});
+
 test("approach, founder and FAQ keep the approved content and four useful objections", () => {
   for (const [locale, copy] of Object.entries(studioCopy)) {
     for (const value of [

@@ -401,6 +401,105 @@ describe("navigation", () => {
       }
     }
   });
+  test("the mobile chapter keeps its complete static content and the software contact intent without JavaScript or motion", async () => {
+    const lit = "rgb(145, 180, 151)";
+    for (const route of [
+      { path: "/es/servicios/software-a-medida/", home: "/es/", title: "Aplicaciones móviles conectadas con tu negocio." },
+      { path: "/services/custom-software-development/", home: "/", title: "Mobile apps connected to your business." },
+    ]) {
+      for (const javaScriptEnabled of [false, true]) {
+        for (const width of [375, 1280]) {
+          const { page, context } = await openPage(route.path, { width, javaScriptEnabled });
+          const chapter = page.locator(".software-mobile");
+          await chapter.scrollIntoViewIfNeeded();
+          assert.equal(await chapter.locator("h2").textContent(), route.title);
+          assert.equal(await chapter.locator(".software-mobile__cases li").count(), 3);
+          assert.equal(await chapter.locator(".software-mobile__visual svg").count(), 1);
+          assert.equal(await chapter.locator(".software-mobile__visual").isVisible(), true);
+          for (const selector of [".mv-card", ".mv-row"]) {
+            assert.equal(await chapter.locator(selector).evaluate((element) => getComputedStyle(element).opacity), "1", `${route.path} ${selector}`);
+          }
+          assert.equal(await chapter.locator(".mv-tick").evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+          for (const led of await chapter.locator(".mv-led").all()) assert.equal(await led.evaluate((element) => getComputedStyle(element).fill), lit);
+          assert.equal(await chapter.locator("a.lnk").getAttribute("href"), `${route.home}?service=software#contact`);
+          assert.equal(await page.locator(".software-capabilities article").count(), 4);
+          await context.close();
+        }
+      }
+    }
+  });
+  test("the mobile illustration plays once on entry, from the app to the admin panel, and settles in its final state", async () => {
+    for (const width of [375, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(`${server.baseUrl}/es/servicios/software-a-medida/`);
+      const visual = page.locator(".software-mobile__visual");
+      assert.equal(await visual.evaluate((element) => element.classList.contains("is-entering")), false);
+      assert.equal(await visual.locator(".mv-card").evaluate((element) => getComputedStyle(element).opacity), "0");
+      assert.equal(await visual.locator(".mv-row").evaluate((element) => getComputedStyle(element).opacity), "0");
+      assert.equal(await visual.locator(".mv-led").first().evaluate((element) => getComputedStyle(element).fill), "rgb(61, 95, 72)");
+      await visual.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector(".software-mobile__visual")?.classList.contains("is-entering"));
+      await page.waitForTimeout(3000);
+      assert.equal(await visual.locator(".mv-card").evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await visual.locator(".mv-row").evaluate((element) => getComputedStyle(element).opacity), "1");
+      assert.equal(await visual.locator(".mv-tick").evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+      assert.equal(await visual.locator(".mv-link").first().evaluate((element) => getComputedStyle(element).strokeDashoffset), "0px");
+      assert.equal(await visual.locator(".mv-led").last().evaluate((element) => getComputedStyle(element).fill), "rgb(145, 180, 151)");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await context.close();
+    }
+  });
+  test("the mobile chapter heading, copy and illustration never overflow or overlap across resolutions", async () => {
+    const sizes = [[320, 640], [375, 667], [600, 900], [768, 1024], [801, 700], [1024, 768], [1280, 600], [1440, 900], [1920, 1080], [2560, 1300]];
+    for (const path of ["/es/servicios/software-a-medida/", "/services/custom-software-development/"]) {
+      for (const [width, height] of sizes) {
+        const { page, context } = await openPage(path, { width, height });
+        const result = await page.evaluate(() => {
+          const rects = (element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            return [...range.getClientRects()];
+          };
+          const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+          const chapter = document.querySelector(".software-mobile");
+          const visual = chapter.querySelector(".software-mobile__visual").getBoundingClientRect();
+          const problems = [];
+          for (const element of chapter.querySelectorAll("h2, h3, p, a")) {
+            const parent = element.parentElement.getBoundingClientRect();
+            if (rects(element).some((box) => box.right > parent.right + 1 || box.left < parent.left - 1)) problems.push(`overflow: ${element.textContent.trim()}`);
+            if (rects(element).some((box) => overlap(box, visual))) problems.push(`overlap: ${element.textContent.trim()}`);
+          }
+          if (visual.width < 200) problems.push(`visual too small: ${visual.width}`);
+          return { problems, overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.deepEqual(result.problems, [], `${path} ${width}x${height}`);
+        assert.equal(result.overflow, false, `${path} ${width}x${height}`);
+        await context.close();
+      }
+    }
+  });
+  test("both homes describe the custom software service with web and mobile applications without a fifth service", async () => {
+    for (const [home, text] of [["/", "Management systems, digital platforms, internal tools, and web and mobile applications tailored to your business."], ["/es/", "Sistemas de gestión, plataformas digitales, herramientas internas y aplicaciones web y móviles a la medida de tu negocio."]]) {
+      for (const width of [320, 768, 1024, 1440]) {
+        const { page, context } = await openPage(home, { width });
+        assert.equal(await page.locator(".svc__row").count(), 4);
+        await page.locator('.svc__btn[aria-controls="svc-panel-software"]').click();
+        const panel = page.locator("#svc-panel-software");
+        await page.waitForFunction(() => document.querySelector("#svc-panel-software")?.closest(".svc__row")?.classList.contains("is-active"));
+        assert.equal(await panel.locator("p").textContent(), text);
+        assert.equal(await panel.locator("p").isVisible(), true);
+        const fits = await panel.evaluate((element) => {
+          const box = element.getBoundingClientRect();
+          const copy = element.querySelector("p").getBoundingClientRect();
+          return copy.left >= box.left - 1 && copy.right <= box.right + 1 && copy.bottom <= box.bottom + 1 && box.right <= innerWidth;
+        });
+        assert.equal(fits, true, `${home} ${width}`);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${home} ${width}`);
+        await context.close();
+      }
+    }
+  });
   test("partnership pages link to a localized contact with an editable partnership intent and no personal data in the URL", async () => {
     for (const route of [
       { path: "/partnerships/", home: "/", lang: "en" },
