@@ -75,6 +75,21 @@ Convenciones: **Relevancia comercial** = cercanía a los servicios que el estudi
 
 Diferencial editorial: el estudio ya declara «No recomendamos IA cuando una solución convencional es más adecuada»; es un ángulo que las páginas de IA observadas no muestran en sus títulos.
 
+### 4.4.1 Aplicaciones móviles (dentro de Software a medida, 15/12/2026)
+
+Hipótesis sin investigación de SERP ni volúmenes medidos en esta fase. La página objetivo es la de software a medida: no se crean URL nuevas ni se sustituye su intención principal. Validar con las impresiones reales de Search Console antes de considerar una página propia.
+
+| Palabra clave | Intención | Mercado | Relevancia | Página objetivo | Dónde se incorporó | Prioridad |
+|---|---|---|---|---|---|---|
+| desarrollo de aplicaciones móviles | Transaccional | AR/LatAm | Media | `/es/servicios/software-a-medida/` | Etiqueta de la sección móvil | P3 (observar) |
+| aplicaciones para iOS y Android | Transaccional | AR/LatAm | Media | Misma | Texto de la sección y FAQ | P3 |
+| desarrollo de apps multiplataforma | Mixta | AR/LatAm | Media | Misma | «aplicaciones multiplataforma» en la sección y la FAQ | P3 |
+| aplicaciones móviles a medida | Transaccional | AR/LatAm | Media | Misma | Descripción meta («aplicaciones web y móviles») y titular de la sección | P3 |
+| mobile app development (EN) | Transaccional | Internacional | Baja | `/services/custom-software-development/` | Etiqueta de la sección móvil | P3 |
+| iOS and Android applications / cross-platform mobile development / custom mobile applications (EN) | Transaccional | Internacional | Baja | Misma | Texto de la sección, FAQ y descripción meta | P3 |
+
+Para colaboraciones B2B se añadió «desarrollo web y móvil» / «mobile apps» en la metadata y el hero de `/es/colaboraciones/` y `/partnerships/`, sin cambiar sus palabras clave principales.
+
 ### 4.5 Posicionamiento local (Santiago del Estero)
 
 | Palabra clave | Intención | Mercado | Relevancia | Página objetivo | Competidores observados | Evidencia | Prioridad |

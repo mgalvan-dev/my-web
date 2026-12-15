@@ -68,7 +68,7 @@ export const studioCopy = {
     ],
     serviceDescriptions: [
       "Sitios, landing pages y plataformas que presentan tu empresa y facilitan el contacto con tus clientes.",
-      "Sistemas y herramientas adaptados a tus procesos para organizar información y acompañar tu operación.",
+      "Sistemas de gestión, plataformas digitales, herramientas internas y aplicaciones web y móviles a la medida de tu negocio.",
       "Conectamos herramientas y automatizamos tareas para reducir el trabajo manual repetitivo.",
       "Diseñamos e implementamos soluciones de inteligencia artificial para resolver necesidades concretas de tu negocio.",
     ],
@@ -125,7 +125,7 @@ export const studioCopy = {
     serviceNames: ["Web development", "Custom software", "Automation and integrations", "Applied artificial intelligence"],
     serviceDescriptions: [
       "Websites, landing pages and platforms that present your business and make it easier for customers to get in touch.",
-      "Systems and tools designed around your processes to organize information and support your operations.",
+      "Management systems, digital platforms, internal tools, and web and mobile applications tailored to your business.",
       "We connect tools and automate tasks to reduce repetitive manual work.",
       "We design and implement AI solutions to address specific business needs.",
     ],

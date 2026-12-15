@@ -11,17 +11,29 @@ const strings = (value) => (typeof value === "string" ? [value] : Array.isArray(
 test("the Spanish and English pages carry the approved metadata and hero copy", () => {
   const { es, en } = partnerships;
   assert.equal(es.metadata.title, "Socio tecnológico para agencias y estudios | mgalvan.dev");
-  assert.equal(es.metadata.description, "Colaboramos con agencias, estudios de diseño y consultoras aportando desarrollo web, ingeniería de software e integraciones para proyectos digitales.");
+  assert.equal(es.metadata.description, "Colaboramos con agencias, estudios de diseño y consultoras aportando desarrollo web y móvil, ingeniería de software e integraciones para proyectos digitales.");
   assert.equal(es.eyebrow, "COLABORACIONES TECNOLÓGICAS");
   assert.equal(es.title, "Tu visión. Nuestra ingeniería.");
   assert.equal(es.action, "Hablemos de cómo colaborar.");
   assert.equal(en.metadata.title, "Software Development Partner for Agencies | mgalvan.dev");
-  assert.equal(en.metadata.description, "We partner with agencies, design studios and consultancies to deliver websites, custom software and integrations through project-based collaboration.");
+  assert.equal(en.metadata.description, "We partner with agencies, design studios and consultancies to deliver websites, mobile apps, custom software and integrations through project-based collaboration.");
   assert.equal(en.eyebrow, "DEVELOPMENT PARTNERSHIPS");
   assert.equal(en.title, "Your vision. Our engineering.");
   assert.equal(en.action, "Let's explore a partnership.");
   assert.ok(es.metadata.title.length <= 65 && en.metadata.title.length <= 65);
   assert.ok(es.metadata.description.length <= 170 && en.metadata.description.length <= 170);
+});
+
+test("the hero and the development mode name mobile app projects within a project-based collaboration", () => {
+  const { es, en } = partnerships;
+  assert.equal(es.intro, "Colaboramos con agencias, estudios y consultoras en proyectos de desarrollo web, aplicaciones móviles, software a medida e integraciones, aportando ingeniería y capacidad de implementación.");
+  assert.equal(en.intro, "We partner with agencies, design studios and consultancies on websites, mobile apps, custom software and integrations, bringing engineering and implementation expertise.");
+  assert.deepEqual(es.modes[0], ["Desarrollo para agencias", "Convertimos diseños, especificaciones y propuestas creativas en sitios web y aplicaciones web y móviles funcionales."]);
+  assert.deepEqual(en.modes[0], ["Development for agencies", "We turn designs, specifications and creative proposals into working websites, web applications and mobile apps."]);
+  assert.match(es.modesNote, /software a medida, incluidas las aplicaciones móviles,/);
+  assert.match(en.modesNote, /custom software, including mobile apps,/);
+  assert.equal(es.title, "Tu visión. Nuestra ingeniería.");
+  assert.equal(en.title, "Your vision. Our engineering.");
 });
 
 test("every chapter keeps its approved heading and structure in both languages", () => {
