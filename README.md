@@ -59,7 +59,7 @@ Navigation: Work · Services · Studio · Contact. The home language switch keep
 - `@astrojs/vercel` only exposes Astro's Action boundary; pages are prerendered.
 - `@astrojs/sitemap` and `public/robots.txt` for discovery.
 - `@vercel/analytics` and `@vercel/speed-insights` in the Home layout.
-- Node 22 (`.nvmrc`); Astro requires Node ≥ 22.12.
+- Node 24 LTS. `.nvmrc` and the Docker build stage pin `24.14.0`. Vercel uses the managed `24.x` release selected by `engines.node` in `package.json`. Astro 7.4.7 requires Node `>=22.23.4`.
 - The `Dockerfile`/`nginx.conf` path is not supported: it copies `dist/`, but the adapter writes pages to `dist/client/` and the contact Action needs the Vercel function.
 
 The shared layout provides canonical URLs, reciprocal hreflang, Open Graph/Twitter metadata and `Organization`, founder `Person`, `WebSite` and Marfen `SoftwareApplication` JSON-LD.
@@ -92,6 +92,8 @@ The Action reads only `RESEND_API_KEY` and `RESEND_FROM_EMAIL` on the server; th
 No names, emails, companies or messages are sent. Vercel records custom events only on Pro and Enterprise plans; on Hobby these calls are ignored and only page views and Speed Insights are available, so leads are measured in the manual pipeline.
 
 ## Commands
+
+Run `nvm use` before running the project commands. Use pnpm `11.24.0`, pinned in `package.json`. For a fresh checkout, run `pnpm install --frozen-lockfile` to install the committed dependency versions. To use the pnpm pin on Vercel, verify that Corepack is enabled for the target environment.
 
 | Command | Action |
 | :--- | :--- |
