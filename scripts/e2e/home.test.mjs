@@ -535,13 +535,14 @@ describe("navigation", () => {
       await noJs.context.close();
     }
   });
-  test("both homes keep technical notes discoverable and avoid promoting partnerships", async () => {
-    for (const [home, target] of [["/", "/partnerships/"], ["/es/", "/es/colaboraciones/"]]) {
+  test("both homes link the editorial section to the localized blog and avoid promoting partnerships", async () => {
+    for (const [home, target, blog] of [["/", "/partnerships/", "/blog/"], ["/es/", "/es/colaboraciones/", "/es/blog/"]]) {
       const { page, context } = await openPage(home);
       assert.equal(await page.locator(`a[href="${target}"]`).count(), 0);
       await page.locator('header a[href="#articles"]').click();
-      await page.locator("#articles summary").first().click();
-      assert.equal(await page.locator("#articles details[open] p").first().isVisible(), true);
+      assert.equal(await page.locator("#articles .editorial__empty").isVisible(), true);
+      assert.equal(await page.locator(`#articles a[href="${blog}"]`).count(), 1);
+      assert.equal(await page.locator("#articles .editorial__list").count(), 0);
       await context.close();
       const landing = await openPage(target);
       assert.equal(landing.response.status(), 200);

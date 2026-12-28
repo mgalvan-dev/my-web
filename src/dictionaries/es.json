@@ -304,22 +304,31 @@
       "approachIntro": "Parto de lo que tiene que resolver el producto y reviso las decisiones con evidencia."
     },
     "articles": {
-      "title": "Notas técnicas en preparación.",
-      "items": [
-        {
-          "title": "Dónde viven las reglas de negocio",
-          "text": "En Marfen concentro las reglas de negocio en servicios. Así puedo probar una operación por sus reglas y verificar por separado cómo la ejecutan la interfaz y la persistencia."
-        },
-        {
-          "title": "Organización y sucursal en un sistema de gestión",
-          "text": "En Marfen, la organización delimita el acceso a los datos. La sucursal aporta el contexto operativo. Separar esos conceptos permite que una operación tenga un alcance claro."
-        },
-        {
-          "title": "Qué muestra una captura con datos sintéticos",
-          "text": "Para documentar Marfen uso un entorno de demostración. Una captura permite recorrer una interfaz y entender una operación. Los importes ilustran ese recorrido y no miden resultados de comercios."
-        }
-      ]
+      "title": "Notas técnicas.",
+      "emptyTitle": "Notas técnicas en preparación.",
+      "emptyText": "Cuando publique artículos, los voy a compartir acá.",
+      "readMore": "Ver todos los artículos"
     },
     "cvSubject": "Solicitud de CV · mgalvan.dev"
+  },
+  "blog": {
+    "indexTitle": "Artículos técnicos",
+    "indexDescription": "Notas sobre ingeniería de software, construcción de productos, IA aplicada y carrera profesional.",
+    "emptyTitle": "Todavía no publiqué artículos.",
+    "emptyText": "Estoy preparando el espacio editorial. Cuando publique una nota, va a aparecer acá.",
+    "homeLink": "Volver al inicio",
+    "readArticle": "Leer artículo",
+    "readingTime": "min de lectura",
+    "published": "Publicado",
+    "updated": "Actualizado",
+    "tableOfContents": "En este artículo",
+    "moreArticles": "Más artículos",
+    "translation": "Leer en inglés",
+    "categories": {
+      "software-engineering": "Ingeniería de software",
+      "product-building": "Construcción de productos",
+      "applied-ai": "Inteligencia artificial aplicada",
+      "professional-career": "Carrera profesional"
+    }
   }
 }

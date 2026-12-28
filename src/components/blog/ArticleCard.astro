@@ -1,0 +1,29 @@
+---
+import type { BlogArticle } from "../../data/blog";
+import { articleText, blogCategories, blogPath, readingMinutes } from "../../data/blog";
+
+interface Props {
+  article: BlogArticle;
+  readingLabel: string;
+  readLabel?: string;
+}
+
+const { article, readingLabel, readLabel } = Astro.props;
+const dataLocale = article.data.locale;
+const date = new Intl.DateTimeFormat(dataLocale === "es" ? "es-AR" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(article.data.publishedAt);
+---
+
+<article class="blog-card" lang={dataLocale}>
+  <a class="blog-card__link" href={blogPath(dataLocale, article.data.slug)}>
+    <p class="blog-card__meta">
+      <span>{blogCategories[article.data.category][dataLocale]}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={article.data.publishedAt.toISOString()}>{date}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(articleText(article), dataLocale)} {readingLabel}</span>
+    </p>
+    <h2>{article.data.title}</h2>
+    <p class="blog-card__description">{article.data.description}</p>
+    {readLabel && <span class="blog-card__read">{readLabel} <span aria-hidden="true">↗</span></span>}
+  </a>
+</article>

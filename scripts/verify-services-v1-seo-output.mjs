@@ -44,6 +44,29 @@ const HOME_PAGES = {
   },
 };
 
+const BLOG_PAGES = {
+  "/blog/": {
+    file: "blog/index.html",
+    lang: "en",
+    title: "Technical articles | mgalvan.dev",
+    description: "Notes on software engineering, product building, applied AI, and professional growth.",
+    ogImage: OG_IMAGES.personal,
+    ogImageAlt: "Marco Galván technical articles",
+    canonical: `${SITE_ORIGIN}/blog/`,
+    alternates: { en: `${SITE_ORIGIN}/blog/`, es: `${SITE_ORIGIN}/es/blog/`, "x-default": `${SITE_ORIGIN}/blog/` },
+  },
+  "/es/blog/": {
+    file: "es/blog/index.html",
+    lang: "es",
+    title: "Artículos técnicos | mgalvan.dev",
+    description: "Notas sobre ingeniería de software, construcción de productos, IA aplicada y carrera profesional.",
+    ogImage: OG_IMAGES.personal,
+    ogImageAlt: "Artículos técnicos de Marco Galván",
+    canonical: `${SITE_ORIGIN}/es/blog/`,
+    alternates: { en: `${SITE_ORIGIN}/blog/`, es: `${SITE_ORIGIN}/es/blog/`, "x-default": `${SITE_ORIGIN}/blog/` },
+  },
+};
+
 const CASE_PAGES = {
   "/work/marfen/": {
     file: "work/marfen/index.html",
@@ -199,7 +222,7 @@ const CV_PAGES = {
 };
 
 for (const entry of routes.filter((route) => route.published)) {
-  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "case" ? CASE_PAGES : entry.type === "service" ? SERVICE_PAGES : entry.type === "partnership" ? PARTNERSHIP_PAGES : entry.type === "cv" ? CV_PAGES : null;
+  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "blog" ? BLOG_PAGES : entry.type === "case" ? CASE_PAGES : entry.type === "service" ? SERVICE_PAGES : entry.type === "partnership" ? PARTNERSHIP_PAGES : entry.type === "cv" ? CV_PAGES : null;
   if (!pages) continue;
   const page = pages[entry.path];
   if (!page) continue;
@@ -321,7 +344,7 @@ async function listFiles(directory) {
 }
 
 async function hasRequiredPages(staticRoot) {
-  const pages = [...Object.values(HOME_PAGES), ...Object.values(CASE_PAGES), ...Object.values(SERVICE_PAGES), ...Object.values(PARTNERSHIP_PAGES), ...Object.values(CV_PAGES)];
+  const pages = [...Object.values(HOME_PAGES), ...Object.values(BLOG_PAGES), ...Object.values(CASE_PAGES), ...Object.values(SERVICE_PAGES), ...Object.values(PARTNERSHIP_PAGES), ...Object.values(CV_PAGES)];
   for (const page of pages) {
     if (!(await isFile(join(staticRoot, page.file)))) return false;
   }
@@ -516,6 +539,68 @@ async function verifySocialImage(staticRoot) {
   check(images.length === 4, "exactly four versioned social images must be verified");
 }
 
+async function discoverBlogArticleRoutes(staticRoot) {
+  const files = await listFiles(staticRoot);
+  return files.filter((path) => {
+    if (!path.endsWith(".html")) return false;
+    const route = routeFromStaticHtml(staticRoot, path);
+    return /^\/(?:es\/)?blog\/[^/]+\/$/.test(route);
+  }).map((path) => ({ path: routeFromStaticHtml(staticRoot, path), file: path }));
+}
+
+async function verifyBlogArtifacts(staticRoot) {
+  for (const [route, page] of Object.entries(BLOG_PAGES)) {
+    await verifyPage(staticRoot, route, page, { indexable: true });
+    const html = await readText(join(staticRoot, page.file), `${route} blog collection metadata`);
+    if (html === null) continue;
+    check(getAlternateLinks(html).has("x-default"), `${route}: blog index x-default is missing`);
+    check(/type="application\/rss\+xml"/.test(html), `${route}: RSS discovery link is missing`);
+    const graphScript = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+    let graph;
+    try { graph = JSON.parse(graphScript?.[1] ?? "{}"); } catch { graph = {}; }
+    check(graph?.["@graph"]?.some((item) => item?.["@type"] === "CollectionPage"), `${route}: CollectionPage JSON-LD is missing`);
+  }
+
+  const articles = await discoverBlogArticleRoutes(staticRoot);
+  check(!articles.some(({ path }) => path.includes("editorial-schema-fixture")), `${relative(ROOT, staticRoot)}: draft fixture became a public route`);
+  const articleByPath = new Map(articles.map((article) => [article.path, article]));
+  for (const { path: route, file } of articles) {
+    const html = await readText(file, `${route} article artifact`);
+    if (html === null) continue;
+    const lang = route.startsWith("/es/") ? "es" : "en";
+    const canonical = new URL(route, SITE_ORIGIN).href;
+    check(getHtmlLanguage(html) === lang, `${route}: incorrect article language`);
+    check(getTitle(html) !== undefined && getMeta(html, "name", "description") !== undefined, `${route}: article metadata is missing`);
+    check(getMeta(html, "name", "robots")?.startsWith("index, follow") === true, `${route}: article robots metadata is missing`);
+    check(getMeta(html, "property", "og:type") === "article", `${route}: article Open Graph type is incorrect`);
+    check(getMeta(html, "property", "article:published_time") !== undefined, `${route}: published time is missing`);
+    check(getTags(html, "link").some((tag) => getAttribute(tag, "rel") === "canonical" && getAttribute(tag, "href") === canonical), `${route}: article canonical is incorrect`);
+    const graphScript = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
+    let graph;
+    try { graph = JSON.parse(graphScript?.[1] ?? "{}"); } catch { graph = {}; }
+    const posting = graph?.["@graph"]?.find((item) => item?.["@type"] === "BlogPosting");
+    check(posting?.mainEntityOfPage?.["@id"] === `${canonical}#webpage`, `${route}: BlogPosting JSON-LD is missing or has the wrong canonical`);
+    for (const alternate of getAlternateLinks(html).values()) {
+      const url = new URL(alternate);
+      if (url.origin !== SITE_ORIGIN || url.pathname === route) continue;
+      check(articleByPath.has(url.pathname), `${route}: hreflang points to a missing article ${url.pathname}`);
+    }
+  }
+
+  for (const [locale, path] of [["en", "blog/rss.xml"], ["es", "es/blog/rss.xml"]]) {
+    const feed = await readText(join(staticRoot, path), `${path} RSS feed`);
+    if (feed === null) continue;
+    check(feed.includes(`<language>${locale === "es" ? "es-AR" : "en"}</language>`), `${path}: incorrect RSS language`);
+    check(!feed.includes("editorial-schema-fixture"), `${path}: RSS feed contains a draft`);
+    const count = (feed.match(/<item>/g) ?? []).length;
+    const expected = articles.filter((article) => (article.path.startsWith("/es/") ? "es" : "en") === locale).length;
+    check(count === expected, `${path}: RSS entries do not match published static articles`);
+    for (const article of articles.filter((entry) => (entry.path.startsWith("/es/") ? "es" : "en") === locale)) {
+      check(feed.includes(new URL(article.path, SITE_ORIGIN).href), `${path}: RSS feed is missing ${article.path}`);
+    }
+  }
+}
+
 export function inventoryFailures(pages, inventory) {
   const errors = [];
   const published = inventory.filter((route) => route.published);
@@ -638,7 +723,11 @@ async function verifySitemapAndRobots(staticRoot) {
     }
   }
 
-  const requiredSitemapUrls = routes.filter((route) => route.published && route.indexable).map((route) => new URL(route.path, SITE_ORIGIN).href);
+  const blogArticles = await discoverBlogArticleRoutes(staticRoot);
+  const requiredSitemapUrls = [
+    ...routes.filter((route) => route.published && route.indexable).map((route) => new URL(route.path, SITE_ORIGIN).href),
+    ...blogArticles.map(({ path }) => new URL(path, SITE_ORIGIN).href),
+  ];
   for (const url of requiredSitemapUrls) {
     check(sitemapUrls.includes(url), `${relative(ROOT, staticRoot)}: sitemap is missing ${url}`);
   }
@@ -676,10 +765,11 @@ function routeFromStaticHtml(staticRoot, path) {
 
 async function verifyStaticRouteBoundary(staticRoots) {
   for (const staticRoot of staticRoots) {
+    const blogArticles = new Set((await discoverBlogArticleRoutes(staticRoot)).map(({ path }) => path));
     for (const path of await listFiles(staticRoot)) {
       if (!path.endsWith(".html")) continue;
       const route = routeFromStaticHtml(staticRoot, path);
-      check(REQUIRED_ROUTES.has(route), `${relative(ROOT, staticRoot)}: out-of-scope HTML route ${route}`);
+      check(REQUIRED_ROUTES.has(route) || blogArticles.has(route), `${relative(ROOT, staticRoot)}: out-of-scope HTML route ${route}`);
     }
   }
 }
@@ -830,6 +920,10 @@ async function main() {
     for (const [route, page] of Object.entries(HOME_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
+    for (const [route, page] of Object.entries(BLOG_PAGES)) {
+      await verifyPage(primaryRoot, route, page, { indexable: true });
+    }
+    for (const staticRoot of staticRoots) await verifyBlogArtifacts(staticRoot);
     for (const [route, page] of Object.entries(CASE_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
@@ -859,9 +953,9 @@ async function main() {
     return;
   }
 
-  console.log("Services V1 SEO verification passed.");
+  console.log("Static site and SEO verification passed.");
   console.log(`- static page roots: ${staticRoots.map((path) => relative(ROOT, path)).join(", ")}`);
-  console.log("- verified Home/CV metadata, canonical, hreflang, JSON-LD, sitemap, and robots");
+  console.log("- verified Home/blog/CV metadata, canonical, hreflang, JSON-LD, RSS, sitemap, and robots");
   console.log("- verified route-specific versioned PNG social images and 1200 × 630 dimensions");
   console.log("- verified /en redirect and static /es/ without page server fallback");
   console.log("- verified Vercel adapter boundary: static filesystem pages plus internal Actions runtime");

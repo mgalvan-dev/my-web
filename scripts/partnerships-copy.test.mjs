@@ -91,8 +91,8 @@ test("the routes are registered as one reciprocal indexable partnership identity
   ]);
 });
 
-test("the inventory has fourteen indexable pages and two non-indexable CVs", () => {
-  assert.equal(routes.filter((route) => route.published && route.indexable).length, 14);
+test("the inventory has sixteen indexable pages and two non-indexable CVs", () => {
+  assert.equal(routes.filter((route) => route.published && route.indexable).length, 16);
   assert.deepEqual(routes.filter((route) => route.published && !route.indexable).map(({ id }) => id), ["cv", "cv"]);
 });
 

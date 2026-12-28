@@ -74,7 +74,7 @@ test("the engineering chapter covers four specialties without pitching services"
   assert.doesNotMatch(studio, /service_cta_click|Explore the service|Conocer el servicio/);
 });
 
-test("the biography separates current employment from Marfen and labels notes as in progress", () => {
+test("the biography separates current employment from Marfen and the editorial section reads the published collection", () => {
   for (const { about, home } of Object.values(dictionaries)) {
     assert.match(about.paragraphs[0], /Full Stack Software Engineer en Dam Squad desde noviembre de 2025|Full Stack Software Engineer at Dam Squad since November 2025/);
     assert.match(about.experience[0].organization, /Dam Squad/);
@@ -86,10 +86,13 @@ test("the biography separates current employment from Marfen and labels notes as
     assert.match(about.paragraphs[1], /Marfen/);
     assert.match(about.primaryCta, /CV/);
     assert.deepEqual(Object.keys(about.socialLabels), ["github", "linkedin", "x"]);
-    assert.match(home.articles.title, /en preparación|in progress/i);
-    assert.equal(home.articles.items.length, 3);
-    assert.ok(home.articles.items.every(({ title, text }) => title && text.includes("Marfen")));
+    assert.match(home.articles.emptyTitle, /en preparación|in progress/i);
+    assert.ok(home.articles.emptyText);
+    assert.ok(home.articles.readMore);
   }
+  assert.match(studio, /getPublishedArticles\(lang\)/);
+  assert.match(studio, /recentArticles.length === 0/);
+  assert.match(studio, /blogPath\(article\.data\.locale, article\.data\.slug\)/);
 });
 
 test("contact copy supports professional conversations, accessible labels, and localized feedback", () => {
@@ -127,7 +130,8 @@ test("the Marfen case describes a live own product with synthetic demonstration 
   assert.match(marfenCase, /tenant and access boundary/);
   assert.match(marfenCase, /tenant|límite de acceso/);
   assert.match(marfenCase, /datos sintéticos|synthetic/i);
-  assert.match(marfenCase, /does not present future functionality as available/);
+  assert.match(marfenCase, /without presenting future functionality as available/);
+  assert.match(marfenCase, /sin presentar funcionalidades futuras como disponibles/);
   assert.doesNotMatch(marfenCase, /clientes reales|real customer|revenue growth|crecimiento de ingresos/i);
   assert.doesNotMatch(marfenCase, /ARCA|facturaci[oó]n electr[oó]nica|kioscos?|despensas?/i);
   assert.match(marfenCase, /Visitar marfen\.com\.ar/);

@@ -304,22 +304,31 @@
       "approachIntro": "I start with what the product needs to do and revisit decisions as evidence comes in."
     },
     "articles": {
-      "title": "Technical notes in progress.",
-      "items": [
-        {
-          "title": "Where business rules belong",
-          "text": "In Marfen, I put business rules in services. That lets me test the rules behind an operation separately from how the interface and persistence layer carry it out."
-        },
-        {
-          "title": "Organizations and branches in retail software",
-          "text": "In Marfen, the organization sets the data access boundary. The branch supplies the operating context. Keeping those concepts separate gives each operation a clear scope."
-        },
-        {
-          "title": "What a screenshot with synthetic data can show",
-          "text": "I use a demo environment to document Marfen. A screenshot can show an interface and explain a workflow. The numbers illustrate that workflow and do not measure business results."
-        }
-      ]
+      "title": "Technical writing.",
+      "emptyTitle": "Technical notes in progress.",
+      "emptyText": "Published articles will appear here.",
+      "readMore": "Browse all articles"
     },
     "cvSubject": "CV request · mgalvan.dev"
+  },
+  "blog": {
+    "indexTitle": "Technical articles",
+    "indexDescription": "Notes on software engineering, product building, applied AI, and professional growth.",
+    "emptyTitle": "No articles published yet.",
+    "emptyText": "I’m preparing this editorial space. Published notes will appear here.",
+    "homeLink": "Back to home",
+    "readArticle": "Read article",
+    "readingTime": "min read",
+    "published": "Published",
+    "updated": "Updated",
+    "tableOfContents": "On this page",
+    "moreArticles": "More articles",
+    "translation": "Read in Spanish",
+    "categories": {
+      "software-engineering": "Software engineering",
+      "product-building": "Product building",
+      "applied-ai": "Applied AI",
+      "professional-career": "Professional career"
+    }
   }
 }

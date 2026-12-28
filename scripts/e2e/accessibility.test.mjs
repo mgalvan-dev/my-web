@@ -181,19 +181,26 @@ test("keyboard users reach the skip link first and always see the focus", async 
   for (const route of PUBLIC_ROUTES) {
     const { page, context } = await openPage(route.path);
     const stops = [];
+    const visited = new Set();
     for (let index = 0; index < 90; index += 1) {
       await page.keyboard.press("Tab");
       const stop = await page.evaluate(() => {
         const element = document.activeElement;
         if (!element || element === document.body) return null;
+        if (!element.hasAttribute("data-e2e-focus-check")) {
+          element.setAttribute("data-e2e-focus-check", String(document.querySelectorAll("[data-e2e-focus-check]").length + 1));
+        }
         const style = getComputedStyle(element);
         return {
+          key: element.getAttribute("data-e2e-focus-check"),
           label: `${element.tagName} ${(element.getAttribute("aria-label") ?? element.textContent).trim().slice(0, 40)}`,
           href: element.getAttribute("href"),
           outlined: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) > 0,
         };
       });
       if (!stop) break;
+      if (visited.has(stop.key)) break;
+      visited.add(stop.key);
       stops.push(stop);
     }
     assert.ok(stops.length >= (HOME_ROUTES.some((home) => home.path === route.path) ? 25 : 8), `${route.path}: ${stops.length} focus stops`);

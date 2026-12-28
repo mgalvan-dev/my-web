@@ -204,8 +204,25 @@ export interface Dictionary {
     };
     articles: {
       title: string;
-      items: { title: string; text: string }[];
+      emptyTitle: string;
+      emptyText: string;
+      readMore: string;
     };
     cvSubject: string;
+  };
+  blog: {
+    indexTitle: string;
+    indexDescription: string;
+    emptyTitle: string;
+    emptyText: string;
+    homeLink: string;
+    readArticle: string;
+    readingTime: string;
+    published: string;
+    updated: string;
+    tableOfContents: string;
+    moreArticles: string;
+    translation: string;
+    categories: Record<"software-engineering" | "product-building" | "applied-ai" | "professional-career", string>;
   };
 }

@@ -203,6 +203,20 @@
 .faq__list details[open] summary::after { transform: rotate(45deg); }
 .faq__list details p { color: var(--muted); line-height: 1.6; padding: 0 40px 22px 0; max-width: 56ch; }
 
+.editorial { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 6vw, 90px); padding-block: clamp(70px, 8vw, 110px); }
+.editorial__intro { display: grid; align-content: start; gap: 14px; }
+.editorial__intro h2 { max-width: 520px; font-size: clamp(34px, 5vw, 58px); line-height: .98; letter-spacing: -.055em; }
+.editorial__intro > p:not(.eyebrow) { max-width: 38ch; color: var(--site-text-muted); }
+.editorial__list { list-style: none; border-top: 1px solid var(--site-border); }
+.editorial__list li { border-bottom: 1px solid var(--site-border); }
+.editorial__list a { display: grid; gap: 8px; padding: 18px 0; color: inherit; text-decoration: none; }
+.editorial__list a:hover h3 { color: var(--site-accent); }
+.editorial__meta { color: var(--site-text-subtle); font: 500 11px/1.5 var(--site-mono); letter-spacing: .035em; text-transform: uppercase; }
+.editorial__list h3 { font-size: clamp(19px, 2.1vw, 25px); line-height: 1.12; letter-spacing: -.035em; transition: color .18s ease; }
+.editorial__list p { max-width: 58ch; color: var(--site-text-muted); font-size: 14px; }
+.editorial__empty { align-self: start; display: flex; gap: 10px; align-items: center; padding: 18px 0; border-block: 1px solid var(--site-border); color: var(--site-text-muted); font-size: 14px; }
+.editorial__empty .dot { flex: 0 0 7px; }
+
 .foot { position: relative; z-index: 8; background: var(--forest); color: #e6ede3; border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0; margin-top: calc(var(--arch) * -1); padding: calc(var(--arch) + 10px) 0 0; overflow: hidden; }
 .foot__g { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; align-items: start; }
 .foot .brand { color: #f2f5ee; }
@@ -310,6 +324,7 @@ html:not(.js) .menu__links { position: static; border: 0; min-width: 0; }
     .sechead h2, .hero h1 { overflow-wrap: anywhere; }
     .who__experience dl { grid-template-columns: 1fr; }
     .who__experience-item + .who__experience-item { padding-left: 0; border-top: 1px solid var(--site-border); border-left: 0; }
+    .editorial { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .ar *, .ar *::before, .ar *::after { animation: none !important; transition-duration: 0.01ms !important; }

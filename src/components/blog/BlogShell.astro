@@ -1,0 +1,74 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
+import "../../styles/blog.css";
+import type { Locale } from "../../models/dictionary.model";
+
+interface AlternateLanguage {
+  lang: string;
+  href: string;
+}
+
+interface Props {
+  lang: Locale;
+  metadata: { title: string; description: string; ogImageAlt: string };
+  canonicalPath: string;
+  alternates?: AlternateLanguage[];
+  page?: "blog" | "article";
+  ogImage?: string;
+  article?: { publishedTime: string; modifiedTime?: string; section: string; tags: string[] };
+}
+
+const { lang, metadata, canonicalPath, alternates = [], page = "blog", ogImage = "/social/og-marco-galvan-v1.png", article } = Astro.props;
+const homePath = lang === "es" ? "/es/" : "/";
+const blogPath = lang === "es" ? "/es/blog/" : "/blog/";
+const words = lang === "es"
+  ? { skip: "Ir al contenido", home: "Inicio", blog: "Artículos", contact: "Contacto", toggle: "Cambiar tema", location: "Santiago del Estero, Argentina" }
+  : { skip: "Skip to content", home: "Home", blog: "Articles", contact: "Contact", toggle: "Change theme", location: "Santiago del Estero, Argentina" };
+const translation = alternates.find((alternate) => alternate.lang !== lang && ["en", "es"].includes(alternate.lang));
+---
+
+<Layout
+  lang={lang}
+  metadata={metadata}
+  role={lang === "es" ? "Ingeniero de software" : "Software engineer"}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  page={page}
+  ogType={page === "article" ? "article" : "website"}
+  ogImage={ogImage}
+  article={article}
+  feedPath={lang === "es" ? "/es/blog/rss.xml" : "/blog/rss.xml"}
+>
+  <div class="blog-site">
+    <a class="blog-skip" href="#main">{words.skip}</a>
+    <header class="blog-header">
+      <div class="blog-shell blog-header__inner">
+        <a class="blog-brand" href={homePath} aria-label="Marco Galván · mgalvan.dev">
+          <span class="blog-brand__mark" aria-hidden="true">m</span>
+          <span>mgalvan<i>.</i>dev<small>Marco Galván</small></span>
+        </a>
+        <nav class="blog-nav" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
+          <a href={homePath}>{words.home}</a>
+          <a href={blogPath} aria-current={page === "blog" ? "page" : undefined}>{words.blog}</a>
+          <a href={`${homePath}#contact`}>{words.contact}</a>
+          {translation && <a href={translation.href} hreflang={translation.lang}>{translation.lang.toUpperCase()}</a>}
+          <ThemeToggle lang={lang} />
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="blog-main">
+      <slot />
+    </main>
+    <footer class="blog-footer">
+      <div class="blog-shell blog-footer__inner">
+        <a class="blog-brand" href={homePath} aria-label="Marco Galván · mgalvan.dev">
+          <span class="blog-brand__mark" aria-hidden="true">m</span>
+          <span>mgalvan<i>.</i>dev<small>Software Engineer &amp; Product Builder</small></span>
+        </a>
+        <p>{words.location}</p>
+        <a href={`${homePath}#contact`}>{words.contact} ↗</a>
+      </div>
+    </footer>
+  </div>
+</Layout>

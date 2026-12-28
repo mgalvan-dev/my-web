@@ -80,7 +80,7 @@ export const marfenCase = {
     engineering: [
       {
         title: "Un recorrido explícito para cada solicitud",
-        body: "La arquitectura documentada describe un camino claro entre interfaz, acciones de servidor, servicios, repositorios y base de datos. Las acciones validan entradas y vuelven a comprobar permisos antes de ejecutar reglas de negocio.",
+        body: "El recorrido separa la interfaz, las acciones de servidor, los servicios, los repositorios y la base de datos. Las acciones validan entradas y vuelven a comprobar permisos antes de ejecutar reglas de negocio.",
       },
       {
         title: "La organización como límite de acceso",
@@ -92,19 +92,19 @@ export const marfenCase = {
       },
       {
         title: "Reglas de negocio en una capa de servicios",
-        body: "Los servicios concentran reglas y transacciones; los repositorios resuelven el acceso a datos. La documentación también describe actualizaciones atómicas de stock, costos históricos en las ventas e idempotencia en el cobro.",
+        body: "Los servicios concentran reglas y transacciones; los repositorios resuelven el acceso a datos. El diseño contempla actualizaciones atómicas de stock, costos históricos en las ventas e idempotencia en el cobro.",
       },
       {
         title: "Tecnologías documentadas",
-        body: "La aplicación se apoya en Next.js con App Router, React, TypeScript, PostgreSQL y Drizzle ORM. El código de negocio se organiza por funcionalidad, con las rutas separadas de la lógica de cada dominio.",
+        body: "La aplicación usa Next.js con App Router, React, TypeScript, PostgreSQL y Drizzle ORM. El código de negocio se organiza por funcionalidad y mantiene las rutas separadas de la lógica de cada dominio.",
       },
       {
         title: "Pruebas en distintas capas",
-        body: "La documentación describe pruebas unitarias y de componentes, pruebas de integración con PostgreSQL y recorridos de extremo a extremo. También identifica límites de cobertura y casos de integración pendientes; no es una verificación nueva de toda la suite.",
+        body: "El proyecto registra pruebas unitarias y de componentes, pruebas de integración con PostgreSQL y recorridos de extremo a extremo. También quedan anotados límites de cobertura y casos de integración pendientes; este caso no representa una verificación nueva de toda la suite.",
       },
     ],
     demoNotice:
-      "Las imágenes de este caso provienen de un entorno de demostración aislado y usan datos sintéticos. No constituyen métricas de clientes, resultados comerciales ni una verificación independiente de cada regla del sistema. El caso describe el alcance documentado actual, sin presentar funcionalidades futuras como disponibles. La arquitectura se describe según la documentación del proyecto.",
+      "Las imágenes de este caso provienen de un entorno de demostración aislado y usan datos sintéticos. No constituyen métricas de clientes, resultados comerciales ni una verificación independiente de cada regla del sistema. El caso reúne el alcance y las decisiones registradas para el producto, sin presentar funcionalidades futuras como disponibles.",
     officialCta: "Visitar marfen.com.ar",
     contactCta: "Contacto",
     backCta: "Volver a productos",
@@ -160,7 +160,7 @@ export const marfenCase = {
     engineering: [
       {
         title: "An explicit path for every request",
-        body: "The documented architecture describes a clear path from the interface to server actions, services, repositories and the database. Actions validate input and re-check permissions before business rules run.",
+        body: "The request path separates the interface, server actions, services, repositories and database. Actions validate input and re-check permissions before business rules run.",
       },
       {
         title: "The organization as an access boundary",
@@ -172,19 +172,19 @@ export const marfenCase = {
       },
       {
         title: "Business rules in a service layer",
-        body: "Services hold business rules and transactions, while repositories handle data access. The documentation also describes atomic inventory updates, historical cost snapshots on sales and checkout idempotency.",
+        body: "Services hold business rules and transactions, while repositories handle data access. The product design includes atomic inventory updates, historical cost snapshots on sales and checkout idempotency.",
       },
       {
         title: "Documented technology choices",
-        body: "The application uses Next.js with the App Router, React, TypeScript, PostgreSQL and Drizzle ORM. Business code is organized by feature, with routes kept separate from each domain's logic.",
+        body: "The application runs on Next.js with the App Router, React, TypeScript, PostgreSQL and Drizzle ORM. Business code is organized by feature, with routes kept separate from each domain's logic.",
       },
       {
         title: "Testing across layers",
-        body: "The documentation describes unit and component tests, PostgreSQL integration tests and end-to-end flows. It also records coverage limits and outstanding integration cases; this is not a fresh verification of the full suite.",
+        body: "The project records unit and component tests, PostgreSQL integration tests and end-to-end flows. It also notes coverage limits and outstanding integration cases; this case does not represent a fresh verification of the full suite.",
       },
     ],
     demoNotice:
-      "The images in this case study come from an isolated demonstration environment and use synthetic data. They are not customer metrics, commercial results or an independent verification of every system rule. This case describes the documented product scope and does not present future functionality as available. The architecture is described according to the project documentation.",
+      "The images in this case study come from an isolated demonstration environment and use synthetic data. They are not customer metrics, commercial results or an independent verification of every system rule. This case brings together the recorded product scope and decisions without presenting future functionality as available.",
     officialCta: "Visit marfen.com.ar",
     contactCta: "Contact",
     backCta: "Back to products",

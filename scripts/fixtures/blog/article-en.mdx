@@ -1,0 +1,46 @@
+---
+title: "A QA fixture for technical reading"
+description: "Automated fixture to verify an editorial page, table of contents, and code blocks."
+slug: qa-reading-fixture
+publishedAt: 2026-01-10
+updatedAt: 2026-01-12
+locale: en
+category: software-engineering
+tags: [fixture, accessibility]
+draft: false
+socialImage: /social/og-marco-galvan-v1.png
+socialImageAlt: "Temporary QA social card"
+translationKey: qa-reading-fixture
+seoTitle: "QA fixture metadata | mgalvan.dev"
+seoDescription: "Temporary metadata used by automated tests only."
+---
+
+export const fixtureKind = "test-only";
+
+This file is temporary QA content copied into the content collection while the browser tests run. It makes no claims about a person, employer, product, or customer. Fixture kind: {fixtureKind}.
+
+> A quote block is part of the Markdown rendering check.
+
+## A section for the contents list
+
+The first section provides a stable heading link and a short paragraph for the reading layout.
+
+### A nested heading
+
+This nested heading verifies a second level in the table of contents.
+
+## Code, tables, and lists
+
+The code block checks built-in syntax highlighting.
+
+```ts
+const route = (slug: string) => `/blog/${slug}/`;
+```
+
+| Element | QA expectation |
+| --- | --- |
+| Code | Highlighted |
+| Link | Stable fragment |
+
+- Ordered source fixture
+- No real article content

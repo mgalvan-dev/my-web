@@ -53,7 +53,7 @@ test("the homes describe Marco, technical writing, and products without commerci
 
 test("the page graph describes the person, the page and the case breadcrumb", () => {
   for (const snippet of [
-    '"@type": "WebPage"',
+    'page === "blog" ? "CollectionPage" : "WebPage"',
     '"@type": "BreadcrumbList"',
     '"@type": "PostalAddress"',
     'addressLocality: "Santiago del Estero"',
@@ -133,11 +133,12 @@ test("duplicate index.html URLs redirect permanently to their canonical form", a
   assert.ok(redirects.some(({ source, destination, permanent }) => source === "/:path*/index.html" && destination === "/:path*/" && permanent));
 });
 
-test("internal links connect the home, writing notes and the localized Marfen case", () => {
+test("internal links connect the home, published articles and the localized Marfen case", () => {
   assert.match(studio, /href=\{caseHref\} data-analytics-event="product_click" data-analytics-placement="case_study"/);
   assert.match(dictionaries.es.home.marfen.caseLabel, /Ver caso de estudio de Marfen/);
   assert.match(dictionaries.en.home.marfen.caseLabel, /View the Marfen case study/);
-  assert.match(studio, /id="articles"[\s\S]*href=\{caseHref\}/);
+  assert.match(studio, /id="articles"[\s\S]*href=\{blogPath\(lang\)\}/);
+  assert.match(studio, /getPublishedArticles\(lang\)/);
   assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
 });

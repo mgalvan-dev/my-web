@@ -1,0 +1,25 @@
+---
+import { getPublishedArticles, getArticleTranslation, blogPath } from "../../data/blog";
+import BlogArticlePage from "../../components/blog/ArticlePage.astro";
+import en from "../../dictionaries/en.json";
+
+export async function getStaticPaths() {
+  const entries = await getPublishedArticles();
+  const englishEntries = entries.filter((entry) => entry.data.locale === "en");
+  return englishEntries.map((article) => {
+    const translation = getArticleTranslation(article, entries);
+    const alternates = translation
+      ? [
+          { lang: "en", href: blogPath("en", article.data.slug) },
+          { lang: "es", href: blogPath("es", translation.data.slug) },
+          { lang: "x-default", href: blogPath("en", article.data.slug) },
+        ]
+      : [];
+    return { params: { slug: article.data.slug }, props: { article, alternates, related: entries.filter((entry) => entry.data.locale === "en" && entry.id !== article.id).slice(0, 2) } };
+  });
+}
+
+const { article, alternates, related } = Astro.props;
+---
+
+<BlogArticlePage article={article} locale="en" alternates={alternates} related={related} copy={en.blog} />

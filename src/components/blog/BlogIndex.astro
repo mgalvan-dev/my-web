@@ -1,0 +1,52 @@
+---
+import type { BlogArticle } from "../../data/blog";
+import { blogCategories } from "../../data/blog";
+import type { Dictionary } from "../../models/dictionary.model";
+import ArticleCard from "./ArticleCard.astro";
+
+interface Props {
+  lang: "en" | "es";
+  articles: BlogArticle[];
+  copy: Dictionary["blog"];
+}
+
+const { lang, articles, copy } = Astro.props;
+const categoryOrder = [...new Set(articles.map((article) => article.data.category))];
+const showCategoryNavigation = categoryOrder.length > 1;
+const groupedArticles = categoryOrder.map((category) => ({
+  category,
+  entries: articles.filter((article) => article.data.category === category),
+}));
+---
+
+<section class="blog-shell blog-index" aria-labelledby="blog-title">
+  <p class="blog-eyebrow"><span class="dot" aria-hidden="true"></span>{lang === "es" ? "Artículos" : "Writing"}</p>
+  <h1 id="blog-title">{copy.indexTitle}<span class="blog-period">.</span></h1>
+  <p class="blog-lead">{copy.indexDescription}</p>
+
+  {articles.length > 0 ? (
+    <>
+      {showCategoryNavigation && (
+        <nav class="blog-categories" aria-label={lang === "es" ? "Categorías" : "Categories"}>
+          {groupedArticles.map(({ category }) => <a href={`#${category}`}>{blogCategories[category][lang]}</a>)}
+        </nav>
+      )}
+      <div class="blog-index__groups">
+        {groupedArticles.map(({ category, entries }) => (
+          <section class="blog-category" id={showCategoryNavigation ? category : undefined} aria-labelledby={`category-${category}`}>
+            <h2 id={`category-${category}`} class={!showCategoryNavigation ? "visually-hidden" : undefined}>{blogCategories[category][lang]}</h2>
+            <div class="blog-list">
+              {entries.map((article) => <ArticleCard article={article} readingLabel={copy.readingTime} readLabel={copy.readArticle} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+    </>
+  ) : (
+    <div class="blog-empty">
+      <span class="blog-empty__mark" aria-hidden="true"></span>
+      <h2>{copy.emptyTitle}</h2>
+      <p>{copy.emptyText}</p>
+    </div>
+  )}
+</section>

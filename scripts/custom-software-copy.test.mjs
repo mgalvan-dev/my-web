@@ -73,7 +73,7 @@ test("the FAQ explains when a cross-platform mobile app fits better than a respo
 
 test("mobile development stays inside custom software without a new service, contact intent or route", async () => {
   assert.deepEqual([...SERVICE_IDS], ["web", "automation", "software", "ai", "maintenance", "partnership"]);
-  assert.equal(routes.filter((route) => route.published && route.indexable).length, 14);
+  assert.equal(routes.filter((route) => route.published && route.indexable).length, 16);
   assert.ok(routes.every(({ id, path }) => !/mobile|movil|móvil|apps?\b/i.test(`${id} ${path}`)));
   const component = await read("src/components/custom-software/custom-software.astro");
   assert.match(component, /<section class="software-mobile[^"]*" aria-labelledby="mobile-title">/);

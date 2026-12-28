@@ -27,11 +27,18 @@ interface Props {
     role: string;
     canonicalPath?: string;
     ogImage?: string;
-    ogType?: "website" | "profile";
+    ogType?: "website" | "profile" | "article";
     alternates?: AlternateLanguage[];
     noindex?: boolean;
     knowsAbout?: string[];
-    page?: "home" | "case";
+    page?: "home" | "case" | "blog" | "article";
+    article?: {
+        publishedTime: string;
+        modifiedTime?: string;
+        section: string;
+        tags: string[];
+    };
+    feedPath?: string;
 }
 
 const {
@@ -44,6 +51,8 @@ const {
     alternates = [],
     noindex = false,
     knowsAbout = [],
+    article,
+    feedPath,
 }: Props = Astro.props;
 
 const { title, description, ogImageAlt } = metadata;
@@ -75,6 +84,7 @@ const marfen = getProduct("marfen");
 const homeURL = new URL(es ? "/es/" : "/", SITE_URL).href;
 const webPageId = `${canonicalURL}#webpage`;
 const breadcrumbId = `${canonicalURL}#breadcrumb`;
+const articleId = `${canonicalURL}#article`;
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -109,7 +119,7 @@ const structuredData = {
             creator: { "@id": personId },
         },
         {
-            "@type": "WebPage",
+            "@type": page === "blog" ? "CollectionPage" : "WebPage",
             "@id": webPageId,
             url: canonicalURL,
             name: title,
@@ -122,6 +132,7 @@ const structuredData = {
                 mentions: { "@id": marfenId },
             }),
             ...(page === "case" && { about: { "@id": marfenId }, author: { "@id": personId } }),
+            ...(page === "article" && { mainEntity: { "@id": articleId }, about: { "@id": personId } }),
             primaryImageOfPage: { "@type": "ImageObject", url: ogImageURL },
             ...(page === "case" && { breadcrumb: { "@id": breadcrumbId } }),
         },
@@ -136,6 +147,23 @@ const structuredData = {
                       ],
                   },
               ]
+            : []),
+        ...(page === "article" && article
+            ? [{
+                  "@type": "BlogPosting",
+                  "@id": articleId,
+                  headline: title,
+                  description,
+                  image: ogImageURL,
+                  author: { "@id": personId },
+                  publisher: { "@id": websiteId },
+                  datePublished: article.publishedTime,
+                  ...(article.modifiedTime && { dateModified: article.modifiedTime }),
+                  articleSection: article.section,
+                  keywords: article.tags,
+                  inLanguage: lang,
+                  mainEntityOfPage: { "@id": webPageId },
+              }]
             : []),
     ],
 };
@@ -172,6 +200,7 @@ const structuredData = {
         </script>
 
         <link rel="canonical" href={canonicalURL} />
+        {feedPath && <link rel="alternate" type="application/rss+xml" title={lang === "es" ? "RSS de mgalvan.dev" : "mgalvan.dev RSS"} href={new URL(feedPath, SITE_URL).href} />}
 
         {alternates.map(({ lang: alternateLang, href }) => (
             <link
@@ -188,6 +217,14 @@ const structuredData = {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content={ogType} />
+        {page === "article" && article && (
+            <>
+                <meta property="article:published_time" content={article.publishedTime} />
+                {article.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
+                <meta property="article:section" content={article.section} />
+                {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+            </>
+        )}
         <meta property="og:url" content={canonicalURL} />
         <meta property="og:site_name" content="mgalvan.dev" />
         <meta

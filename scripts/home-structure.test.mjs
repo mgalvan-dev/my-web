@@ -224,9 +224,11 @@ test("responsive navigation and layouts keep narrow fallbacks and touch targets"
   assert.match(arcos, /\.svc__btn \{[^}]*min-height: 96px/);
 });
 
-test("About and the technical notes remain in the existing section sequence", () => {
+test("About and the editorial section remain in the existing sequence and use published articles", () => {
   assert.match(studio, /about\.paragraphs\.map/);
-  assert.match(studio, /articles\.items\.map[^\n]*<details><summary>/);
+  assert.match(studio, /getPublishedArticles\(lang\)/);
+  assert.match(studio, /recentArticles\.map/);
+  assert.match(studio, /articles\.emptyTitle/);
   assert.ok(studio.indexOf('id="about"') < studio.indexOf('id="articles"'));
   assert.ok(studio.indexOf('id="articles"') < studio.indexOf('<ContactCta'));
 });
@@ -250,6 +252,7 @@ test("staging is noindexed through the host header and the preview build, produc
 test("no page introduces excluded route families or manual API endpoints", async () => {
   const pageFiles = await listFiles("src/pages");
   for (const pageFile of pageFiles) {
+    if (pageFile.startsWith("src/pages/blog/") || pageFile.startsWith("src/pages/es/blog/")) continue;
     if (["src/pages/es/servicios/software-a-medida/index.astro", "src/pages/services/custom-software-development/index.astro", "src/pages/es/servicios/automatizacion-e-integraciones/index.astro", "src/pages/services/automation-and-integrations/index.astro", "src/pages/es/servicios/desarrollo-web/index.astro", "src/pages/services/web-development/index.astro", "src/pages/es/servicios/inteligencia-artificial-aplicada/index.astro", "src/pages/services/applied-ai/index.astro"].includes(pageFile)) continue;
     assert.doesNotMatch(
       pageFile,

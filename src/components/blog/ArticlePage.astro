@@ -1,0 +1,86 @@
+---
+import { render } from "astro:content";
+import type { BlogArticle } from "../../data/blog";
+import { articleMetadata, articleText, blogCategories, blogPath, readingMinutes } from "../../data/blog";
+import type { Dictionary, Locale } from "../../models/dictionary.model";
+import BlogShell from "./BlogShell.astro";
+import ArticleCard from "./ArticleCard.astro";
+
+interface Props {
+  article: BlogArticle;
+  locale: Locale;
+  alternates: { lang: string; href: string }[];
+  related: BlogArticle[];
+  copy: Dictionary["blog"];
+}
+
+const { article, locale, alternates, related, copy } = Astro.props;
+const { Content, headings } = await render(article);
+const metadata = articleMetadata(article);
+const data = article.data;
+const canonicalPath = blogPath(locale, data.slug);
+const dateLocale = locale === "es" ? "es-AR" : "en-US";
+const publishedDate = new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" }).format(data.publishedAt);
+const modifiedDate = data.updatedAt
+  ? new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" }).format(data.updatedAt)
+  : undefined;
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const showToc = tocHeadings.length >= 3;
+const category = blogCategories[data.category][locale];
+const ogImage = data.socialImage ?? "/social/og-marco-galvan-v1.png";
+const ogAlt = data.socialImageAlt ?? data.title;
+---
+
+<BlogShell
+  lang={locale}
+  metadata={{ ...metadata, ogImageAlt: ogAlt }}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  page="article"
+  ogImage={ogImage}
+  article={{
+    publishedTime: data.publishedAt.toISOString(),
+    modifiedTime: data.updatedAt?.toISOString(),
+    section: category,
+    tags: data.tags,
+  }}
+>
+  <article class="blog-shell blog-article" lang={locale}>
+    <header class="blog-article__header">
+      <a class="blog-back" href={blogPath(locale)}>← {copy.indexTitle}</a>
+      <p class="blog-eyebrow"><span class="dot" aria-hidden="true"></span>{category}</p>
+      <h1>{data.title}<span class="blog-period">.</span></h1>
+      <p class="blog-article__description">{data.description}</p>
+      <div class="blog-article__meta">
+        <span>Marco Galván</span>
+        <span aria-hidden="true">·</span>
+        <span>{copy.published} <time datetime={data.publishedAt.toISOString()}>{publishedDate}</time></span>
+        {modifiedDate && <><span aria-hidden="true">·</span><span>{copy.updated} <time datetime={data.updatedAt?.toISOString()}>{modifiedDate}</time></span></>}
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes(articleText(article), locale)} {copy.readingTime}</span>
+      </div>
+      {data.tags.length > 0 && <ul class="blog-tags" aria-label={locale === "es" ? "Etiquetas" : "Tags"}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      {alternates.filter((alternate) => alternate.lang !== locale && ["en", "es"].includes(alternate.lang)).map((alternate) => (
+        <a class="blog-translation" href={alternate.href} hreflang={alternate.lang}>{copy.translation} ↗</a>
+      ))}
+    </header>
+
+    {showToc && (
+      <nav class="blog-toc" aria-label={copy.tableOfContents}>
+        <h2>{copy.tableOfContents}</h2>
+        <ol>{tocHeadings.map((heading) => <li class:list={[heading.depth === 3 && "blog-toc__nested"]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+      </nav>
+    )}
+
+    <div class:list={["blog-prose", showToc && "blog-prose--with-toc"]}>
+      <Content />
+    </div>
+
+    {related.length > 0 && (
+      <section class="blog-related" aria-labelledby="blog-related-title">
+        <h2 id="blog-related-title">{copy.moreArticles}</h2>
+        <div class="blog-list">{related.map((post) => <ArticleCard article={post} readingLabel={copy.readingTime} />)}</div>
+      </section>
+    )}
+  </article>
+</BlogShell>

@@ -1,6 +1,8 @@
 export const routes = [
   { id: "home", lang: "en", path: "/", type: "home", published: true, indexable: true },
   { id: "home", lang: "es", path: "/es/", type: "home", published: true, indexable: true },
+  { id: "blog", lang: "en", path: "/blog/", type: "blog", published: true, indexable: true },
+  { id: "blog", lang: "es", path: "/es/blog/", type: "blog", published: true, indexable: true },
   { id: "marfen", lang: "en", path: "/work/marfen/", type: "case", published: true, indexable: true },
   { id: "marfen", lang: "es", path: "/es/trabajos/marfen/", type: "case", published: true, indexable: true },
   { id: "custom-software", lang: "en", path: "/services/custom-software-development/", type: "service", published: true, indexable: true },
