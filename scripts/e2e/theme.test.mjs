@@ -3,6 +3,33 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { startDevServer } from "./server.mjs";
 
+test("the shared header uses the theme text color in dark and light modes", async () => {
+  const server = await startDevServer();
+  const browser = await chromium.launch({ channel: "chromium" });
+  try {
+    for (const theme of ["dark", "light"]) {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await context.addInitScript((savedTheme) => localStorage.setItem("mgalvan-theme", savedTheme), theme);
+      const page = await context.newPage();
+      await page.goto(server.baseUrl + "/", { waitUntil: "networkidle" });
+      const colors = await page.evaluate(() => {
+        const expected = getComputedStyle(document.documentElement).color;
+        const elements = [
+          document.querySelector("header .brand"),
+          ...document.querySelectorAll("header .menu__links a"),
+        ];
+        return { expected, actual: elements.map((element) => getComputedStyle(element).color) };
+      });
+      assert.ok(colors.actual.length >= 6);
+      assert.deepEqual([...new Set(colors.actual)], [colors.expected], `${theme} header link colors`);
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    await server.stop();
+  }
+});
+
 test("theme is set before first paint and persists on the bilingual Marfen journey", async () => {
   const server = await startDevServer();
   const browser = await chromium.launch({ channel: "chromium" });
