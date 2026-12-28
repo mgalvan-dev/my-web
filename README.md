@@ -1,15 +1,15 @@
-# mgalvan.dev — Software Studio
+# mgalvan.dev — Marco Galván
 
-Institutional website for mgalvan.dev, a founder-led software studio offering digital services to businesses and building its own products. Marfen is an in-production retail management product.
+Personal site of Marco Galván, Software Engineer & Product Builder. It brings together technical writing, professional experience, and independent products such as Marfen, a retail management product in production.
 
-The site is a static bilingual Astro project with a Vercel Action for contact. The current Organic Growth V1 strategy and planned commercial architecture live in `docs/seo/organic-growth-v1.md`. Earlier repositioning checkpoints live in `docs/specs/software-studio-repositioning.md` and `docs/plans/software-studio-implementation.md`.
+The site is a static bilingual Astro project with a Vercel Action for contact. Spanish is the primary editorial language. The original service routes and their publication history are recorded in `docs/seo/organic-growth-v1.md`.
 
 ## Routes
 
 | Route | Content |
 | :--- | :--- |
 | `/` | English Home |
-| `/es/` | Spanish Home (share this URL with Spanish-speaking prospects) |
+| `/es/` | Spanish Home |
 | `/work/marfen/` | English Marfen case study |
 | `/es/trabajos/marfen/` | Spanish Marfen case study |
 | `/cv/en/` | English CV |
@@ -18,9 +18,9 @@ The site is a static bilingual Astro project with a Vercel Action for contact. T
 
 Both homes share the same anchors in both languages:
 
-`Hero → #projects / #products → #services → approach → #about → FAQ → #contact`
+`Hero → #projects / #products → #services (engineering) → #process → #about → #articles → #contact`
 
-Navigation: Work · Services · Studio · Contact. The home language switch keeps the current section when possible; the case study switches to its equivalent localized route. CV routes and PDFs remain available but are not linked from the home; the HTML pages are marked `noindex`, and PDF response headers require verification on the target deployment.
+Navigation follows Products, Notes, About me, and Contact. The language switch keeps the current home section when possible and opens the equivalent localized Marfen case from the case page. The service and partnership routes remain published. The home offers CV requests by email, and the existing CV pages and PDFs remain available by direct URL. Phase 2 must review the privacy and currency of the public CV content in both HTML and PDF before those routes are promoted.
 
 ## Architecture
 
@@ -38,12 +38,12 @@ Navigation: Work · Services · Studio · Contact. The home language switch keep
 │   ├── actions/
 │   │   ├── index.ts           # contact Astro Action (Resend)
 │   │   └── contact-input.mjs  # schema, localized validation, email and idempotency helpers
-│   ├── components/            # institutional home, case study and shared contact
+│   ├── components/            # personal home, case study and shared contact
 │   ├── data/
 │   │   ├── routes.mjs            # published route and translation registry
 │   │   ├── cv/                # CV-only source data
 │   │   ├── marfen-case.ts     # bilingual Marfen case study
-│   │   └── service-ids.mjs    # shared service ids for UI, Action and analytics
+│   │   └── service-ids.mjs    # contact topics and legacy service IDs
 │   ├── dictionaries/          # localized metadata and contact content
 │   ├── layouts/               # Home and CV layouts (tokens, SEO, analytics)
 │   ├── models/                # dictionary contract
@@ -51,7 +51,7 @@ Navigation: Work · Services · Studio · Contact. The home language switch keep
 └── package.json
 ```
 
-`src/components/studio/` renders the institutional home; `src/components/studio-case/` renders the case study using `src/data/marfen-case.ts`. The contact form remains in `src/components/contact-cta/`, and older section components remain in the repository but are not rendered by the home.
+`src/components/studio/` renders the personal home. `src/components/studio-case/` renders the case study using `src/data/marfen-case.ts`. The contact form lives in `src/components/contact-cta/`.
 
 ## Stack and infrastructure
 
@@ -62,13 +62,13 @@ Navigation: Work · Services · Studio · Contact. The home language switch keep
 - Node 24 LTS. `.nvmrc` and the Docker build stage pin `24.14.0`. Vercel uses the managed `24.x` release selected by `engines.node` in `package.json`. Astro 7.4.7 requires Node `>=22.23.4`.
 - The `Dockerfile`/`nginx.conf` path is not supported: it copies `dist/`, but the adapter writes pages to `dist/client/` and the contact Action needs the Vercel function.
 
-The shared layout provides canonical URLs, reciprocal hreflang, Open Graph/Twitter metadata and `Organization`, founder `Person`, `WebSite` and Marfen `SoftwareApplication` JSON-LD.
+The shared layout provides canonical URLs, reciprocal hreflang, Open Graph and Twitter metadata, and JSON-LD for Marco as `Person`, the `WebSite`, and Marfen as a `SoftwareApplication` created by Marco.
 
 ## Contact runtime
 
-`contact-cta.astro` renders the form (name, email, optional company, optional service, message) with `novalidate`: its script validates on the client with the localized messages from the dictionary, then sends `FormData` to `actions.contact`. The Action validates again with `contactInputSchema` (same limits and localized messages), ignores honeypot submissions and sends through Resend with `replyTo` set to the lead's email.
+`contact-cta.astro` renders the form with name, email, optional company, optional contact reason, and a message. Its script validates the fields with localized messages and sends `FormData` to `actions.contact`. The Action validates again with `contactInputSchema`, ignores honeypot submissions, and sends through Resend with `replyTo` set to the sender's email.
 
-- Limits: name 2–100, email ≤ 254, company ≤ 120, message 10–2000 characters; `service` is one of the five service ids or `unsure`.
+- Name accepts 2–100 characters, email up to 254, company up to 120, and message 10–2000. The existing `service` field carries the contact reason. Legacy `?service=…#contact` links still select their specific topic.
 - Every form load gets a `submissionId`. The Resend idempotency key is a hash of that id plus the content, so a retry of the same inquiry is not delivered twice and an edited inquiry is sent normally.
 - `security.actionBodySizeLimit` is 32 KB and Astro's origin check rejects cross-origin posts.
 - Success is shown only after the Action responds without error and is announced in a persistent `role="status"` region. Errors keep the values, receive focus and offer the email address as an alternative; a server-reported failure renews the `submissionId` so the retry is not stuck behind a cached idempotent error.
@@ -82,11 +82,11 @@ The Action reads only `RESEND_API_KEY` and `RESEND_FROM_EMAIL` on the server; th
 
 | Event | Trigger | Parameters |
 | :--- | :--- | :--- |
-| `contact_cta_click` | Hero, navigation, services and about calls to contact | `locale`, `placement` |
-| `service_cta_click` | “Explore services” and each service card | `locale`, `placement`, `service_id` |
-| `product_click` | Marfen link | `locale`, `placement` |
-| `external_contact_click` | Email, WhatsApp and LinkedIn links | `locale`, `placement`, `channel` |
-| `contact_submit_success` | Action confirmed, once per submission; honeypot submissions are not counted | `locale`, `service_id` |
+| `contact_cta_click` | Contact in the home navigation or Marfen case | `locale`, `placement` |
+| `service_cta_click` | Historical event retained in the schema | `locale`, `placement`, `service_id` |
+| `product_click` | Hero products CTA or Marfen link | `locale`, `placement` |
+| `external_contact_click` | Instrumented email and WhatsApp links | `locale`, `placement`, `channel` |
+| `contact_submit_success` | Action confirmed, once per valid submission | `locale`, `service_id` (contact reason) |
 | `contact_submit_error` | Validation or delivery error from the Action | `locale` |
 
 No names, emails, companies or messages are sent. Vercel records custom events only on Pro and Enterprise plans; on Hobby these calls are ignored and only page views and Speed Insights are available, so leads are measured in the manual pipeline.

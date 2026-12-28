@@ -2,7 +2,6 @@
 import Layout from "../../../layouts/Layout.astro";
 import StudioCase from "../../../components/studio-case/studio-case.astro";
 import { marfenCase } from "../../../data/marfen-case";
-import dictionary from "../../../dictionaries/en.json";
 import { getRoute, getAlternates } from "../../../data/routes.mjs";
 ---
 
@@ -12,7 +11,6 @@ import { getRoute, getAlternates } from "../../../data/routes.mjs";
     role="Software engineer"
     page="case"
     ogImage="/social/og-marfen-en-v1.png"
-    knowsAbout={dictionary.services.items.map(({ title }) => title)}
     canonicalPath={getRoute("marfen", "en").path}
     alternates={getAlternates(getRoute("marfen", "en"))}
 >

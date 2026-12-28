@@ -116,7 +116,7 @@ for (const [name, engine] of Object.entries(engines)) {
     }
     await page.locator('.svc__btn[aria-controls="svc-panel-ai"]').focus();
     const focusActivates = await page.locator('.svc__btn[aria-controls="svc-panel-ai"]').getAttribute("aria-expanded");
-    await page.locator('a[data-service="ai"]').click();
+    await page.goto(base + "/es/?service=ai#contact", { waitUntil: "networkidle" });
     const preselected = await page.locator("#service").inputValue();
     checks.interaction = {
       stageOn: await page.evaluate(() => document.querySelector("[data-work]").classList.contains("stage-on")),

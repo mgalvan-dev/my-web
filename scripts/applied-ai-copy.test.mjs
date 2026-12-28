@@ -95,6 +95,5 @@ test("the page reuses the shared footer, the existing ai contact id and links to
   assert.match(component, /getRoute\("custom-software", lang\)/);
   assert.match(component, /getRoute\("partnership", lang\)/);
   const studio = await read("src/components/studio/studio.astro");
-  assert.match(studio, /const aiHref = getRoute\("applied-ai", lang\)\.path;/);
-  assert.match(studio, /id === "ai" && <a class="lnk lnk--out" href=\{aiHref\}>/);
+  assert.doesNotMatch(studio, /getRoute\("applied-ai"|href=.*applied-ai/);
 });

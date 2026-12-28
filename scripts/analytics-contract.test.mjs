@@ -165,13 +165,12 @@ test("every instrumented element uses an approved click event", async () => {
   }
 });
 
-test("the rendered studio calls to action declare their placement", async () => {
+test("the rendered home calls to action declare their placement", async () => {
   const expectations = [
     [
       "src/components/studio/studio.astro",
-      ["contact_cta_click", "hero"],
+      ["product_click", "hero"],
       ["contact_cta_click", "nav"],
-      ["service_cta_click", "service_card"],
       ["external_contact_click", "footer"],
     ],
     [
@@ -192,8 +191,8 @@ test("the rendered studio calls to action declare their placement", async () => 
       );
     }
   }
-  const services = await read("src/components/studio/studio.astro");
-  assert.match(services, /data-analytics-service-id=\{id\}/);
+  const home = await read("src/components/studio/studio.astro");
+  assert.doesNotMatch(home, /data-analytics-event="service_cta_click"/);
 });
 
 test("one shared listener tracks clicks and confirmed contact results", async () => {

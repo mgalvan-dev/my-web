@@ -36,6 +36,10 @@ export const SERVICE_LABELS = Object.freeze({
   ai: Object.freeze({ es: "Inteligencia artificial aplicada", en: "Applied artificial intelligence" }),
   maintenance: Object.freeze({ es: "Mantenimiento y evolución", en: "Maintenance and evolution" }),
   partnership: Object.freeze({ es: "Colaboraciones tecnológicas", en: "Development partnerships" }),
+  networking: Object.freeze({ es: "Conversación profesional", en: "Professional conversation" }),
+  opportunity: Object.freeze({ es: "Oportunidad profesional", en: "Professional opportunity" }),
+  collaboration: Object.freeze({ es: "Propuesta de colaboración", en: "Collaboration proposal" }),
+  product_feedback: Object.freeze({ es: "Comentarios sobre un producto", en: "Product feedback" }),
   unsure: Object.freeze({ es: "Otro / todavía no lo sé", en: "Something else / not sure yet" }),
 });
 
@@ -44,7 +48,7 @@ const EMAIL_LABELS = Object.freeze({
     name: "Nombre",
     email: "Correo electrónico",
     company: "Empresa",
-    service: "Servicio de interés",
+    service: "Motivo de contacto",
     message: "Mensaje",
     subject: "Nueva consulta desde mgalvan.dev",
     subjectWithService: "Nueva consulta",
@@ -53,7 +57,7 @@ const EMAIL_LABELS = Object.freeze({
     name: "Name",
     email: "Email",
     company: "Company",
-    service: "Service of interest",
+    service: "Reason for reaching out",
     message: "Message",
     subject: "New inquiry from mgalvan.dev",
     subjectWithService: "New inquiry",

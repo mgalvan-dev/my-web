@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { SERVICE_LABELS, VALIDATION_MESSAGES } from "../src/actions/contact-input.mjs";
-import { CONTACT_SERVICE_IDS, SERVICE_IDS } from "../src/data/service-ids.mjs";
+import { CONTACT_SERVICE_IDS, CONTACT_TOPIC_IDS, SERVICE_IDS } from "../src/data/service-ids.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"));
 const [english, spanish] = await Promise.all([
@@ -82,5 +82,7 @@ test("the service id type declarations match the runtime lists", async () => {
     return [...tuple.matchAll(/"([^"]+)"/g)].map(([, id]) => id);
   };
   assert.deepEqual(declared("SERVICE_IDS"), [...SERVICE_IDS]);
-  assert.deepEqual(declared("CONTACT_SERVICE_IDS"), [...CONTACT_SERVICE_IDS]);
+  assert.deepEqual(declared("CONTACT_TOPIC_IDS"), [...CONTACT_TOPIC_IDS]);
+  assert.deepEqual(CONTACT_SERVICE_IDS, [...SERVICE_IDS, ...CONTACT_TOPIC_IDS]);
+  assert.match(declarations, /CONTACT_SERVICE_IDS: readonly \[\.\.\.typeof SERVICE_IDS, \.\.\.typeof CONTACT_TOPIC_IDS\]/);
 });

@@ -40,20 +40,18 @@ test("every commercial page has a bounded title and description that carry the b
   }
 });
 
-test("the homes state the studio and remote international scope without stuffing", () => {
+test("the homes describe Marco, technical writing, and products without commercial claims", () => {
   const { en, es } = dictionaries;
-  assert.match(es.metadata.title, /estudio de software/i);
-  assert.match(es.metadata.description, /Argentina.*remoto.*Latinoamérica/);
-  assert.match(es.metadata.description, /software a medida/i);
-  assert.match(en.metadata.title, /software studio/i);
-  assert.match(en.metadata.description, /Argentina.*remotely worldwide/);
+  assert.match(es.metadata.title, /Marco Galván — Ingeniería de software y producto/);
+  assert.match(en.metadata.title, /Marco Galván — Software Engineer & Product Builder/);
+  assert.match(es.metadata.description, /notas técnicas.*productos propios.*Marfen/);
+  assert.match(en.metadata.description, /technical notes.*products I build.*Marfen/);
   for (const { metadata } of [en, es]) {
-    assert.doesNotMatch(metadata.description, /mejor|best|n[úu]mero 1|#1|garant|guarantee|barat|cheap/i);
-    assert.ok(((metadata.description.match(/Argentina/g) ?? []).length) <= 1);
+    assert.doesNotMatch(metadata.description, /mejor|best|n[úu]mero 1|#1|garant|guarantee|barat|cheap|studio|estudio de software/i);
   }
 });
 
-test("the page graph describes the organization, the page and the case breadcrumb", () => {
+test("the page graph describes the person, the page and the case breadcrumb", () => {
   for (const snippet of [
     '"@type": "WebPage"',
     '"@type": "BreadcrumbList"',
@@ -78,21 +76,20 @@ test("Open Graph and Twitter share the approved institutional and localized case
     enCase: await read("src/pages/work/marfen/index.astro"),
     esCase: await read("src/pages/es/trabajos/marfen/index.astro"),
   };
-  assert.match(layout, /ogImage = SITE_URL \+ "\/social\/og-software-studio-v2\.png"/);
-  assert.match(layout, /new URL\("\/social\/og-software-studio-v2\.png", SITE_URL\)\.href/);
+  assert.match(layout, /ogImage = page === "home" \? "\/social\/og-marco-galvan-v1\.png" : "\/social\/og-software-studio-v2\.png"/);
   assert.match(pages.enCase, /ogImage="\/social\/og-marfen-en-v1\.png"/);
   assert.match(pages.esCase, /ogImage="\/social\/og-marfen-es-v1\.png"/);
   assert.match(layout, /<meta name="twitter:card" content="summary_large_image"/);
   assert.match(layout, /<meta name="twitter:image" content=\{ogImageURL\}/);
   assert.match(layout, /<meta property="og:image" content=\{ogImageURL\}/);
   assert.match(layout, /primaryImageOfPage: \{ "@type": "ImageObject", url: ogImageURL \}/);
-  assert.match(layout, /image: new URL\("\/social\/og-software-studio-v2\.png", SITE_URL\)\.href/);
   assert.match(pages.enHome, /dictionaries\/en\.json/);
   assert.match(pages.esHome, /dictionaries\/es\.json/);
-  assert.match(dictionaries.en.metadata.ogImageAlt, /Software Studio/);
-  assert.match(dictionaries.es.metadata.ogImageAlt, /Estudio de software/);
+  assert.match(dictionaries.en.metadata.ogImageAlt, /Marco Galván.*concentric arches/);
+  assert.match(dictionaries.es.metadata.ogImageAlt, /Marco Galván.*arcos concéntricos/);
   for (const file of [
     "public/social/og-software-studio-v2.png",
+    "public/social/og-marco-galvan-v1.png",
     "public/social/og-marfen-es-v1.png",
     "public/social/og-marfen-en-v1.png",
   ]) {
@@ -136,11 +133,11 @@ test("duplicate index.html URLs redirect permanently to their canonical form", a
   assert.ok(redirects.some(({ source, destination, permanent }) => source === "/:path*/index.html" && destination === "/:path*/" && permanent));
 });
 
-test("internal links connect the home, the case study and the services in both languages", () => {
+test("internal links connect the home, writing notes and the localized Marfen case", () => {
   assert.match(studio, /href=\{caseHref\} data-analytics-event="product_click" data-analytics-placement="case_study"/);
-  assert.match(studio, /Ver caso de estudio de Marfen/);
-  assert.match(studio, /View the Marfen case study/);
-  assert.match(studioCase, /<a href=\{`\$\{home\}#services`\}>\{labels\.services\}<\/a>/);
+  assert.match(dictionaries.es.home.marfen.caseLabel, /Ver caso de estudio de Marfen/);
+  assert.match(dictionaries.en.home.marfen.caseLabel, /View the Marfen case study/);
+  assert.match(studio, /id="articles"[\s\S]*href=\{caseHref\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
 });

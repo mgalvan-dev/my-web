@@ -1,4 +1,5 @@
 export const SITE_URL = "https://mgalvan.dev";
+export const PERSONAL_ROLE = "Software Engineer & Product Builder";
 
 export const CV_PATHS = {
   en: "/Marco-Galvan-CV-EN.pdf",

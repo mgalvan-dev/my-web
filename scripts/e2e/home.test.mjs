@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 import { after, before, describe, test } from "node:test";
 import { chromium } from "playwright";
 
-import { CASE_PATHS, HOME_ROUTES, PUBLIC_ROUTES, PARTNERSHIP_ROUTES, SERVICE_IDS, SERVICE_ROUTES } from "../fixtures/studio-contract.mjs";
+import { CASE_PATHS, HOME_ROUTES, PUBLIC_ROUTES, PARTNERSHIP_ROUTES, SERVICE_ROUTES } from "../fixtures/studio-contract.mjs";
+import { CONTACT_TOPIC_IDS, SERVICE_IDS } from "../../src/data/service-ids.mjs";
 import { startDevServer } from "./server.mjs";
 
 const dictionaries = {
@@ -222,8 +223,8 @@ describe("navigation", () => {
       await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "web" && url.hash === "#contact");
       assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
       assert.equal(await page.locator("#service").inputValue(), "web");
-      await page.locator("#service").selectOption("software");
-      assert.equal(await page.locator("#service").inputValue(), "software");
+      await page.locator("#service").selectOption("collaboration");
+      assert.equal(await page.locator("#service").inputValue(), "collaboration");
       const success = await captureSuccessResponse();
       await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
       await fillLead(page);
@@ -289,8 +290,8 @@ describe("navigation", () => {
       await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "automation" && url.hash === "#contact");
       assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
       assert.equal(await page.locator("#service").inputValue(), "automation");
-      await page.locator("#service").selectOption("web");
-      assert.equal(await page.locator("#service").inputValue(), "web");
+      await page.locator("#service").selectOption("opportunity");
+      assert.equal(await page.locator("#service").inputValue(), "opportunity");
       const success = await captureSuccessResponse();
       await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
       await fillLead(page);
@@ -479,8 +480,9 @@ describe("navigation", () => {
       }
     }
   });
-  test("both homes describe the custom software service with web and mobile applications without a fifth service", async () => {
-    for (const [home, text] of [["/", "Management systems, digital platforms, internal tools, and web and mobile applications tailored to your business."], ["/es/", "Sistemas de gestión, plataformas digitales, herramientas internas y aplicaciones web y móviles a la medida de tu negocio."]]) {
+  test("both homes retain four engineering topics whose descriptions fit the panels", async () => {
+    for (const { path: home, lang } of HOME_ROUTES) {
+      const text = dictionaries[lang].home.engineering.items.software.text;
       for (const width of [320, 768, 1024, 1440]) {
         const { page, context } = await openPage(home, { width });
         assert.equal(await page.locator(".svc__row").count(), 4);
@@ -517,8 +519,8 @@ describe("navigation", () => {
       assert.deepEqual([...new URL(page.url()).searchParams.keys()], ["service"]);
       assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
       assert.equal(await page.locator("#service").inputValue(), "partnership");
-      await page.locator("#service").selectOption("software");
-      assert.equal(await page.locator("#service").inputValue(), "software");
+      await page.locator("#service").selectOption("collaboration");
+      assert.equal(await page.locator("#service").inputValue(), "collaboration");
       await page.locator("#service").selectOption("partnership");
       const success = await captureSuccessResponse();
       await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
@@ -533,16 +535,21 @@ describe("navigation", () => {
       await noJs.context.close();
     }
   });
-  test("both homes link to the partnership page from the services chapter", async () => {
+  test("both homes keep technical notes discoverable and avoid promoting partnerships", async () => {
     for (const [home, target] of [["/", "/partnerships/"], ["/es/", "/es/colaboraciones/"]]) {
       const { page, context } = await openPage(home);
-      assert.equal(await page.locator(`.svc__partners a[href="${target}"]`).count(), 1);
-      await page.locator(`.svc__partners a[href="${target}"]`).click();
-      await page.waitForURL((url) => url.pathname === target);
-      assert.equal(await page.locator("h1").count(), 1);
+      assert.equal(await page.locator(`a[href="${target}"]`).count(), 0);
+      await page.locator('header a[href="#articles"]').click();
+      await page.locator("#articles summary").first().click();
+      assert.equal(await page.locator("#articles details[open] p").first().isVisible(), true);
       await context.close();
+      const landing = await openPage(target);
+      assert.equal(landing.response.status(), 200);
+      assert.equal(await landing.page.locator("h1").count(), 1);
+      await landing.context.close();
     }
   });
+
   test("partnership illustrations retain complete static content without JavaScript or motion", async () => {
     for (const path of ["/es/colaboraciones/", "/partnerships/"]) {
       for (const width of [375, 1280]) {
@@ -691,8 +698,8 @@ describe("navigation", () => {
       assert.deepEqual([...new URL(page.url()).searchParams.keys()], ["service"]);
       assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
       assert.equal(await page.locator("#service").inputValue(), "ai");
-      await page.locator("#service").selectOption("software");
-      assert.equal(await page.locator("#service").inputValue(), "software");
+      await page.locator("#service").selectOption("collaboration");
+      assert.equal(await page.locator("#service").inputValue(), "collaboration");
       await page.locator("#service").selectOption("ai");
       const success = await captureSuccessResponse();
       await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
@@ -852,17 +859,23 @@ describe("navigation", () => {
       }
     }
   });
-  test("the home service card links to the applied AI page and the services stay reachable", async () => {
+  test("applied AI is a topic on the home and its existing landing retains related links", async () => {
     for (const [home, target] of [["/", "/services/applied-ai/"], ["/es/", "/es/servicios/inteligencia-artificial-aplicada/"]]) {
       const { page, context } = await openPage(home);
-      assert.equal(await page.locator(`#svc-panel-ai a[href="${target}"]`).count(), 1);
-      await page.locator(`#svc-panel-ai a[href="${target}"]`).evaluate((link) => link.click());
-      await page.waitForURL((url) => url.pathname === target);
-      assert.equal(await page.locator("h1").count(), 1);
-      for (const selector of [".ai-challenge a.lnk", ".ai-links a"]) assert.ok((await page.locator(selector).count()) >= 1, selector);
+      await page.locator('[aria-controls="svc-panel-ai"]').click();
+      assert.equal(await page.locator("#svc-panel-ai p").isVisible(), true);
+      assert.equal(await page.locator(`a[href="${target}"]`).count(), 0);
       await context.close();
+      const landing = await openPage(target);
+      assert.equal(landing.response.status(), 200);
+      assert.equal(await landing.page.locator("h1").count(), 1);
+      for (const selector of [".ai-challenge a.lnk", ".ai-links a"]) {
+        assert.ok((await landing.page.locator(selector).count()) >= 1, selector);
+      }
+      await landing.context.close();
     }
   });
+
   test("custom software pages link to localized contact with an editable service", async () => {
     for (const route of [
       { path: "/services/custom-software-development/", home: "/", lang: "en" },
@@ -873,8 +886,8 @@ describe("navigation", () => {
       await page.waitForURL((url) => url.pathname === route.home && url.searchParams.get("service") === "software" && url.hash === "#contact");
       assert.equal(await page.locator("html").getAttribute("lang"), route.lang);
       assert.equal(await page.locator("#service").inputValue(), "software");
-      await page.locator("#service").selectOption("web");
-      assert.equal(await page.locator("#service").inputValue(), "web");
+      await page.locator("#service").selectOption("opportunity");
+      assert.equal(await page.locator("#service").inputValue(), "opportunity");
       const success = await captureSuccessResponse();
       await page.route("**/_actions/contact/**", (request) => request.fulfill(success));
       await fillLead(page);
@@ -920,10 +933,10 @@ describe("navigation", () => {
     }
   });
 
-  test("home navigation reaches work, services, studio and contact in both locales", async () => {
+  test("home navigation reaches products, writing, biography and contact in both locales", async () => {
     for (const route of HOME_ROUTES) {
       const { page, context } = await openPage(route.path);
-      for (const id of ["projects", "services", "about", "contact"]) {
+      for (const id of ["projects", "articles", "about", "contact"]) {
         await page.locator(`header nav a[href="#${id}"]`).click();
         assert.equal(new URL(page.url()).hash, `#${id}`, `${route.lang} ${id}`);
         assert.equal(await page.locator(`#${id}`).count(), 1, `${route.lang} ${id}`);
@@ -941,9 +954,9 @@ describe("navigation", () => {
     await en.context.close();
 
     const es = await openPage("/es/");
-    await es.page.locator('footer nav a[href="#services"]').click();
+    await es.page.locator('footer nav a[href="#articles"]').click();
     await es.page.locator("footer a[data-language-switch]").click();
-    await es.page.waitForURL(/\/#services$/);
+    await es.page.waitForURL(/\/#articles$/);
     await es.context.close();
 
     const caseEn = await openPage(CASE_PATHS.en);
@@ -1006,18 +1019,21 @@ describe("contact form", () => {
     }
   });
 
-  test("every service call to action preselects its service and later user changes persist", async () => {
+  test("the form lists professional topics and accepts an explicit legacy service request", async () => {
     for (const route of HOME_ROUTES) {
       const { page, context, actionRequests } = await openPage(route.path);
+      const optionValues = () => page.locator("#service option").evaluateAll((options) => options.map(({ value }) => value));
+      assert.deepEqual(await optionValues(), ["", ...CONTACT_TOPIC_IDS], route.lang);
       for (const id of SERVICE_IDS) {
-        await page.locator(`.svc__btn[aria-controls="svc-panel-${id}"]`).click();
-        assert.equal(await page.locator(`.svc__btn[aria-controls="svc-panel-${id}"]`).getAttribute("aria-expanded"), "true", `${route.lang} ${id} panel`);
-        await page.locator(`a[data-service="${id}"]`).click();
-        assert.equal(new URL(page.url()).hash, "#contact", `${route.lang} ${id}`);
+        await page.goto(`${server.baseUrl}${route.path}?service=${id}#contact`, { waitUntil: "networkidle" });
         assert.equal(await page.locator("#service").inputValue(), id, `${route.lang} ${id}`);
+        assert.deepEqual(await optionValues(), ["", ...CONTACT_TOPIC_IDS, id]);
+        await page.selectOption("#service", "collaboration");
+        assert.equal(await page.locator("#service").inputValue(), "collaboration");
       }
+      await page.goto(`${server.baseUrl}${route.path}?service=unknown#contact`, { waitUntil: "networkidle" });
+      assert.deepEqual(await optionValues(), ["", ...CONTACT_TOPIC_IDS]);
       await page.selectOption("#service", "unsure");
-      assert.equal(await page.locator("#service").inputValue(), "unsure", route.lang);
       await page.selectOption("#service", "");
       assert.equal(await page.locator("#service").inputValue(), "", route.lang);
       assert.equal(actionRequests.length, 0, route.lang);
@@ -1030,7 +1046,7 @@ describe("contact form", () => {
     await page.route("**/_actions/contact/**", (route) => route.abort());
     const messages = dictionaries.es.contact.form;
     await fillLead(page);
-    await page.selectOption("#service", "web");
+    await page.selectOption("#service", "networking");
     const submissionId = await page.locator("[data-submission-id]").inputValue();
     await page.getByRole("button", { name: messages.submitLabel }).click();
     const error = page.locator("[data-form-error]");
@@ -1061,7 +1077,7 @@ describe("contact form", () => {
     );
     const messages = dictionaries.es.contact.form;
     await fillLead(page);
-    await page.selectOption("#service", "ai");
+    await page.selectOption("#service", "collaboration");
     const submissionId = await page.locator("[data-submission-id]").inputValue();
     await page.getByRole("button", { name: messages.submitLabel }).click();
     await waitForState(page, "success");
@@ -1078,7 +1094,7 @@ describe("contact form", () => {
 
     const events = await analyticsEvents(page);
     assert.deepEqual(events.filter(({ name }) => name.startsWith("contact_submit")), [
-      { name: "contact_submit_success", data: { locale: "es", service_id: "ai" } },
+      { name: "contact_submit_success", data: { locale: "es", service_id: "collaboration" } },
     ]);
     await context.close();
   });
@@ -1137,11 +1153,10 @@ describe("contact form", () => {
 });
 
 describe("analytics", () => {
-  test("the institutional calls to action send approved events without form content", async () => {
+  test("the personal home calls to action send approved events without form content", async () => {
     const { page, context } = await openPage("/es/");
     await page.locator('header nav a[href="#contact"]').click();
-    await page.locator('#main a[href="#contact"]').first().click();
-    await page.locator('a[data-service="web"]').click();
+    await page.locator('.hero a[href="#projects"]').click();
     await page.locator("#contact").getByRole("link", { name: dictionaries.es.contact.emailLabel }).click();
     await page.locator("#contact").getByRole("link", { name: dictionaries.es.contact.whatsappLabel }).click();
     await page.locator('footer a[href^="mailto:"]').click();
@@ -1151,8 +1166,7 @@ describe("analytics", () => {
       events.map(({ name, data }) => [name, data]),
       [
         ["contact_cta_click", { locale: "es", placement: "nav" }],
-        ["contact_cta_click", { locale: "es", placement: "hero" }],
-        ["service_cta_click", { locale: "es", placement: "service_card", service_id: "web" }],
+        ["product_click", { locale: "es", placement: "hero" }],
         ["external_contact_click", { locale: "es", placement: "contact", channel: "email" }],
         ["external_contact_click", { locale: "es", placement: "contact", channel: "whatsapp" }],
         ["external_contact_click", { locale: "es", placement: "footer", channel: "email" }],
@@ -1165,9 +1179,9 @@ describe("analytics", () => {
 
   test("the English home reports the English locale", async () => {
     const { page, context } = await openPage("/");
-    await page.locator('#main a[href="#contact"]').first().click();
+    await page.locator('.hero a[href="#projects"]').click();
     assert.deepEqual(await analyticsEvents(page), [
-      { name: "contact_cta_click", data: { locale: "en", placement: "hero" } },
+      { name: "product_click", data: { locale: "en", placement: "hero" } },
     ]);
     await context.close();
   });

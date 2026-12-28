@@ -63,8 +63,8 @@ test("company is optional and limited to 120 characters", () => {
   assert.ok(issueFor(parse({ company: "c".repeat(121) }), "company"));
 });
 
-test("service accepts the six catalog ids and unsure, and rejects anything else", () => {
-  for (const service of ["web", "automation", "software", "ai", "maintenance", "partnership", "unsure"]) {
+test("contact accepts professional topics and historical service ids, and rejects unknown values", () => {
+  for (const service of ["web", "automation", "software", "ai", "maintenance", "partnership", "networking", "opportunity", "collaboration", "product_feedback", "unsure"]) {
     assert.equal(parse({ service }).data?.service, service);
   }
   for (const service of ["custom-software", "website", "automation-ai", "pricing"]) {
@@ -136,14 +136,14 @@ test("the email escapes HTML and lists only the fields that were provided", () =
   assert.match(email.html, /<strong>Name<\/strong><br>Ada &lt;Lovelace&gt;/);
   assert.match(email.html, /<strong>Email<\/strong><br>ada\+co@example\.com/);
   assert.match(email.html, /<strong>Company<\/strong><br>Acme &amp; Co/);
-  assert.match(email.html, /<strong>Service of interest<\/strong><br>Automation and integrations/);
+  assert.match(email.html, /<strong>Reason for reaching out<\/strong><br>Automation and integrations/);
   assert.match(email.html, /&lt;script&gt;alert\(&#39;x&#39;\)&lt;\/script&gt;/);
   assert.doesNotMatch(email.html, /<script>/);
   assert.match(email.text, /Company: Acme & Co/);
 
   const minimal = buildContactEmail(contact());
   assert.equal(minimal.subject, "Nueva consulta desde mgalvan.dev");
-  assert.doesNotMatch(minimal.html, /Empresa|Servicio de interés/);
+  assert.doesNotMatch(minimal.html, /Empresa|Motivo de contacto/);
   assert.match(minimal.html, /<strong>Correo electrónico<\/strong>/);
   assert.match(minimal.text, /Mensaje: Necesito automatizar la carga de pedidos\./);
 });

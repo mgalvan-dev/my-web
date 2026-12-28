@@ -13,7 +13,7 @@ const config = {
     alternates: getAlternates(getRoute("home", "en")),
     canonicalPath: getRoute("home", "en").path,
     role: dictionary.footer.role,
-    knowsAbout: dictionary.services.items.map(({ title }) => title),
+    knowsAbout: Object.values(dictionary.home.engineering.items).map(({ title }) => title),
     page: "home" as const,
 };
 ---

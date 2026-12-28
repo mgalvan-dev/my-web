@@ -132,7 +132,7 @@ test("the form exposes the approved fields with labels, limits and requiredness"
   assert.match(formControl(source, "message"), /<textarea/);
   assert.match(formControl(source, "service"), /<select/);
   assert.match(source, /<option value="">\{form\.serviceEmptyOption\}<\/option>/);
-  assert.match(source, /\{ value: "unsure", label: form\.unsureOption \}/);
+  assert.match(source, /<select[^>]*id="service"[^>]*>[\s\S]*?CONTACT_TOPIC_IDS\.map[\s\S]*?<\/select>/);
   for (const forbidden of ["budget", "phone", "telefono", "cuit", "projectType"]) {
     assert.doesNotMatch(source, new RegExp(`name="${forbidden}"`), forbidden);
   }
@@ -193,10 +193,13 @@ test("submissions go through the Action and only succeed after the server confir
   assert.doesNotMatch(source, /(?:window\.)?location(?:\.href)?\s*=|location\.(?:assign|replace)\(|navigate\(|\btrack\s*\(/);
 });
 
-test("service calls to action preselect the matching option", async () => {
+test("legacy contact links can select only an allowed matching option", async () => {
   const source = await read("src/components/contact-cta/contact-cta.astro");
   assert.match(source, /closest<HTMLElement>\("\[data-service\]"\)\?\.dataset\.service/);
-  assert.match(source, /select\.value = serviceId/);
+  assert.match(source, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
+  assert.match(source, /<template data-legacy-contact-topics>/);
+  assert.match(source, /if \(!option\) return;/);
+  assert.match(source, /serviceSelect\.value = id/);
 });
 
 test("WhatsApp uses the confirmed commercial number", async () => {

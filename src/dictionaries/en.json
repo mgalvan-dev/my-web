@@ -1,25 +1,26 @@
 {
   "metadata": {
-    "title": "Custom software studio for businesses | mgalvan.dev",
-    "description": "Software studio based in Argentina, working remotely worldwide. Web development, custom software, automation and integrations for businesses.",
-    "ogImageAlt": "mgalvan.dev — Software Studio, Puente mark and concentric arches"
+    "title": "Marco Galván — Software Engineer & Product Builder | mgalvan.dev",
+    "description": "I’m Marco Galván. I share my experience in software engineering and architecture, technical notes, and products I build, including Marfen.",
+    "ogImageAlt": "Marco Galván, Software Engineer & Product Builder, on a green background with concentric arches"
   },
   "navigation": {
     "services": "Services",
     "projects": "Work",
     "products": "Products",
-    "about": "Studio",
+    "about": "About me",
     "contact": "Contact",
     "languageLabel": "ES, switch to Spanish",
     "menuLabel": "Menu",
-    "skipLink": "Skip to content"
+    "skipLink": "Skip to content",
+    "articles": "Notes"
   },
   "hero": {
-    "eyebrow": "Software Studio · Argentina",
-    "title": "We build software that moves businesses forward.",
-    "description": "We design and develop digital products, web platforms, and technology solutions for businesses.",
-    "primaryCta": "Let's talk about your project",
-    "secondaryCta": "Explore our work",
+    "eyebrow": "Marco Galván",
+    "title": "I build software and digital products.",
+    "description": "I share what I learn from software engineering, architecture, and building my own products.",
+    "primaryCta": "Explore my products",
+    "secondaryCta": "Read my technical notes",
     "trust": "We start with the problem, assess the options and build within an agreed scope."
   },
   "outcomes": {
@@ -98,13 +99,13 @@
     "cta": "Discuss a project"
   },
   "projects": {
-    "title": "Our work.",
-    "intro": "Ideas shaped into digital products for specific needs.",
+    "title": "My products.",
+    "intro": "I build products that solve specific problems.",
     "featuredProduct": {
       "name": "Marfen",
       "context": "own-product",
       "status": "live",
-      "label": "View case study"
+      "label": "My own product · Live"
     },
     "labels": {
       "contexts": {
@@ -120,7 +121,7 @@
     "items": []
   },
   "products": {
-    "title": "Our work.",
+    "title": "My products.",
     "marfen": {
       "eyebrow": "Our product · Live",
       "title": "Marfen",
@@ -139,37 +140,37 @@
     }
   },
   "process": {
-    "title": "Understand first. Build with purpose.",
+    "title": "How I build.",
     "steps": [
       {
         "number": "01",
         "title": "Understand",
-        "description": "We learn about your context, processes and goals."
+        "description": "I identify the problem and the workflow the product needs to support."
       },
       {
         "number": "02",
-        "title": "Define",
-        "description": "We assess alternatives and agree on scope and deliverables."
+        "title": "Design",
+        "description": "I define boundaries and responsibilities before choosing tools."
       },
       {
         "number": "03",
-        "title": "Build",
-        "description": "We develop with agreed review points."
+        "title": "Verify",
+        "description": "I test business rules and critical workflows."
       },
       {
         "number": "04",
         "title": "Evolve",
-        "description": "We deliver and agree on the support you need."
+        "description": "I use what I learn to refine the design and reduce complexity."
       }
     ]
   },
   "about": {
-    "title": "Behind the studio",
+    "title": "Engineering with a product perspective.",
     "paragraphs": [
-      "mgalvan.dev is a studio led by Marco Galván.",
-      "His work brings together software engineering, architecture and product development to address business problems."
+      "I’m Marco Galván, a software developer at Dam Squad. My background spans web and mobile development, SaaS systems, and product engineering.",
+      "I also build Marfen, a product of my own. This site is where I share technical decisions and what I learn from building products."
     ],
-    "primaryCta": "Let's talk about your project",
+    "primaryCta": "Request my CV by email",
     "linkedinLabel": "View LinkedIn"
   },
   "faq": {
@@ -194,26 +195,26 @@
     ]
   },
   "contact": {
-    "title": "Let's build something together.",
-    "text": "Tell us about your business and your project. We’ll explore what kind of solution makes sense for you.",
+    "title": "Let’s talk.",
+    "text": "Get in touch to talk about engineering, share ideas, or discuss a specific professional opportunity or collaboration.",
     "emailLabel": "Send an email",
-    "whatsappLabel": "Message us on WhatsApp",
-    "whatsappMessage": "Hi, I'd like to talk about a project.",
+    "whatsappLabel": "Message me on WhatsApp",
+    "whatsappMessage": "Hi Marco, I’m reaching out from mgalvan.dev to start a professional conversation.",
     "form": {
       "nameLabel": "Name",
       "emailLabel": "Email",
       "companyLabel": "Company",
-      "serviceLabel": "Service of interest",
-      "messageLabel": "What do you need to solve?",
+      "serviceLabel": "Reason for reaching out",
+      "messageLabel": "What would you like to talk about?",
       "optionalSuffix": "(optional)",
-      "serviceEmptyOption": "Not specified",
+      "serviceEmptyOption": "Choose a reason",
       "unsureOption": "Something else / not sure yet",
-      "privacyNotice": "We use your information to respond to your inquiry. Your message is sent through Resend.",
-      "submitLabel": "Send inquiry",
-      "sendingLabel": "Sending inquiry…",
-      "successMessage": "We received your inquiry. Thank you for telling us about your project.",
+      "privacyNotice": "I use your details to reply. Your message is sent through Resend.",
+      "submitLabel": "Send message",
+      "sendingLabel": "Sending message…",
+      "successMessage": "I received your message. Thanks for getting in touch.",
       "errorMessage": "Your inquiry couldn't be sent. Please try again.",
-      "errorAlternative": "You can also email us at {email}.",
+      "errorAlternative": "You can also email me at {email}.",
       "validation": {
         "name": "Enter your name (2–100 characters).",
         "email": "Enter a valid email address.",
@@ -225,9 +226,84 @@
   },
   "footer": {
     "title": "mgalvan.dev",
-    "role": "Software Studio",
+    "role": "Software Engineer & Product Builder",
     "emailLabel": "Email",
     "copyright": "All rights reserved.",
     "navigationLabel": "Footer navigation"
+  },
+  "home": {
+    "navLabel": "Main navigation",
+    "connect": "Connect",
+    "marfen": {
+      "description": "My own product for sales, inventory, cash management, and reporting.",
+      "caseLabel": "View the Marfen case study",
+      "siteLabel": "Visit marfen.com.ar",
+      "synthetic": "Screenshots from a demonstration environment with synthetic data. Figures are not customer results.",
+      "lensLabel": "Detail · demonstration data",
+      "skipLabel": "Continue to engineering",
+      "stepsLabel": "Marfen screenshots",
+      "mobileAlt": "Marfen mobile interface",
+      "steps": [
+        {
+          "title": "Sales",
+          "text": "Build a sale and move on to payment.",
+          "alt": "Marfen point of sale"
+        },
+        {
+          "title": "Inventory",
+          "text": "Current stock and stock movements.",
+          "alt": "Marfen inventory"
+        },
+        {
+          "title": "Reports",
+          "text": "Sales, costs and results for the period.",
+          "alt": "Marfen reports"
+        }
+      ]
+    },
+    "engineering": {
+      "title": "Engineering focus.",
+      "intro": "Areas that run through my professional work and the products I build.",
+      "items": {
+        "web": {
+          "title": "Web and mobile",
+          "text": "I work on web and mobile interfaces and the workflows that connect them to the product."
+        },
+        "software": {
+          "title": "Software architecture",
+          "text": "I design APIs, data models, and component boundaries so business rules are easier to understand and test."
+        },
+        "automation": {
+          "title": "Automation and integrations",
+          "text": "I connect systems and design workflows with failures, retries, and traceability in mind."
+        },
+        "ai": {
+          "title": "Applied AI",
+          "text": "I explore AI assistants and integrations when the problem calls for them and I can evaluate the results."
+        }
+      },
+      "noteTitle": "Designing for change.",
+      "note": "I prefer a simple solution I can test and evolve. I add complexity when the problem calls for it.",
+      "approachLabel": "How I think",
+      "approachIntro": "I start with what the product needs to do and revisit decisions as evidence comes in."
+    },
+    "articles": {
+      "title": "Technical notes in progress.",
+      "items": [
+        {
+          "title": "Where business rules belong",
+          "text": "In Marfen, I put business rules in services. That lets me test the rules behind an operation separately from how the interface and persistence layer carry it out."
+        },
+        {
+          "title": "Organizations and branches in retail software",
+          "text": "In Marfen, the organization sets the data access boundary. The branch supplies the operating context. Keeping those concepts separate gives each operation a clear scope."
+        },
+        {
+          "title": "What a screenshot with synthetic data can show",
+          "text": "I use a demo environment to document Marfen. A screenshot can show an interface and explain a workflow. The numbers illustrate that workflow and do not measure business results."
+        }
+      ]
+    },
+    "cvSubject": "CV request · mgalvan.dev"
   }
 }

@@ -2,12 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-import {
-  FORBIDDEN_CLAIMS,
-  SERVICE_IDS,
-  studioCopy,
-  contactCopy,
-} from "./fixtures/studio-contract.mjs";
+import { FORBIDDEN_CLAIMS } from "./fixtures/studio-contract.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -22,164 +17,92 @@ const studio = await read("src/components/studio/studio.astro");
 const marfenCase = await read("src/data/marfen-case.ts");
 const locales = Object.keys(dictionaries);
 
-const assertIncludes = (source, value, label) => {
-  assert.ok(source.includes(value), `${label}: missing "${value}"`);
-};
-
-test("metadata presents mgalvan.dev as a software studio in both locales", () => {
-  const expected = {
-    en: /software studio/i,
-    es: /estudio de software/i,
-  };
+test("metadata identifies Marco and his work in both locales", () => {
   for (const locale of locales) {
     const { metadata } = dictionaries[locale];
-    assert.match(metadata.title, /\| mgalvan\.dev$/, `${locale} title`);
-    assert.match(metadata.title, expected[locale], `${locale} title descriptor`);
-    assert.ok(metadata.description.length >= 60, `${locale} description is too short`);
-    assert.ok(metadata.description.length <= 200, `${locale} description is too long`);
-    assert.doesNotMatch(metadata.title, /Marco Galván \|/i, locale);
-    assert.doesNotMatch(metadata.description, /independent software consulting|consultoría tecnológica/i, locale);
+    assert.match(metadata.title, /^Marco Galván .*\| mgalvan\.dev$/);
+    assert.match(metadata.description, /ingeniería|engineering/i);
+    assert.match(metadata.description, /Marfen/);
+    assert.doesNotMatch(metadata.title + metadata.description, /Software Studio|Estudio de software/i);
   }
 });
 
-test("home hero states the approved studio positioning and calls to action", () => {
-  for (const [locale, copy] of Object.entries(studioCopy)) {
-    for (const value of [
-      copy.eyebrow,
-      copy.title,
-      copy.description,
-      copy.primary,
-      copy.secondary,
-    ]) {
-      assertIncludes(studio, value, `${locale} hero`);
-    }
+test("the hero uses the approved first-person message and points to products and writing", () => {
+  const expectedTitles = { es: "Construyo software y productos digitales.", en: "I build software and digital products." };
+  for (const locale of locales) {
+    const { hero } = dictionaries[locale];
+    assert.equal(hero.eyebrow, "Marco Galván");
+    assert.equal(hero.title, expectedTitles[locale]);
+    assert.match(hero.description, /arquitectura|architecture/);
+    assert.match(hero.description, /productos propios|my own products/);
   }
-  assert.match(studio, /href="#contact"[^>]*data-analytics-placement="hero"/);
-  assert.match(studio, /href="#projects"[^>]*>\{t\.secondary\}/);
+  assert.match(studio, /href="#projects"[^>]*>\{hero\.primaryCta\}/);
+  assert.match(studio, /href="#articles"[^>]*>\{hero\.secondaryCta\}/);
 });
 
-test("work section keeps Marfen as the only own product in production", () => {
-  for (const [locale, copy] of Object.entries(studioCopy)) {
-    for (const value of [
-      copy.workTitle,
-      copy.workIntro,
-      copy.product,
-      copy.productDescription,
-      copy.case,
-      copy.visit,
-      copy.synthetic,
-    ]) {
-      assertIncludes(studio, value, `${locale} work`);
-    }
+test("Marfen is presented as Marco's own product with the original demo caveat", () => {
+  for (const [locale, dictionary] of Object.entries(dictionaries)) {
+    const { featuredProduct, items } = dictionary.projects;
+    assert.equal(featuredProduct.name, "Marfen");
+    assert.equal(featuredProduct.context, "own-product");
+    assert.equal(featuredProduct.status, "live");
+    assert.equal(items.length, 0, locale);
+    assert.match(dictionary.home.marfen.description, /own product|producto propio/i);
+    assert.match(dictionary.home.marfen.synthetic, /datos sintéticos|synthetic data/);
+    assert.match(dictionary.home.marfen.synthetic, /no son resultados de clientes|not customer results/);
+    assert.equal(dictionary.home.marfen.steps.length, 3);
   }
   assert.match(studio, /id="products"/);
   assert.match(studio, /getRoute\("marfen", lang\)/);
   assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
-  assert.doesNotMatch(studio, /Dam Squad|Helmcode|selectedWork/i);
 });
 
-test("the four service cards keep the approved order, copy and preselection hooks", () => {
-  assert.deepEqual(SERVICE_IDS, ["web", "software", "automation", "ai"]);
-  assert.match(studio, /const ids = \["web", "software", "automation", "ai"\]/);
-  for (const [locale, copy] of Object.entries(studioCopy)) {
-    for (const value of [
-      copy.serviceTitle,
-      copy.serviceIntro,
-      copy.consult,
-      copy.continuity,
-      copy.maintenance,
-      copy.aiPrinciple,
-      ...copy.serviceNames,
-      ...copy.serviceDescriptions,
-    ]) {
-      assertIncludes(studio, value, `${locale} services`);
+test("the engineering chapter covers four specialties without pitching services", () => {
+  for (const { home, process } of Object.values(dictionaries)) {
+    assert.deepEqual(Object.keys(home.engineering.items), ["web", "software", "automation", "ai"]);
+    assert.match(home.engineering.items.web.title, /mobile|móvil/i);
+    assert.equal(process.steps.length, 4);
+    assert.ok(Object.values(home.engineering.items).every(({ title, text }) => title && text));
+  }
+  assert.doesNotMatch(studio, /service_cta_click|Explore the service|Conocer el servicio/);
+});
+
+test("the biography separates current employment from Marfen and labels notes as in progress", () => {
+  for (const { about, home } of Object.values(dictionaries)) {
+    assert.match(about.paragraphs[0], /desarrollador de software en Dam Squad|software developer at Dam Squad/);
+    assert.match(about.paragraphs[1], /Marfen, (un producto propio|a product of my own)/);
+    assert.match(about.primaryCta, /CV/);
+    assert.match(home.articles.title, /en preparación|in progress/i);
+    assert.equal(home.articles.items.length, 3);
+    assert.ok(home.articles.items.every(({ title, text }) => title && text.includes("Marfen")));
+  }
+});
+
+test("contact copy supports professional conversations, accessible labels, and localized feedback", () => {
+  const topics = { es: "Motivo de contacto", en: "Reason for reaching out" };
+  for (const [locale, { contact }] of Object.entries(dictionaries)) {
+    assert.match(contact.text, /oportunidad profesional|professional opportunity/);
+    assert.match(contact.whatsappLabel, /WhatsApp/);
+    assert.match(contact.whatsappMessage, /Marco/);
+    assert.equal(contact.form.serviceLabel, topics[locale]);
+    for (const field of ["nameLabel", "emailLabel", "companyLabel", "messageLabel", "submitLabel", "successMessage", "errorMessage"]) {
+      assert.ok(contact.form[field].trim(), `${locale} ${field}`);
     }
-  }
-  for (const id of SERVICE_IDS) {
-    assert.match(
-      studio,
-      new RegExp(`data-service=\\{id\\}[\\s\\S]*?data-analytics-service-id=\\{id\\}`),
-      `service card ${id} must expose its preselection id`,
-    );
-  }
-  assert.match(studio, /href="#contact" data-service=\{id\}/);
-  for (const locale of locales) {
-    const { services } = dictionaries[locale];
-    assert.deepEqual(
-      services.items.map(({ id }) => id),
-      ["web", "automation", "software", "ai", "maintenance", "partnership"],
-      `${locale} contact catalog`,
-    );
-    assert.ok(services.items.every(({ cta }) => cta.trim().length > 0), `${locale} service CTA`);
+    assert.match(contact.form.errorAlternative, /\{email\}/);
+    assert.match(contact.form.privacyNotice, /Resend/);
+    assert.ok(Object.values(contact.form.validation).every((message) => message.trim()));
   }
 });
 
-test("the custom software card names mobile applications without adding a fifth service", () => {
-  const mobile = { es: /aplicaciones web y móviles/, en: /web and mobile applications/ };
-  for (const [locale, copy] of Object.entries(studioCopy)) {
-    assert.equal(copy.serviceNames.length, 4, `${locale} service names`);
-    assert.match(copy.serviceDescriptions[1], mobile[locale], `${locale} software description`);
-    const software = dictionaries[locale].services.items.find(({ id }) => id === "software");
-    assert.equal(software.description, copy.serviceDescriptions[1], `${locale} catalog description`);
-  }
-});
-
-test("approach, founder and FAQ keep the approved content and four useful objections", () => {
-  for (const [locale, copy] of Object.entries(studioCopy)) {
-    for (const value of [
-      copy.approachTitle,
-      copy.approachIntro,
-      copy.founderTitle,
-      ...copy.founderBody,
-      copy.faqTitle,
-      ...copy.steps.flat(),
-      ...copy.questions.flat(),
-      copy.rights,
-    ]) {
-      assertIncludes(studio, value, `${locale} studio content`);
-    }
-  }
-  assert.match(studio, /\{t\.questions\.map\(\(\[question, answer\]\)/);
-  assert.doesNotMatch(studio, /How much does a project cost|Cuánto cuesta un proyecto/i);
-});
-
-test("contact keeps the approved invitation, accessible labels and localized feedback", () => {
-  for (const [locale, expected] of Object.entries(contactCopy)) {
-    const { contact } = dictionaries[locale];
-    assert.equal(contact.title, expected.title, `${locale} title`);
-    assert.equal(contact.text, expected.text, `${locale} text`);
-    assert.equal(contact.emailLabel, expected.emailLabel, `${locale} email channel`);
-    assert.equal(contact.whatsappLabel, expected.whatsappLabel, `${locale} WhatsApp channel`);
-    assert.deepEqual(
-      {
-        name: contact.form.nameLabel,
-        email: contact.form.emailLabel,
-        company: contact.form.companyLabel,
-        service: contact.form.serviceLabel,
-        message: contact.form.messageLabel,
-      },
-      expected.labels,
-      `${locale} form labels`,
-    );
-    assert.equal(contact.form.submitLabel, expected.submit, `${locale} submit`);
-    assert.equal(contact.form.successMessage, expected.success, `${locale} success`);
-    assert.ok(contact.form.errorMessage.trim().length > 0, `${locale} error`);
-    assert.match(contact.form.errorAlternative, /\{email\}/, `${locale} error alternative`);
-    assert.ok(contact.form.privacyNotice.includes("Resend"), `${locale} privacy notice`);
-    for (const [field, message] of Object.entries(contact.form.validation)) {
-      assert.ok(message.trim().length > 0, `${locale} validation.${field}`);
-    }
-  }
-});
-
-test("published copy avoids prices, guarantees, invented proof and former employers", () => {
-  for (const source of [studio, marfenCase]) {
+test("public personal copy avoids client names, confidential details, and invented claims", () => {
+  for (const { metadata, hero, about, home, contact } of Object.values(dictionaries)) {
+    const visible = JSON.stringify({ metadata, hero, about, home, contact });
     for (const pattern of FORBIDDEN_CLAIMS) {
-      assert.doesNotMatch(source, pattern, String(pattern));
+      assert.doesNotMatch(visible, pattern, String(pattern));
+      assert.doesNotMatch(marfenCase, pattern, String(pattern));
     }
+    assert.doesNotMatch(visible, /Open to remote opportunities|Abierto a oportunidades remotas/);
   }
-  assert.doesNotMatch(studio, /React|Next\.js|TypeScript|n8n/);
-  assert.doesNotMatch(studio, /Open to remote opportunities|Abierto a oportunidades remotas/);
 });
 
 test("the Marfen case describes a live own product with synthetic demonstration data", () => {

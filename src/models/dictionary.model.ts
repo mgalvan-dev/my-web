@@ -110,6 +110,7 @@ export interface Dictionary {
     services: string;
     projects: string;
     products: string;
+    articles: string;
     about: string;
     contact: string;
     languageLabel: string;
@@ -176,5 +177,34 @@ export interface Dictionary {
     emailLabel: string;
     copyright: string;
     navigationLabel: string;
+  };
+  home: {
+    navLabel: string;
+    connect: string;
+    marfen: {
+      description: string;
+      caseLabel: string;
+      siteLabel: string;
+      synthetic: string;
+      lensLabel: string;
+      skipLabel: string;
+      stepsLabel: string;
+      mobileAlt: string;
+      steps: { title: string; text: string; alt: string }[];
+    };
+    engineering: {
+      title: string;
+      intro: string;
+      items: Record<"web" | "software" | "automation" | "ai", { title: string; text: string }>;
+      noteTitle: string;
+      note: string;
+      approachLabel: string;
+      approachIntro: string;
+    };
+    articles: {
+      title: string;
+      items: { title: string; text: string }[];
+    };
+    cvSubject: string;
   };
 }

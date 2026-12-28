@@ -1,23 +1,19 @@
 ---
-import { CONTACT_LIMITS } from "../../actions/contact-input.mjs";
+import { CONTACT_LIMITS, SERVICE_LABELS } from "../../actions/contact-input.mjs";
 import { CONTACT_EMAIL, CONTACT_EMAIL_ADDRESS, getWhatsAppUrl } from "../../consts";
-import type { ContactServiceId, Dictionary, Locale, ServiceItem } from "../../models/dictionary.model";
+import { CONTACT_TOPIC_IDS, SERVICE_IDS } from "../../data/service-ids.mjs";
+import type { Dictionary, Locale } from "../../models/dictionary.model";
 import styles from "./contact-cta.module.css";
 
 interface Props {
     dictionary: Dictionary["contact"];
-    services: ServiceItem[];
     lang: Locale;
 }
 
-const { dictionary, services, lang } = Astro.props;
+const { dictionary, lang } = Astro.props;
 const { form } = dictionary;
 const whatsappHref = getWhatsAppUrl(dictionary.whatsappMessage);
 const [alternativeBefore, alternativeAfter = ""] = form.errorAlternative.split("{email}");
-const serviceOptions: { value: ContactServiceId; label: string }[] = [
-    ...services.map(({ id, title }) => ({ value: id, label: title })),
-    { value: "unsure", label: form.unsureOption },
-];
 ---
 
 <section id="contact" class={styles.main_container} aria-labelledby="contact-title">
@@ -48,7 +44,7 @@ const serviceOptions: { value: ContactServiceId; label: string }[] = [
         </div>
 
         <noscript>
-            <p>{lang === "es" ? "El formulario necesita JavaScript. Usá el correo o WhatsApp de arriba para contactarnos." : "The form requires JavaScript. Please use the email or WhatsApp links above to contact us."}</p>
+            <p>{lang === "es" ? "El formulario necesita JavaScript. Podés escribirme por correo o WhatsApp." : "The form requires JavaScript. You can reach me by email or WhatsApp."}</p>
             <style is:inline>
                 #contact-form { display: none; }
             </style>
@@ -124,10 +120,13 @@ const serviceOptions: { value: ContactServiceId; label: string }[] = [
                         data-validation-message={form.validation.service}
                     >
                         <option value="">{form.serviceEmptyOption}</option>
-                        {serviceOptions.map((option) => (
-                            <option value={option.value}>{option.label}</option>
+                        {CONTACT_TOPIC_IDS.map((topic) => (
+                            <option value={topic}>{SERVICE_LABELS[topic][lang]}</option>
                         ))}
                     </select>
+                    <template data-legacy-contact-topics>
+                        {SERVICE_IDS.map((id) => <option value={id}>{SERVICE_LABELS[id][lang]}</option>)}
+                    </template>
                     <p id="service-error" class={styles.field_error} data-field-error="service"></p>
                 </div>
 
@@ -311,22 +310,23 @@ const serviceOptions: { value: ContactServiceId; label: string }[] = [
 
     if (form && submit) {
         renewSubmissionId(form);
-        const requestedService = new URLSearchParams(window.location.search).get("service");
         const serviceSelect = getControl(form, "service");
-        if (requestedService && serviceSelect instanceof HTMLSelectElement && [...serviceSelect.options].some((option) => option.value === requestedService)) {
-            serviceSelect.value = requestedService;
-        }
+        const selectTopic = (id: string | null | undefined) => {
+            if (!id || !(serviceSelect instanceof HTMLSelectElement)) return;
+            if (![...serviceSelect.options].some((option) => option.value === id)) {
+                const legacy = form.querySelector<HTMLTemplateElement>("[data-legacy-contact-topics]");
+                const option = [...(legacy?.content.querySelectorAll("option") ?? [])].find((option) => option.value === id);
+                if (!option) return;
+                serviceSelect.append(option.cloneNode(true));
+            }
+            serviceSelect.value = id;
+            clearFieldError(form, "service");
+        };
+        selectTopic(new URLSearchParams(window.location.search).get("service"));
 
         document.addEventListener("click", (event) => {
-            if (!(event.target instanceof Element)) return;
-
-            const serviceId = event.target.closest<HTMLElement>("[data-service]")?.dataset.service;
-            const select = getControl(form, "service");
-            if (!serviceId || !(select instanceof HTMLSelectElement)) return;
-
-            if ([...select.options].some((option) => option.value === serviceId)) {
-                select.value = serviceId;
-                clearFieldError(form, "service");
+            if (event.target instanceof Element) {
+                selectTopic(event.target.closest<HTMLElement>("[data-service]")?.dataset.service);
             }
         });
 

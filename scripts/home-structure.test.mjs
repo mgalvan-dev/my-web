@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-import { CASE_PATHS, SERVICE_IDS } from "./fixtures/studio-contract.mjs";
+import { CASE_PATHS } from "./fixtures/studio-contract.mjs";
 import { getRoute, getAlternates } from "../src/data/routes.mjs";
 
 const root = new URL("..", import.meta.url);
@@ -38,7 +38,7 @@ test("both homes render the shared Studio component inside the localized layout"
     assert.match(route, /canonicalPath:\s*getRoute\("home"/);
     assert.equal(getRoute("home", locale).path, locale === "en" ? "/" : "/es/");
     assert.equal(getAlternates(getRoute("home", locale)).length, 3);
-    assert.match(route, /knowsAbout:\s*dictionary\.services\.items\.map/);
+    assert.match(route, /knowsAbout:\s*Object\.values\(dictionary\.home\.engineering\.items\)/);
     assert.doesNotMatch(route, /<Header\b|<Hero\b|<ProblemSection\b|<Capabilities\b/);
     assert.doesNotMatch(route, /<Fit\b|<ProfessionalCase\b|<Journal\b/);
   }
@@ -47,7 +47,7 @@ test("both homes render the shared Studio component inside the localized layout"
 test("the home exposes the historical anchors plus the contact target", () => {
   assert.match(studio, /href="#main"/);
   assert.match(studio, /<main id="main">/);
-  for (const id of ["projects", "products", "services", "outcomes", "process", "about", "faq"]) {
+  for (const id of ["projects", "products", "services", "outcomes", "process", "about", "articles", "faq"]) {
     assert.match(studio, new RegExp(`id="${id}"`), id);
   }
   assert.match(contact, /<section id="contact"/);
@@ -56,7 +56,7 @@ test("the home exposes the historical anchors plus the contact target", () => {
   const about = studio.indexOf('id="about"');
   const contactCta = studio.indexOf("<ContactCta");
   assert.ok(projects > 0 && projects < services && services < about && about < contactCta);
-  assert.match(studio, /<h2 id="work-title" data-split><Split text=\{t\.workTitle\} \/><\/h2>/);
+  assert.match(studio, /<h2 id="work-title" data-split><Split text=\{projects\.title\} \/><\/h2>/);
 });
 
 test("only the hero renders an h1 and the case study keeps one top-level heading", async () => {
@@ -65,35 +65,34 @@ test("only the hero renders an h1 and the case study keeps one top-level heading
   for (const path of [...Object.values(homeRoutes), ...Object.values(caseRoutes)]) {
     assert.doesNotMatch(await read(path), /<h1\b/, path);
   }
-  assert.match(studio, /<h1 id="hero-title"><Split text=\{t\.title\} \/><\/h1>/);
+  assert.match(studio, /<h1 id="hero-title"><Split text=\{hero\.title\} \/><\/h1>/);
   assert.match(studioCase, /<h1 data-vt="title"[^>]*>\{content\.title\}/);
 });
 
-test("header and footer navigation keep the institutional order and language switch", () => {
-  assert.match(studio, /href="#projects">\{t\.work\}<\/a><a href="#services">\{t\.services\}<\/a><a href="#about">\{t\.studio\}<\/a>/);
+test("header and footer share personal section links and preserve language switching", () => {
+  assert.deepEqual([...studio.matchAll(/\{ href: "(#[^"]+)", label: navigation\.([^ ]+) \}/g)].map(([, href, label]) => [href, label]),
+    [["#projects", "products"], ["#articles", "articles"], ["#about", "about"]]);
+  assert.equal((studio.match(/navLinks\.map\(/g) ?? []).length, 2);
   assert.match(studio, /href="#contact"[^>]*data-analytics-placement="nav"/);
   assert.match(studio, /href=\{translation\.path\} hreflang=\{translation\.lang\} data-language-switch/);
   assert.match(studio, /document\.getElementById\(id\)/);
   assert.match(studio, /link\.hash = id/);
-  assert.match(studio, /<nav aria-label=\{d\.footer\.navigationLabel\}><ul><li><a href="#projects">\{t\.work\}<\/a><\/li><li><a href="#services">\{t\.services\}<\/a><\/li><li><a href="#about">\{t\.studio\}<\/a><\/li><li><a href="#contact">\{t\.contact\}<\/a><\/li>/);
 });
 
-test("the four service cards keep their ids, order and contextual inquiry", () => {
-  assert.deepEqual(SERVICE_IDS, ["web", "software", "automation", "ai"]);
-  assert.match(studio, /const ids = \["web", "software", "automation", "ai"\]/);
-  assert.match(studio, /ids\.map\(\(id, i\) =>/);
-  assert.match(studio, /href="#contact" data-service=\{id\}/);
-  assert.match(studio, /aria-label=\{`\$\{t\.consult\}: \$\{names\[i\]\}`\}/);
-  assert.match(studio, /data-analytics-event="service_cta_click" data-analytics-placement="service_card"/);
-  assert.match(studio, /\{t\.maintenance\}/);
-  assert.match(studio, /\{t\.aiPrinciple\}/);
+test("the engineering selector retains its animated graphics and accessible controls", () => {
+  assert.match(studio, /const graphics = \["web", "software", "automation", "ai"\]/);
+  assert.match(studio, /graphics\.map\(\(id, i\) =>/);
+  assert.match(studio, /<ServiceGraphics id=\{id\} \/>/);
+  assert.match(studio, /aria-expanded=.*aria-controls=\{\x60svc-panel-\$\{id\}\x60\}/);
+  assert.match(studio, /\{engineering\.note\}/);
+  assert.doesNotMatch(studio, /service_cta_click|href=\{\w+Href\}[^>]*Explore the service/);
 });
 
 test("Marfen links to the equivalent case page and its official product", () => {
   assert.match(studio, /const caseHref = getRoute\("marfen", lang\)\.path/);
   assert.match(studio, /href=\{caseHref\}/);
   assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
-  assert.match(studio, /href="#services">\{t\.skipToServices\}/);
+  assert.match(studio, /href="#services">\{marfen\.skipLabel\}/);
   assert.doesNotMatch(studio, /target="_blank"/);
   for (const base of ["/studio/marfen-pos", "/studio/marfen-inventory", "/studio/marfen-report"]) {
     assert.ok(studio.includes(`base: "${base}"`), base);
@@ -125,10 +124,11 @@ test("both case routes declare reciprocal asymmetric alternates and the shared c
   assert.match(studioCase, /aria-label=\{labels\.experience\}/);
 });
 
-test("CV routes stay available without links from the institutional journey", async () => {
+test("CV routes stay available and the home offers a private CV request", async () => {
   for (const source of [studio, studioCase]) {
     assert.doesNotMatch(source, /cvUrl|CV_PATHS|resumeLabel|\/cv\//);
   }
+  assert.match(studio, /href=\{cvMail\}>\{about\.primaryCta\}/);
   const consts = await read("src/consts.ts");
   assert.ok(consts.includes('en: "/Marco-Galvan-CV-EN.pdf"'));
   assert.ok(consts.includes('es: "/Marco-Galvan-CV-ES.pdf"'));
@@ -160,18 +160,17 @@ test("Astro stays static with the Vercel Action boundary, redirects and a bounde
   assert.doesNotMatch(studio, /actions\.contact|RESEND_API_KEY|RESEND_FROM_EMAIL/);
 });
 
-test("the layout declares the studio organization, site, founder and Marfen application", async () => {
+test("the layout links the site and Marfen to Marco without employer or studio entities", async () => {
   const layout = await read("src/layouts/Layout.astro");
-  for (const type of ["Organization", "WebSite", "Person", "SoftwareApplication"]) {
+  for (const type of ["WebSite", "Person", "SoftwareApplication"]) {
     assert.match(layout, new RegExp(`"@type": "${type}"`), type);
   }
   assert.match(layout, /name: "mgalvan\.dev"/);
-  assert.match(layout, /const organizationId = `\$\{SITE_URL\}\/#organization`/);
-  assert.match(layout, /publisher: \{ "@id": organizationId \}/);
-  assert.match(layout, /jobTitle: "Founder & Software Engineer"/);
-  assert.match(layout, /creator: \{ "@id": organizationId \}/);
+  assert.match(layout, /publisher: \{ "@id": personId \}/);
+  assert.match(layout, /jobTitle: PERSONAL_ROLE/);
+  assert.match(layout, /creator: \{ "@id": personId \}/);
   assert.match(layout, /sameAs: \[SOCIAL_LINKS\.linkedin, SOCIAL_LINKS\.github, SOCIAL_LINKS\.x\]/);
-  assert.doesNotMatch(layout, /ProfilePage|worksFor/);
+  assert.doesNotMatch(layout, /ProfilePage|worksFor|"@type": "Organization"/);
   assert.match(layout, /og:locale:alternate/);
   assert.match(layout, /<link rel="icon" type="image\/svg\+xml" href="\/studio\/bridge\.svg" \/>/);
 });
@@ -221,11 +220,11 @@ test("responsive navigation and layouts keep narrow fallbacks and touch targets"
   assert.match(arcos, /\.svc__btn \{[^}]*min-height: 96px/);
 });
 
-test("the founder copy matches the approved bilingual text", () => {
-  assert.ok(studio.includes("Soy Marco Galván, fundador de mgalvan.dev."));
-  assert.ok(studio.includes("Creo en entender bien los problemas, construir con criterio y desarrollar software pensado para evolucionar."));
-  assert.ok(studio.includes("I'm Marco Galván, founder of mgalvan.dev."));
-  assert.ok(studio.includes("I believe in understanding problems thoroughly, building with purpose, and developing software designed to evolve."));
+test("About and the technical notes remain in the existing section sequence", () => {
+  assert.match(studio, /about\.paragraphs\.map/);
+  assert.match(studio, /articles\.items\.map[^\n]*<details><summary>/);
+  assert.ok(studio.indexOf('id="about"') < studio.indexOf('id="articles"'));
+  assert.ok(studio.indexOf('id="articles"') < studio.indexOf('<ContactCta'));
 });
 
 test("staging is noindexed through the host header and the preview build, production stays indexable", async () => {
@@ -271,5 +270,5 @@ test("the home routes only depend on the studio composition and its shared conta
   }
   assert.match(studio, /import ContactCta from "\.\.\/contact-cta\/contact-cta\.astro"/);
   assert.doesNotMatch(studio, /import .*marfen-case/);
-  assert.match(studio, /<ContactCta dictionary=\{d\.contact\} services=\{d\.services\.items\} lang=\{lang\} \/>/);
+  assert.match(studio, /<ContactCta dictionary=\{d\.contact\} lang=\{lang\} \/>/);
 });

@@ -91,7 +91,7 @@ test("the routes are registered as one reciprocal indexable partnership identity
   ]);
 });
 
-test("the inventory has fourteen indexable commercial pages and two non-indexable CVs", () => {
+test("the inventory has fourteen indexable pages and two non-indexable CVs", () => {
   assert.equal(routes.filter((route) => route.published && route.indexable).length, 14);
   assert.deepEqual(routes.filter((route) => route.published && !route.indexable).map(({ id }) => id), ["cv", "cv"]);
 });
@@ -106,13 +106,10 @@ test("the page reuses the shared footer behaviour and the existing contact form"
   assert.match(layout, /import "\.\.\/scripts\/footer-reveal"/);
 });
 
-test("both homes expose a crawlable contextual link to the partnership page without a new navigation item", async () => {
+test("the home offers professional contact without promoting the partnerships landing", async () => {
   const studio = await read("src/components/studio/studio.astro");
-  assert.match(studio, /const partnershipHref = getRoute\("partnership", lang\)\.path;/);
-  assert.match(studio, /href=\{partnershipHref\}/);
-  assert.match(studio, /Conocé cómo colaboramos/);
-  assert.match(studio, /See how we partner/);
-  assert.match(studio, /<a href="#projects">\{t\.work\}<\/a><a href="#services">\{t\.services\}<\/a><a href="#about">\{t\.studio\}<\/a>/);
+  assert.doesNotMatch(studio, /getRoute\("partnership"|\/partnerships\/|\/colaboraciones\//);
+  assert.match(studio, /href="#contact"/);
 });
 
 test("vercel.json sends baseline security headers for every path and keeps the robots rules", async () => {

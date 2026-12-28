@@ -6,6 +6,7 @@ import { routes, getAlternates } from "../src/data/routes.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE_ORIGIN = "https://mgalvan.dev";
 const OG_IMAGES = {
+  personal: `${SITE_ORIGIN}/social/og-marco-galvan-v1.png`,
   institutional: `${SITE_ORIGIN}/social/og-software-studio-v2.png`,
   marfenEs: `${SITE_ORIGIN}/social/og-marfen-es-v1.png`,
   marfenEn: `${SITE_ORIGIN}/social/og-marfen-en-v1.png`,
@@ -16,11 +17,10 @@ const HOME_PAGES = {
   "/": {
     file: "index.html",
     lang: "en",
-    title: "Custom software studio for businesses | mgalvan.dev",
-    description:
-      "Software studio based in Argentina, working remotely worldwide. Web development, custom software, automation and integrations for businesses.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
+    title: "Marco Galván — Software Engineer & Product Builder | mgalvan.dev",
+    description: "I’m Marco Galván. I share my experience in software engineering and architecture, technical notes, and products I build, including Marfen.",
+    ogImage: OG_IMAGES.personal,
+    ogImageAlt: "Marco Galván, Software Engineer & Product Builder, on a green background with concentric arches",
     canonical: `${SITE_ORIGIN}/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -31,11 +31,10 @@ const HOME_PAGES = {
   "/es/": {
     file: "es/index.html",
     lang: "es",
-    title: "Estudio de software a medida para empresas | mgalvan.dev",
-    description:
-      "Estudio de software con base en Argentina y trabajo remoto para Latinoamérica y otros mercados. Desarrollo web, software a medida y automatización.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
+    title: "Marco Galván — Ingeniería de software y producto | mgalvan.dev",
+    description: "Soy Marco Galván. Comparto mi experiencia en ingeniería y arquitectura de software, notas técnicas y productos propios como Marfen.",
+    ogImage: OG_IMAGES.personal,
+    ogImageAlt: "Marco Galván, Software Engineer & Product Builder, sobre fondo verde con arcos concéntricos",
     canonical: `${SITE_ORIGIN}/es/`,
     alternates: {
       en: `${SITE_ORIGIN}/`,
@@ -433,32 +432,24 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
 
   const graph = Array.isArray(structuredData?.["@graph"]) ? structuredData["@graph"] : [];
   const findType = (type) => graph.find((node) => node?.["@type"] === type);
-  const organization = findType("Organization");
+  const personId = `${SITE_ORIGIN}/#person`;
+  const marfenId = "https://marfen.com.ar/#software";
   const website = findType("WebSite");
   const person = findType("Person");
   const application = findType("SoftwareApplication");
 
   check(structuredData?.["@type"] !== "ProfilePage", `${route}: JSON-LD must not be a ProfilePage`);
-  check(organization !== undefined, `${route}: JSON-LD Organization entity is missing`);
-  check(website !== undefined, `${route}: JSON-LD WebSite entity is missing`);
-  check(person !== undefined, `${route}: JSON-LD Person entity is missing`);
-  check(application !== undefined, `${route}: JSON-LD SoftwareApplication entity is missing`);
-  check(organization?.name === "mgalvan.dev", `${route}: Organization name is incorrect`);
+  check(!findType("Organization"), `${route}: an Organization must not represent the personal brand`);
+  check(website?.["@id"] === `${SITE_ORIGIN}/#website` && website.name === "mgalvan.dev", `${route}: WebSite identity is incorrect`);
   check(
-    organization?.image === OG_IMAGES.institutional,
-    `${route}: Organization image must use the institutional social image`,
+    person?.["@id"] === personId && person.name === "Marco Galván" && person.jobTitle === "Software Engineer & Product Builder",
+    `${route}: Person identity is incorrect`,
   );
+  check(person?.image === `${SITE_ORIGIN}/studio/founder-800.webp`, `${route}: Person portrait is incorrect`);
+  check(website?.publisher?.["@id"] === personId, `${route}: WebSite publisher must reference Marco`);
   check(
-    website?.publisher?.["@id"] === `${SITE_ORIGIN}/#organization`,
-    `${route}: WebSite publisher must reference the Organization`,
-  );
-  check(
-    person?.jobTitle === "Founder & Software Engineer",
-    `${route}: JSON-LD jobTitle must stay stable`,
-  );
-  check(
-    application?.creator?.["@id"] === `${SITE_ORIGIN}/#organization`,
-    `${route}: SoftwareApplication creator must reference the Organization`,
+    application?.["@id"] === marfenId && application?.name === "Marfen" && application?.creator?.["@id"] === personId,
+    `${route}: Marfen must identify Marco as creator`,
   );
   check(person?.worksFor === undefined, `${route}: JSON-LD must not declare an employer`);
 
@@ -474,10 +465,15 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
   );
   check(webPage?.isPartOf?.["@id"] === `${SITE_ORIGIN}/#website`, `${route}: WebPage must belong to the WebSite`);
   check(webPage?.name === page.title && webPage?.description === page.description, `${route}: WebPage name and description must mirror the metadata`);
-  check(organization?.address?.addressLocality === "Santiago del Estero" && organization?.address?.addressCountry === "AR", `${route}: Organization address is incorrect`);
-  check(organization?.areaServed?.name !== "Argentina", `${route}: Organization areaServed must not restrict the studio to Argentina`);
+  check(person?.address?.addressLocality === "Santiago del Estero" && person?.address?.addressCountry === "AR", `${route}: Person address is incorrect`);
+  check(!/Dam Squad/i.test(JSON.stringify(structuredData)), `${route}: employer relationship must not appear in the graph`);
+  if (Object.hasOwn(HOME_PAGES, route)) {
+    check(webPage?.about?.["@id"] === personId && webPage?.mainEntity?.["@id"] === personId, `${route}: home must be about Marco`);
+    check(webPage?.mentions?.["@id"] === marfenId, `${route}: home must link Marfen semantically`);
+  }
   check(application?.applicationCategory === "BusinessApplication", `${route}: SoftwareApplication category is missing`);
   if (isCase) {
+    check(webPage?.about?.["@id"] === marfenId && webPage?.author?.["@id"] === personId, `${route}: Marfen case subject or author is incorrect`);
     check(breadcrumb?.itemListElement?.length === 2, `${route}: BreadcrumbList must have two items`);
     check(breadcrumb?.itemListElement?.[1]?.item === page.canonical, `${route}: breadcrumb must end on the canonical URL`);
     check(webPage?.breadcrumb?.["@id"] === breadcrumb?.["@id"], `${route}: WebPage must reference its breadcrumb`);
@@ -505,6 +501,7 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
 async function verifySocialImage(staticRoot) {
   const images = [
     "social/og-software-studio-v2.png",
+    "social/og-marco-galvan-v1.png",
     "social/og-marfen-es-v1.png",
     "social/og-marfen-en-v1.png",
   ];
@@ -516,7 +513,7 @@ async function verifySocialImage(staticRoot) {
       check(false, `${relative(ROOT, staticRoot)}: unable to read ${imagePath} (${error.code ?? error.message})`);
     }
   }
-  check(images.length === 3, "exactly three versioned social images must be verified");
+  check(images.length === 4, "exactly four versioned social images must be verified");
 }
 
 export function inventoryFailures(pages, inventory) {

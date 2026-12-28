@@ -1,25 +1,26 @@
 {
   "metadata": {
-    "title": "Estudio de software a medida para empresas | mgalvan.dev",
-    "description": "Estudio de software con base en Argentina y trabajo remoto para Latinoamérica y otros mercados. Desarrollo web, software a medida y automatización.",
-    "ogImageAlt": "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos"
+    "title": "Marco Galván — Ingeniería de software y producto | mgalvan.dev",
+    "description": "Soy Marco Galván. Comparto mi experiencia en ingeniería y arquitectura de software, notas técnicas y productos propios como Marfen.",
+    "ogImageAlt": "Marco Galván, Software Engineer & Product Builder, sobre fondo verde con arcos concéntricos"
   },
   "navigation": {
     "services": "Servicios",
     "projects": "Trabajo",
     "products": "Productos",
-    "about": "Estudio",
+    "about": "Sobre mí",
     "contact": "Contacto",
     "languageLabel": "EN, cambiar a inglés",
     "menuLabel": "Menú",
-    "skipLink": "Saltar al contenido"
+    "skipLink": "Saltar al contenido",
+    "articles": "Notas"
   },
   "hero": {
-    "eyebrow": "Estudio de software · Argentina",
-    "title": "Construimos software para hacer crecer negocios.",
-    "description": "Diseñamos y desarrollamos productos digitales, plataformas web y soluciones tecnológicas para empresas.",
-    "primaryCta": "Hablemos de tu proyecto",
-    "secondaryCta": "Conocé nuestro trabajo",
+    "eyebrow": "Marco Galván",
+    "title": "Construyo software y productos digitales.",
+    "description": "Comparto mi experiencia en ingeniería, arquitectura de software y construcción de productos propios.",
+    "primaryCta": "Conocé mis productos",
+    "secondaryCta": "Leé mis notas técnicas",
     "trust": "Partimos del problema, evaluamos las opciones y construimos con un alcance acordado."
   },
   "outcomes": {
@@ -98,13 +99,13 @@
     "cta": "Consultar por un proyecto"
   },
   "projects": {
-    "title": "Nuestro trabajo.",
-    "intro": "Ideas que toman forma en productos digitales, pensados para necesidades concretas.",
+    "title": "Productos propios.",
+    "intro": "Construyo productos que resuelven problemas concretos.",
     "featuredProduct": {
       "name": "Marfen",
       "context": "own-product",
       "status": "live",
-      "label": "Ver caso de estudio"
+      "label": "Producto propio · En producción"
     },
     "labels": {
       "contexts": {
@@ -120,7 +121,7 @@
     "items": []
   },
   "products": {
-    "title": "Nuestro trabajo.",
+    "title": "Productos propios.",
     "marfen": {
       "eyebrow": "Producto propio · En producción",
       "title": "Marfen",
@@ -139,37 +140,37 @@
     }
   },
   "process": {
-    "title": "Primero entendemos. Después construimos.",
+    "title": "Cómo construyo.",
     "steps": [
       {
         "number": "01",
         "title": "Entender",
-        "description": "Conocemos tu contexto, tus procesos y tus objetivos."
+        "description": "Identifico el problema y el flujo que el producto tiene que resolver."
       },
       {
         "number": "02",
-        "title": "Definir",
-        "description": "Evaluamos alternativas y acordamos alcance y entregables."
+        "title": "Diseñar",
+        "description": "Defino límites y responsabilidades antes de elegir herramientas."
       },
       {
         "number": "03",
-        "title": "Construir",
-        "description": "Desarrollamos con revisiones acordadas."
+        "title": "Verificar",
+        "description": "Pruebo las reglas de negocio y los flujos críticos."
       },
       {
         "number": "04",
         "title": "Evolucionar",
-        "description": "Entregamos y acordamos el acompañamiento necesario."
+        "description": "Uso lo aprendido para ajustar el diseño y reducir complejidad."
       }
     ]
   },
   "about": {
-    "title": "Detrás del estudio",
+    "title": "Ingeniería con mirada de producto.",
     "paragraphs": [
-      "mgalvan.dev es un estudio dirigido por Marco Galván.",
-      "Su trabajo combina ingeniería de software, arquitectura y desarrollo de productos para abordar problemas de negocio."
+      "Soy Marco Galván, desarrollador de software en Dam Squad. Mi trayectoria incluye desarrollo web y móvil, sistemas SaaS e ingeniería de producto.",
+      "También construyo Marfen, un producto propio. En este sitio comparto decisiones técnicas y aprendizajes de construir productos."
     ],
-    "primaryCta": "Hablemos de tu proyecto",
+    "primaryCta": "Pedime mi CV por email",
     "linkedinLabel": "Ver LinkedIn"
   },
   "faq": {
@@ -194,26 +195,26 @@
     ]
   },
   "contact": {
-    "title": "Construyamos algo juntos.",
-    "text": "Contanos sobre tu negocio y tu proyecto. Evaluaremos qué solución tiene sentido para vos.",
+    "title": "Hablemos.",
+    "text": "Escribime para conversar sobre ingeniería, compartir ideas o plantear una oportunidad profesional o colaboración concreta.",
     "emailLabel": "Enviar un correo",
     "whatsappLabel": "Escribir por WhatsApp",
-    "whatsappMessage": "Hola, me gustaría conversar sobre un proyecto.",
+    "whatsappMessage": "Hola Marco, te escribo desde mgalvan.dev para iniciar una conversación profesional.",
     "form": {
       "nameLabel": "Nombre",
       "emailLabel": "Correo electrónico",
       "companyLabel": "Empresa",
-      "serviceLabel": "Servicio de interés",
-      "messageLabel": "¿Qué necesitás resolver?",
+      "serviceLabel": "Motivo de contacto",
+      "messageLabel": "¿Sobre qué te gustaría conversar?",
       "optionalSuffix": "(opcional)",
-      "serviceEmptyOption": "Sin especificar",
+      "serviceEmptyOption": "Seleccioná un motivo",
       "unsureOption": "Otro / todavía no lo sé",
-      "privacyNotice": "Usamos tus datos para responder tu consulta. El mensaje se envía mediante Resend.",
-      "submitLabel": "Enviar consulta",
-      "sendingLabel": "Enviando consulta…",
-      "successMessage": "Recibimos tu consulta. Gracias por contarnos sobre tu proyecto.",
+      "privacyNotice": "Uso tus datos para responderte. El mensaje se envía mediante Resend.",
+      "submitLabel": "Enviar mensaje",
+      "sendingLabel": "Enviando mensaje…",
+      "successMessage": "Recibí tu mensaje. Gracias por escribirme.",
       "errorMessage": "No se pudo enviar tu consulta. Intentá nuevamente.",
-      "errorAlternative": "También podés escribirnos a {email}.",
+      "errorAlternative": "También podés escribirme a {email}.",
       "validation": {
         "name": "Ingresá tu nombre (entre 2 y 100 caracteres).",
         "email": "Ingresá un correo electrónico válido.",
@@ -225,9 +226,84 @@
   },
   "footer": {
     "title": "mgalvan.dev",
-    "role": "Estudio de software",
+    "role": "Software Engineer & Product Builder",
     "emailLabel": "Email",
     "copyright": "Todos los derechos reservados.",
     "navigationLabel": "Navegación del pie de página"
+  },
+  "home": {
+    "navLabel": "Navegación principal",
+    "connect": "Conectemos",
+    "marfen": {
+      "description": "Producto propio para reunir ventas, stock, caja y reportes.",
+      "caseLabel": "Ver caso de estudio de Marfen",
+      "siteLabel": "Visitar marfen.com.ar",
+      "synthetic": "Capturas del entorno de demostración con datos sintéticos. Las cifras no son resultados de clientes.",
+      "lensLabel": "Detalle · datos de demostración",
+      "skipLabel": "Continuar a ingeniería",
+      "stepsLabel": "Capturas de Marfen",
+      "mobileAlt": "Interfaz móvil de Marfen",
+      "steps": [
+        {
+          "title": "Venta",
+          "text": "Armá la venta y avanzá al cobro.",
+          "alt": "Punto de venta de Marfen"
+        },
+        {
+          "title": "Inventario",
+          "text": "Stock y movimientos.",
+          "alt": "Inventario de Marfen"
+        },
+        {
+          "title": "Reportes",
+          "text": "Ventas, costos y resultados del período.",
+          "alt": "Reportes de Marfen"
+        }
+      ]
+    },
+    "engineering": {
+      "title": "Áreas de ingeniería.",
+      "intro": "Áreas que atraviesan mi experiencia profesional y la construcción de mis productos.",
+      "items": {
+        "web": {
+          "title": "Web y móvil",
+          "text": "Trabajo en interfaces web y móviles y en los flujos que las conectan con el producto."
+        },
+        "software": {
+          "title": "Arquitectura de software",
+          "text": "Diseño APIs, modelos de datos y límites entre componentes para que las reglas de negocio se puedan entender y probar."
+        },
+        "automation": {
+          "title": "Automatización e integraciones",
+          "text": "Conecto sistemas y modelo flujos prestando atención a los fallos, los reintentos y la trazabilidad."
+        },
+        "ai": {
+          "title": "IA aplicada",
+          "text": "Exploro asistentes e integraciones con IA cuando el problema justifica su uso y puedo evaluar sus resultados."
+        }
+      },
+      "noteTitle": "Diseñar para el cambio.",
+      "note": "Prefiero una solución simple que pueda probar y evolucionar. Agrego complejidad cuando el problema la necesita.",
+      "approachLabel": "Mi criterio",
+      "approachIntro": "Parto de lo que tiene que resolver el producto y reviso las decisiones con evidencia."
+    },
+    "articles": {
+      "title": "Notas técnicas en preparación.",
+      "items": [
+        {
+          "title": "Dónde viven las reglas de negocio",
+          "text": "En Marfen concentro las reglas de negocio en servicios. Así puedo probar una operación por sus reglas y verificar por separado cómo la ejecutan la interfaz y la persistencia."
+        },
+        {
+          "title": "Organización y sucursal en un sistema de gestión",
+          "text": "En Marfen, la organización delimita el acceso a los datos. La sucursal aporta el contexto operativo. Separar esos conceptos permite que una operación tenga un alcance claro."
+        },
+        {
+          "title": "Qué muestra una captura con datos sintéticos",
+          "text": "Para documentar Marfen uso un entorno de demostración. Una captura permite recorrer una interfaz y entender una operación. Los importes ilustran ese recorrido y no miden resultados de comercios."
+        }
+      ]
+    },
+    "cvSubject": "Solicitud de CV · mgalvan.dev"
   }
 }

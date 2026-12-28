@@ -12,13 +12,12 @@ const content = marfenCase[lang];
 const es = lang === "es";
 const home = getRoute("home", lang).path;
 const translation = getTranslation(getRoute("marfen", lang), es ? "en" : "es");
-const softwareHref = getRoute("custom-software", lang).path;
 const labels = es
     ? {
         skip: "Ir al contenido",
         nav: "Navegación principal",
         home: "Inicio",
-        services: "Servicios",
+        products: "Productos",
         language: "Read this case study in English",
         context: "El contexto",
         solution: "La solución",
@@ -32,13 +31,13 @@ const labels = es
         posLabel: "Punto de venta",
         inventoryLabel: "Inventario",
         mobileLabel: "Vista móvil",
-        contact: "¿Tenés un proyecto en mente?",
+        contact: "¿Querés conversar sobre ingeniería o producto?",
     }
     : {
         skip: "Skip to content",
         nav: "Main navigation",
         home: "Home",
-        services: "Services",
+        products: "Products",
         language: "Leer este caso de estudio en español",
         context: "The context",
         solution: "The solution",
@@ -52,9 +51,9 @@ const labels = es
         posLabel: "Point of sale",
         inventoryLabel: "Inventory",
         mobileLabel: "Mobile view",
-        contact: "Have a project in mind?",
+        contact: "Want to talk about engineering or product?",
     };
-const role = es ? "Estudio de software" : "Software Studio";
+const role = "Marco Galván";
 const sizes = "(min-width: 1320px) 1320px, 100vw";
 const halfSizes = "(min-width: 1000px) 56vw, 100vw";
 ---
@@ -63,14 +62,13 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
     <a class="skip" href="#main">{labels.skip}</a>
     <div class="progress" aria-hidden="true" data-progress></div>
     <header class="hdr shell">
-        <a class="brand" href={home} aria-label="mgalvan.dev">
+        <a class="brand" href={home} aria-label="Marco Galván · mgalvan.dev">
             <span class="mark" aria-hidden="true"></span>
             <span>mgalvan<i>.</i>dev<small>{role}</small></span>
         </a>
         <nav class="cnav" aria-label={labels.nav}>
             <a href={home}>{labels.home}</a>
-            <a href={`${home}#services`}>{labels.services}</a>
-            <a href={softwareHref}>{es ? "Software a medida" : "Custom software"}</a>
+            <a href={`${home}#projects`}>{labels.products}</a>
             {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={labels.language}>{es ? "EN" : "ES"}</a>}
             <a class="nav-cta" href={`${home}#contact`} data-analytics-event="contact_cta_click" data-analytics-placement="case_nav">{content.contactCta} <span aria-hidden="true">↗</span></a>
         </nav>
@@ -167,7 +165,7 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
     <footer class="foot">
         <div class="shell">
             <div class="cs-foot">
-                <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{role}</small></span></a>
+                <a class="brand" href={home} aria-label="Marco Galván · mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{role}</small></span></a>
                 <a href={`${home}#projects`}>{content.backCta} <span aria-hidden="true">↗</span></a>
             </div>
             <span class="foot__w" aria-hidden="true">mgalvan.dev</span>

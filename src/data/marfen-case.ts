@@ -119,8 +119,8 @@ export const marfenCase = {
     demoNotice:
       "Las imágenes de este caso provienen de un entorno de demostración aislado y usan datos sintéticos. No constituyen métricas de clientes, resultados comerciales ni una verificación independiente de cada regla del sistema. La arquitectura se describe según la documentación del proyecto.",
     officialCta: "Visitar marfen.com.ar",
-    contactCta: "Hablemos de tu proyecto",
-    backCta: "Volver a trabajos",
+    contactCta: "Contacto",
+    backCta: "Volver a productos",
   },
   en: {
     metadata: {
@@ -205,7 +205,7 @@ export const marfenCase = {
     demoNotice:
       "The images in this case study come from an isolated demonstration environment and use synthetic data. They are not customer metrics, commercial results or an independent verification of every system rule. The architecture is described according to the project documentation.",
     officialCta: "Visit marfen.com.ar",
-    contactCta: "Discuss your project",
-    backCta: "Back to work",
+    contactCta: "Contact",
+    backCta: "Back to products",
   },
 } satisfies Record<"es" | "en", MarfenCaseContent>;

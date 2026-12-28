@@ -6,7 +6,7 @@ import "../styles/motion.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import AnalyticsEvents from "../components/analytics/analytics-events.astro";
-import { CONTACT_EMAIL_ADDRESS, SITE_URL, SOCIAL_LINKS } from "../consts";
+import { CONTACT_EMAIL_ADDRESS, PERSONAL_ROLE, SITE_URL, SOCIAL_LINKS } from "../consts";
 
 interface AlternateLanguage {
     lang: string;
@@ -36,12 +36,12 @@ const {
     lang,
     metadata,
     canonicalPath = Astro.url.pathname,
-    ogImage = SITE_URL + "/social/og-software-studio-v2.png",
+    page,
+    ogImage = page === "home" ? "/social/og-marco-galvan-v1.png" : "/social/og-software-studio-v2.png",
     ogType = "website",
     alternates = [],
     noindex = false,
     knowsAbout = [],
-    page = "home",
 }: Props = Astro.props;
 
 const { title, description, ogImageAlt } = metadata;
@@ -67,61 +67,33 @@ const defaultAlternate = alternates.find(
 const xHandle = `@${new URL(SOCIAL_LINKS.x).pathname.split("/")[1]}`;
 const es = lang === "es";
 const personId = `${SITE_URL}/#person`;
-const organizationId = `${SITE_URL}/#organization`;
 const websiteId = `${SITE_URL}/#website`;
 const marfenId = "https://marfen.com.ar/#software";
 const homeURL = new URL(es ? "/es/" : "/", SITE_URL).href;
 const webPageId = `${canonicalURL}#webpage`;
 const breadcrumbId = `${canonicalURL}#breadcrumb`;
-const organizationDescription = es
-    ? "Estudio de software con base en Santiago del Estero, Argentina. Trabaja de forma remota con empresas en Latinoamérica y otros mercados."
-    : "Software studio based in Santiago del Estero, Argentina, working remotely with businesses internationally.";
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-        {
-            "@type": "Organization",
-            "@id": organizationId,
-            name: "mgalvan.dev",
-            url: SITE_URL,
-            description: organizationDescription,
-            logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon-256x256.png`, width: 256, height: 256 },
-            image: new URL("/social/og-software-studio-v2.png", SITE_URL).href,
-            founder: { "@id": personId },
-            email: CONTACT_EMAIL_ADDRESS,
-            address: {
-                "@type": "PostalAddress",
-                addressLocality: "Santiago del Estero",
-                addressRegion: "Santiago del Estero",
-                addressCountry: "AR",
-            },
-            knowsLanguage: ["es", "en"],
-            knowsAbout,
-            contactPoint: {
-                "@type": "ContactPoint",
-                contactType: "sales",
-                email: CONTACT_EMAIL_ADDRESS,
-                availableLanguage: ["Spanish", "English"],
-            },
-            sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.x],
-        },
         {
             "@type": "WebSite",
             "@id": websiteId,
             name: "mgalvan.dev",
             url: SITE_URL,
             inLanguage: ["es", "en"],
-            publisher: { "@id": organizationId },
+            publisher: { "@id": personId },
         },
         {
             "@type": "Person",
             "@id": personId,
             name: "Marco Galván",
             url: SITE_URL,
-            jobTitle: "Founder & Software Engineer",
+            jobTitle: PERSONAL_ROLE,
+            image: new URL("/studio/founder-800.webp", SITE_URL).href,
+            email: CONTACT_EMAIL_ADDRESS,
             address: { "@type": "PostalAddress", addressLocality: "Santiago del Estero", addressCountry: "AR" },
             knowsLanguage: ["es", "en"],
-            knowsAbout,
+            ...(knowsAbout.length > 0 && { knowsAbout }),
             sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SOCIAL_LINKS.x],
         },
         {
@@ -133,7 +105,7 @@ const structuredData = {
             description: es
                 ? "Software de gestión para comercios que reúne ventas, stock y caja."
                 : "Retail management software that brings sales, inventory and cash register management together.",
-            creator: { "@id": organizationId },
+            creator: { "@id": personId },
         },
         {
             "@type": "WebPage",
@@ -143,7 +115,12 @@ const structuredData = {
             description,
             inLanguage: lang,
             isPartOf: { "@id": websiteId },
-            about: { "@id": page === "case" ? marfenId : organizationId },
+            ...(page === "home" && {
+                about: { "@id": personId },
+                mainEntity: { "@id": personId },
+                mentions: { "@id": marfenId },
+            }),
+            ...(page === "case" && { about: { "@id": marfenId }, author: { "@id": personId } }),
             primaryImageOfPage: { "@type": "ImageObject", url: ogImageURL },
             ...(page === "case" && { breadcrumb: { "@id": breadcrumbId } }),
         },

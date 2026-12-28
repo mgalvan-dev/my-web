@@ -7,9 +7,10 @@ const readSource = (path) =>
 const readAsset = (path) =>
   readFile(new URL(`../public/${path}`, import.meta.url));
 
-test("the three versioned social images are optimized 1200 by 630 PNGs", async () => {
+test("the four versioned social images are optimized 1200 by 630 PNGs", async () => {
   const assets = [
     "social/og-software-studio-v2.png",
+    "social/og-marco-galvan-v1.png",
     "social/og-marfen-es-v1.png",
     "social/og-marfen-en-v1.png",
   ];
@@ -25,14 +26,15 @@ test("the three versioned social images are optimized 1200 by 630 PNGs", async (
   }
 });
 
-test("Home and CV layouts use the shared PNG and declare its dimensions", async () => {
+test("the home switches to the personal PNG while both layouts declare dimensions", async () => {
   const [homeLayout, cvLayout] = await Promise.all([
     readSource("src/layouts/Layout.astro"),
     readSource("src/layouts/CVLayout.astro"),
   ]);
 
+  assert.match(homeLayout, /page === "home" \? "\/social\/og-marco-galvan-v1\.png"/);
+  assert.match(cvLayout, /social\/og-software-studio-v2\.png/);
   for (const source of [homeLayout, cvLayout]) {
-    assert.match(source, /social\/og-software-studio-v2\.png/);
     assert.match(source, /property="og:image:width"\s+content="1200"/);
     assert.match(source, /property="og:image:height"\s+content="630"/);
   }
