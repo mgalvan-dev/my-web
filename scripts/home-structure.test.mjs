@@ -27,6 +27,7 @@ const arcos = await read("src/styles/arcos.css");
 const motionCss = await read("src/styles/motion.css");
 const motionScript = await read("src/scripts/motion.ts");
 const studioCase = await read("src/components/studio-case/studio-case.astro");
+const products = await read("src/data/products.ts");
 const contact = await read("src/components/contact-cta/contact-cta.astro");
 
 test("both homes render the shared Studio component inside the localized layout", async () => {
@@ -66,7 +67,7 @@ test("only the hero renders an h1 and the case study keeps one top-level heading
     assert.doesNotMatch(await read(path), /<h1\b/, path);
   }
   assert.match(studio, /<h1 id="hero-title"><Split text=\{hero\.title\} \/><\/h1>/);
-  assert.match(studioCase, /<h1 data-vt="title"[^>]*>\{content\.title\}/);
+  assert.match(studioCase, /<h1 data-vt="title"[^>]*>\{productLocale\.title\}/);
 });
 
 test("header and footer share personal section links and preserve language switching", () => {
@@ -89,13 +90,14 @@ test("the engineering selector retains its animated graphics and accessible cont
 });
 
 test("Marfen links to the equivalent case page and its official product", () => {
-  assert.match(studio, /const caseHref = getRoute\("marfen", lang\)\.path/);
+  assert.match(studio, /const caseHref = marfenProduct\.caseStudyPath\?\.\[lang\] \?\? getRoute\("marfen", lang\)\.path/);
   assert.match(studio, /href=\{caseHref\}/);
-  assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
+  assert.match(studio, /href=\{marfenProduct\.website\}/);
   assert.match(studio, /href="#services">\{marfen\.skipLabel\}/);
-  assert.doesNotMatch(studio, /target="_blank"/);
+  assert.equal((studio.match(/target="_blank"/g) ?? []).length, 3);
+  assert.equal((studio.match(/rel="noopener noreferrer"/g) ?? []).length, 3);
   for (const base of ["/studio/marfen-pos", "/studio/marfen-inventory", "/studio/marfen-report"]) {
-    assert.ok(studio.includes(`base: "${base}"`), base);
+    assert.ok(products.includes(`base: "${base}"`), base);
   }
   assert.match(studio, /srcset=\{srcset\(shot\.base\)\} sizes=\{shotSizes\}/);
   assert.match(studio, /loading="lazy" decoding="async" data-stage-img/);
@@ -118,9 +120,11 @@ test("both case routes declare reciprocal asymmetric alternates and the shared c
   assert.match(studioCase, /href=\{translation\.path\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
-  assert.match(studioCase, /href="https:\/\/marfen\.com\.ar\/"/);
-  assert.match(studioCase, /src="\/studio\/marfen-pos-1440\.webp"[^>]*fetchpriority="high"/);
-  assert.match(studioCase, /src="\/studio\/marfen-mobile-390\.webp"[^>]*width="780" height="1688"[^>]*loading="lazy"/);
+  assert.match(studioCase, /href=\{product\.website\}/);
+  assert.match(studioCase, /productLocale\.images\.screenshots\[0\]\.base/);
+  assert.match(studioCase, /productLocale\.images\.mobile\.src/);
+  assert.match(studioCase, /fetchpriority="high"/);
+  assert.match(studioCase, /width=\{productLocale\.images\.mobile\.width\}/);
   assert.match(studioCase, /aria-label=\{labels\.experience\}/);
 });
 

@@ -47,6 +47,9 @@ test("the approved Marfen images are localized and remain route-specific", async
   ]);
   assert.match(english, /ogImage="\/social\/og-marfen-en-v1\.png"/);
   assert.match(spanish, /ogImage="\/social\/og-marfen-es-v1\.png"/);
-  assert.match(english, /Marfen retail management case study/);
-  assert.match(spanish, /caso de estudio de gestión para comercios/);
+  const products = await readSource("src/data/products.ts");
+  assert.match(english, /metadata=\{getProduct\("marfen"\)\.locales\.en\.metadata\}/);
+  assert.match(spanish, /metadata=\{getProduct\("marfen"\)\.locales\.es\.metadata\}/);
+  assert.match(products, /Marfen retail management case study/);
+  assert.match(products, /caso de estudio de gestión para comercios/);
 });

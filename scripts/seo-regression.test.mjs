@@ -7,19 +7,19 @@ const read = (path) => readFile(new URL(path, root), "utf8");
 const readJson = async (path) => JSON.parse(await read(path));
 
 const dictionaries = { en: await readJson("src/dictionaries/en.json"), es: await readJson("src/dictionaries/es.json") };
-const marfenCase = await read("src/data/marfen-case.ts");
+const products = await read("src/data/products.ts");
 const layout = await read("src/layouts/Layout.astro");
 const studio = await read("src/components/studio/studio.astro");
 const studioCase = await read("src/components/studio-case/studio-case.astro");
 
 const marfenMetadata = {
   es: {
-    title: marfenCase.match(/title: "(Marfen: caso[^"]+)"/)?.[1],
-    description: marfenCase.match(/description:\s*"(Marfen reúne[^"]+)"/)?.[1],
+    title: products.match(/title: "(Marfen: caso[^"]+)"/)?.[1],
+    description: products.match(/description:\s*"(Marfen reúne[^"]+)"/)?.[1],
   },
   en: {
-    title: marfenCase.match(/title: "(Marfen case study[^"]+)"/)?.[1],
-    description: marfenCase.match(/description:\s*"(Marfen brings[^"]+)"/)?.[1],
+    title: products.match(/title: "(Marfen case study[^"]+)"/)?.[1],
+    description: products.match(/description:\s*"(A product I build[^"]+)"/)?.[1],
   },
 };
 

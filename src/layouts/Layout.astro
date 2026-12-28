@@ -8,6 +8,7 @@ import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import AnalyticsEvents from "../components/analytics/analytics-events.astro";
 import { CONTACT_EMAIL_ADDRESS, PERSONAL_ROLE, SITE_URL, SOCIAL_LINKS } from "../consts";
+import { getProduct } from "../data/products";
 
 interface AlternateLanguage {
     lang: string;
@@ -70,6 +71,7 @@ const es = lang === "es";
 const personId = `${SITE_URL}/#person`;
 const websiteId = `${SITE_URL}/#website`;
 const marfenId = "https://marfen.com.ar/#software";
+const marfen = getProduct("marfen");
 const homeURL = new URL(es ? "/es/" : "/", SITE_URL).href;
 const webPageId = `${canonicalURL}#webpage`;
 const breadcrumbId = `${canonicalURL}#breadcrumb`;
@@ -100,12 +102,10 @@ const structuredData = {
         {
             "@type": "SoftwareApplication",
             "@id": marfenId,
-            name: "Marfen",
-            url: "https://marfen.com.ar/",
+            name: marfen.locales[lang].title,
+            url: marfen.website,
             applicationCategory: "BusinessApplication",
-            description: es
-                ? "Software de gestión para comercios que reúne ventas, stock y caja."
-                : "Retail management software that brings sales, inventory and cash register management together.",
+            description: marfen.locales[lang].description,
             creator: { "@id": personId },
         },
         {

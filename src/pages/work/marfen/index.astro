@@ -1,13 +1,13 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import StudioCase from "../../../components/studio-case/studio-case.astro";
-import { marfenCase } from "../../../data/marfen-case";
+import { getProduct } from "../../../data/products";
 import { getRoute, getAlternates } from "../../../data/routes.mjs";
 ---
 
 <Layout
     lang="en"
-    metadata={{ ...marfenCase.en.metadata, ogImageAlt: "Marfen retail management case study with a real product interface" }}
+    metadata={getProduct("marfen").locales.en.metadata}
     role="Software engineer"
     page="case"
     ogImage="/social/og-marfen-en-v1.png"

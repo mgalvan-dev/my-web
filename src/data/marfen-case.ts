@@ -8,15 +8,8 @@ export interface MarfenCaseEngineeringItem {
   body: string;
 }
 
-export interface MarfenCaseMetadata {
-  title: string;
-  description: string;
-}
-
 export interface MarfenCaseContent {
-  metadata: MarfenCaseMetadata;
   eyebrow: string;
-  title: string;
   subtitle: string;
   introduction: string;
   contextTitle: string;
@@ -37,20 +30,14 @@ export interface MarfenCaseContent {
 
 export const marfenCase = {
   es: {
-    metadata: {
-      title: "Marfen: caso de estudio de software para comercios | mgalvan.dev",
-      description:
-        "Marfen reúne ventas, stock, caja y reportes para comercios. Caso de estudio de un producto propio: capacidades, experiencia y arquitectura documentada.",
-    },
     eyebrow: "Producto propio · En producción",
-    title: "Marfen",
     subtitle: "Gestión para comercios, en un mismo lugar.",
     introduction:
-      "Marfen reúne ventas, stock, caja y reportes para acompañar las tareas cotidianas de un comercio. Es un producto propio diseñado y desarrollado por mgalvan.dev.",
+      "Marfen reúne ventas, stock, caja y reportes para acompañar las tareas cotidianas de un comercio. Lo diseño y desarrollo como producto propio.",
     contextTitle: "La operación necesita información conectada.",
     context: [
       "Una venta, una actualización de stock y un movimiento de caja forman parte de la misma operación. Cuando esa información se consulta en lugares distintos, entender el estado del negocio requiere reunirla.",
-      "Marfen parte de esa necesidad: concentrar la gestión diaria en un mismo lugar para que la información acompañe la operación y no la interrumpa.",
+      "Marfen nació de una necesidad concreta en un comercio de mi familia: poder acompañar ventas, existencias y caja en un mismo flujo de trabajo.",
     ],
     solutionTitle: "Una herramienta para el trabajo de todos los días.",
     solution: [
@@ -97,7 +84,7 @@ export const marfenCase = {
       },
       {
         title: "La organización como límite de acceso",
-        body: "La documentación del dominio y de la arquitectura describe la organización como límite entre comercios. Las consultas se acotan por organización y las claves compuestas acotan las referencias entre cuentas distintas.",
+        body: "La organización funciona como tenant y límite de acceso entre comercios. Las operaciones se resuelven dentro de ese contexto y las relaciones entre registros conservan el alcance de cada organización.",
       },
       {
         title: "Sucursales con contexto propio",
@@ -117,26 +104,20 @@ export const marfenCase = {
       },
     ],
     demoNotice:
-      "Las imágenes de este caso provienen de un entorno de demostración aislado y usan datos sintéticos. No constituyen métricas de clientes, resultados comerciales ni una verificación independiente de cada regla del sistema. La arquitectura se describe según la documentación del proyecto.",
+      "Las imágenes de este caso provienen de un entorno de demostración aislado y usan datos sintéticos. No constituyen métricas de clientes, resultados comerciales ni una verificación independiente de cada regla del sistema. El caso describe el alcance documentado actual, sin presentar funcionalidades futuras como disponibles. La arquitectura se describe según la documentación del proyecto.",
     officialCta: "Visitar marfen.com.ar",
     contactCta: "Contacto",
     backCta: "Volver a productos",
   },
   en: {
-    metadata: {
-      title: "Marfen case study: retail management software | mgalvan.dev",
-      description:
-        "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of an own product: capabilities, experience and documented architecture.",
-    },
-    eyebrow: "Our product · Live",
-    title: "Marfen",
+    eyebrow: "My own product · Live",
     subtitle: "Retail management in one place.",
     introduction:
-      "Marfen brings sales, inventory, cash management and reporting together for everyday retail operations. It is a product designed and developed by mgalvan.dev.",
+      "Marfen brings sales, inventory, cash management and reporting together for everyday retail operations. I design and build it as my own product.",
     contextTitle: "A business needs connected information.",
     context: [
       "A sale, an inventory update and a cash movement are parts of the same operation. When that information lives in separate places, understanding the state of the business requires bringing it together.",
-      "Marfen starts from that need: keeping daily management in one place so information can follow the operation instead of interrupting it.",
+      "Marfen grew from a real need at a family-run shop: keeping sales, inventory and cash in one connected workflow.",
     ],
     solutionTitle: "A tool for everyday work.",
     solution: [
@@ -183,7 +164,7 @@ export const marfenCase = {
       },
       {
         title: "The organization as an access boundary",
-        body: "The domain and architecture documentation describe the organization as the boundary between businesses. Queries are scoped to an organization and composite keys limit references across separate accounts.",
+        body: "The organization acts as the tenant and access boundary between businesses. Operations run within that context, and relationships between records retain each organization's scope.",
       },
       {
         title: "Branches with their own context",
@@ -203,7 +184,7 @@ export const marfenCase = {
       },
     ],
     demoNotice:
-      "The images in this case study come from an isolated demonstration environment and use synthetic data. They are not customer metrics, commercial results or an independent verification of every system rule. The architecture is described according to the project documentation.",
+      "The images in this case study come from an isolated demonstration environment and use synthetic data. They are not customer metrics, commercial results or an independent verification of every system rule. This case describes the documented product scope and does not present future functionality as available. The architecture is described according to the project documentation.",
     officialCta: "Visit marfen.com.ar",
     contactCta: "Contact",
     backCta: "Back to products",

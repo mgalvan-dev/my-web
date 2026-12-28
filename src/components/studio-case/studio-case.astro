@@ -2,6 +2,7 @@
 import ThemeToggle from "../theme-toggle/theme-toggle.astro";
 import "../../styles/arcos.css";
 import { marfenCase } from "../../data/marfen-case";
+import { getProduct } from "../../data/products";
 import { getRoute, getTranslation } from "../../data/routes.mjs";
 
 interface Props {
@@ -10,9 +11,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const content = marfenCase[lang];
+const product = getProduct("marfen");
+const productLocale = product.locales[lang];
 const es = lang === "es";
 const home = getRoute("home", lang).path;
 const translation = getTranslation(getRoute("marfen", lang), es ? "en" : "es");
+const shotSrcset = (base: string) => `${base}-720.webp 720w, ${base}-1440.webp 1440w, ${base}.webp 2880w`;
 const labels = es
     ? {
         skip: "Ir al contenido",
@@ -24,14 +28,14 @@ const labels = es
         solution: "La solución",
         experience: "El producto en uso",
         engineering: "Ingeniería",
-        report: "Reporte de resultados con datos de demostración",
-        pos: "Punto de venta con productos de demostración",
-        inventory: "Consulta de inventario con datos de demostración",
-        mobile: "Vista móvil de Marfen con datos de demostración",
-        reportLabel: "Reportes",
-        posLabel: "Punto de venta",
-        inventoryLabel: "Inventario",
-        mobileLabel: "Vista móvil",
+        report: productLocale.images.screenshots[2].alt,
+        pos: productLocale.images.screenshots[0].alt,
+        inventory: productLocale.images.screenshots[1].alt,
+        mobile: productLocale.images.mobile.alt,
+        reportLabel: productLocale.images.screenshots[2].label,
+        posLabel: productLocale.images.screenshots[0].label,
+        inventoryLabel: productLocale.images.screenshots[1].label,
+        mobileLabel: productLocale.images.mobile.label,
         contact: "¿Querés conversar sobre ingeniería o producto?",
     }
     : {
@@ -44,14 +48,14 @@ const labels = es
         solution: "The solution",
         experience: "The product in use",
         engineering: "Engineering",
-        report: "Results report with demonstration data",
-        pos: "Point of sale with demonstration products",
-        inventory: "Inventory view with demonstration data",
-        mobile: "Mobile view of Marfen with demonstration data",
-        reportLabel: "Reporting",
-        posLabel: "Point of sale",
-        inventoryLabel: "Inventory",
-        mobileLabel: "Mobile view",
+        report: productLocale.images.screenshots[2].alt,
+        pos: productLocale.images.screenshots[0].alt,
+        inventory: productLocale.images.screenshots[1].alt,
+        mobile: productLocale.images.mobile.alt,
+        reportLabel: productLocale.images.screenshots[2].label,
+        posLabel: productLocale.images.screenshots[0].label,
+        inventoryLabel: productLocale.images.screenshots[1].label,
+        mobileLabel: productLocale.images.mobile.label,
         contact: "Want to talk about engineering or product?",
     };
 const role = "Marco Galván";
@@ -78,18 +82,18 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
     <main id="main">
         <section class="cs-hero shell">
             <p class="eyebrow" data-hero style="--d:0ms"><span class="dot" aria-hidden="true"></span><span>{content.eyebrow}</span></p>
-            <h1 data-vt="title" data-hero style="--d:80ms">{content.title}<span class="dotc">.</span></h1>
+            <h1 data-vt="title" data-hero style="--d:80ms">{productLocale.title}<span class="dotc">.</span></h1>
             <div class="cs-hero__text" data-hero style="--d:300ms">
                 <p class="cs-hero__lead">{content.subtitle}</p>
                 <p>{content.introduction}</p>
-                <a class="btn" href="https://marfen.com.ar/" data-analytics-event="product_click" data-analytics-placement="marfen_site_case">{content.officialCta} <span aria-hidden="true">↗</span></a>
+                <a class="btn" href={product.website} data-analytics-event="product_click" data-analytics-placement="marfen_site_case">{productLocale.links.websiteLabel} <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
         <section class="cs-show on-dark" aria-label={labels.experience}>
             <div class="shell">
                 <figure class="cs-show__main">
-                    <img src="/studio/marfen-pos-1440.webp" srcset="/studio/marfen-pos-720.webp 720w, /studio/marfen-pos-1440.webp 1440w, /studio/marfen-pos.webp 2880w" sizes={sizes} width="2880" height="1800" alt={labels.pos} fetchpriority="high" decoding="async" data-vt="shot" />
+                    <img src={`${productLocale.images.screenshots[0].base}-1440.webp`} srcset={shotSrcset(productLocale.images.screenshots[0].base)} sizes={sizes} width={productLocale.images.screenshots[0].width} height={productLocale.images.screenshots[0].height} alt={labels.pos} fetchpriority="high" decoding="async" data-vt="shot" />
                     <figcaption>{labels.posLabel}</figcaption>
                 </figure>
                 <p class="notice">{content.demoNotice}</p>
@@ -126,15 +130,15 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
                 </div>
                 <div class="cs-gallery">
                     <figure class="cs-g cs-g--report" data-reveal>
-                        <img src="/studio/marfen-report-1440.webp" srcset="/studio/marfen-report-720.webp 720w, /studio/marfen-report-1440.webp 1440w, /studio/marfen-report.webp 2880w" sizes={halfSizes} width="2880" height="1800" alt={labels.report} loading="lazy" decoding="async" />
+                        <img src={`${productLocale.images.screenshots[2].base}-1440.webp`} srcset={shotSrcset(productLocale.images.screenshots[2].base)} sizes={halfSizes} width={productLocale.images.screenshots[2].width} height={productLocale.images.screenshots[2].height} alt={labels.report} loading="lazy" decoding="async" />
                         <figcaption>{labels.reportLabel}</figcaption>
                     </figure>
                     <figure class="cs-g cs-g--inventory" data-reveal style="--d:120ms">
-                        <img src="/studio/marfen-inventory-1440.webp" srcset="/studio/marfen-inventory-720.webp 720w, /studio/marfen-inventory-1440.webp 1440w, /studio/marfen-inventory.webp 2880w" sizes={halfSizes} width="2880" height="2114" alt={labels.inventory} loading="lazy" decoding="async" />
+                        <img src={`${productLocale.images.screenshots[1].base}-1440.webp`} srcset={shotSrcset(productLocale.images.screenshots[1].base)} sizes={halfSizes} width={productLocale.images.screenshots[1].width} height={productLocale.images.screenshots[1].height} alt={labels.inventory} loading="lazy" decoding="async" />
                         <figcaption>{labels.inventoryLabel}</figcaption>
                     </figure>
                     <figure class="cs-g cs-g--mobile" data-reveal style="--d:240ms">
-                        <img src="/studio/marfen-mobile-390.webp" srcset="/studio/marfen-mobile-390.webp 390w, /studio/marfen-mobile.webp 780w" sizes="(min-width: 1000px) 220px, 46vw" width="780" height="1688" alt={labels.mobile} loading="lazy" decoding="async" />
+                        <img src={productLocale.images.mobile.src} srcset={productLocale.images.mobile.srcset} sizes="(min-width: 1000px) 220px, 46vw" width={productLocale.images.mobile.width} height={productLocale.images.mobile.height} alt={labels.mobile} loading="lazy" decoding="async" />
                         <figcaption>{labels.mobileLabel}</figcaption>
                     </figure>
                 </div>

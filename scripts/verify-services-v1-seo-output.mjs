@@ -50,7 +50,7 @@ const CASE_PAGES = {
     lang: "en",
     title: "Marfen case study: retail management software | mgalvan.dev",
     description:
-      "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of an own product: capabilities, experience and documented architecture.",
+      "Marfen brings sales, inventory, cash management and reporting together for retail businesses. A case study of product decisions and documented architecture.",
     ogImage: OG_IMAGES.marfenEn,
     ogImageAlt: "Marfen retail management case study with a real product interface",
     canonical: `${SITE_ORIGIN}/work/marfen/`,
@@ -65,7 +65,7 @@ const CASE_PAGES = {
     lang: "es",
     title: "Marfen: caso de estudio de software para comercios | mgalvan.dev",
     description:
-      "Marfen reúne ventas, stock, caja y reportes para comercios. Caso de estudio de un producto propio: capacidades, experiencia y arquitectura documentada.",
+      "Marfen reúne ventas, stock, caja y reportes para comercios. Un caso de estudio de producto propio, decisiones de producto y arquitectura documentada.",
     ogImage: OG_IMAGES.marfenEs,
     ogImageAlt: "Marfen, caso de estudio de gestión para comercios con una interfaz real del producto",
     canonical: `${SITE_ORIGIN}/es/trabajos/marfen/`,

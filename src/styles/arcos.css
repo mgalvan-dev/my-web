@@ -182,6 +182,15 @@
 .who__name { display: flex; flex-direction: column; gap: 4px; margin-top: 34px; }
 .who__name strong { font-size: 20px; letter-spacing: -0.03em; }
 .who__name span { font-size: 14px; color: var(--muted); }
+.who__experience { display: grid; gap: 12px; margin-top: 24px; }
+.who__experience > h3 { color: var(--site-text-muted); font: 600 12px/1.4 "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.who__experience dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--site-border); }
+.who__experience-item { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 14px 16px 14px 0; }
+.who__experience-item + .who__experience-item { padding-left: 16px; border-left: 1px solid var(--site-border); }
+.who__experience-item dt { display: grid; gap: 3px; }
+.who__experience-item dt strong { font-size: 16px; }
+.who__experience-item dt span, .who__experience-item dd { color: var(--site-text-muted); font-size: 13px; line-height: 1.45; }
+.who__experience-item dd small { display: block; margin-top: 4px; color: var(--site-accent); font-size: 12px; }
 .socials { display: flex; gap: 6px 22px; flex-wrap: wrap; margin-top: 18px; }
 
 .faq { padding-block: 0 clamp(70px, 8vw, 110px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 6vw, 90px); }
@@ -299,6 +308,8 @@ html:not(.js) .menu__links { position: static; border: 0; min-width: 0; }
     .svc__t { font-size: 26px; overflow-wrap: anywhere; }
     .svc__row.is-active .svc__t { transform: none; }
     .sechead h2, .hero h1 { overflow-wrap: anywhere; }
+    .who__experience dl { grid-template-columns: 1fr; }
+    .who__experience-item + .who__experience-item { padding-left: 0; border-top: 1px solid var(--site-border); border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
     .ar *, .ar *::before, .ar *::after { animation: none !important; transition-duration: 0.01ms !important; }

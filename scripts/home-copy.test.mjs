@@ -15,6 +15,7 @@ const dictionaries = {
 };
 const studio = await read("src/components/studio/studio.astro");
 const marfenCase = await read("src/data/marfen-case.ts");
+const products = await read("src/data/products.ts");
 const locales = Object.keys(dictionaries);
 
 test("metadata identifies Marco and his work in both locales", () => {
@@ -41,20 +42,26 @@ test("the hero uses the approved first-person message and points to products and
 });
 
 test("Marfen is presented as Marco's own product with the original demo caveat", () => {
-  for (const [locale, dictionary] of Object.entries(dictionaries)) {
-    const { featuredProduct, items } = dictionary.projects;
-    assert.equal(featuredProduct.name, "Marfen");
-    assert.equal(featuredProduct.context, "own-product");
-    assert.equal(featuredProduct.status, "live");
-    assert.equal(items.length, 0, locale);
-    assert.match(dictionary.home.marfen.description, /own product|producto propio/i);
+  for (const dictionary of Object.values(dictionaries)) {
+    assert.ok(dictionary.projects.labels.contexts["own-product"]);
     assert.match(dictionary.home.marfen.synthetic, /datos sintéticos|synthetic data/);
     assert.match(dictionary.home.marfen.synthetic, /no son resultados de clientes|not customer results/);
     assert.equal(dictionary.home.marfen.steps.length, 3);
   }
+  assert.match(products, /id: "marfen"/);
+  assert.match(products, /ownership: "own-product"/);
+  assert.match(products, /status: "live"/);
+  assert.match(products, /featured: true/);
+  assert.match(products, /caseStudyPath:\s*\{/);
+  assert.match(products, /getRoute\("marfen", "es"\)/);
+  assert.match(products, /getRoute\("marfen", "en"\)/);
+  assert.match(products, /screenshots:\s*\[/);
+  assert.match(products, /ogImageAlt:/);
+  assert.match(products, /Retail management/);
+  assert.match(products, /Gestión para comercios/);
   assert.match(studio, /id="products"/);
-  assert.match(studio, /getRoute\("marfen", lang\)/);
-  assert.match(studio, /href="https:\/\/marfen\.com\.ar\/"/);
+  assert.match(studio, /getProduct\("marfen"\)/);
+  assert.match(studio, /href=\{marfenProduct\.website\}/);
 });
 
 test("the engineering chapter covers four specialties without pitching services", () => {
@@ -69,9 +76,16 @@ test("the engineering chapter covers four specialties without pitching services"
 
 test("the biography separates current employment from Marfen and labels notes as in progress", () => {
   for (const { about, home } of Object.values(dictionaries)) {
-    assert.match(about.paragraphs[0], /desarrollador de software en Dam Squad|software developer at Dam Squad/);
-    assert.match(about.paragraphs[1], /Marfen, (un producto propio|a product of my own)/);
+    assert.match(about.paragraphs[0], /Full Stack Software Engineer en Dam Squad desde noviembre de 2025|Full Stack Software Engineer at Dam Squad since November 2025/);
+    assert.match(about.experience[0].organization, /Dam Squad/);
+    assert.match(about.experience[0].role, /Full Stack Software Engineer/);
+    assert.match(about.experience[0].period, /noviembre de 2025|November 2025/);
+    assert.equal(about.experience[0].type, "employment");
+    assert.equal(about.experience[1].organization, "Marfen");
+    assert.equal(about.experience[1].type, "own-product");
+    assert.match(about.paragraphs[1], /Marfen/);
     assert.match(about.primaryCta, /CV/);
+    assert.deepEqual(Object.keys(about.socialLabels), ["github", "linkedin", "x"]);
     assert.match(home.articles.title, /en preparación|in progress/i);
     assert.equal(home.articles.items.length, 3);
     assert.ok(home.articles.items.every(({ title, text }) => title && text.includes("Marfen")));
@@ -107,8 +121,13 @@ test("public personal copy avoids client names, confidential details, and invent
 
 test("the Marfen case describes a live own product with synthetic demonstration data", () => {
   assert.match(marfenCase, /Producto propio · En producción/);
-  assert.match(marfenCase, /Our product · Live/);
+  assert.match(marfenCase, /My own product · Live/);
+  assert.match(marfenCase, /comercio de mi familia/);
+  assert.match(marfenCase, /family-run shop/);
+  assert.match(marfenCase, /tenant and access boundary/);
+  assert.match(marfenCase, /tenant|límite de acceso/);
   assert.match(marfenCase, /datos sintéticos|synthetic/i);
+  assert.match(marfenCase, /does not present future functionality as available/);
   assert.doesNotMatch(marfenCase, /clientes reales|real customer|revenue growth|crecimiento de ingresos/i);
   assert.doesNotMatch(marfenCase, /ARCA|facturaci[oó]n electr[oó]nica|kioscos?|despensas?/i);
   assert.match(marfenCase, /Visitar marfen\.com\.ar/);

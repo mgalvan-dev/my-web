@@ -53,13 +53,6 @@ export interface SelectedWorkItem {
   imageAlt?: string;
 }
 
-export interface FeaturedProductLink {
-  name: string;
-  context: ProjectContext;
-  status: ProjectStatus;
-  label: string;
-}
-
 export interface MarfenCaseContent {
   eyebrow: string;
   title: string;
@@ -141,7 +134,6 @@ export interface Dictionary {
   projects: {
     title: string;
     intro: string;
-    featuredProduct: FeaturedProductLink;
     labels: SelectedWorkLabels;
     items: SelectedWorkItem[];
   };
@@ -157,7 +149,15 @@ export interface Dictionary {
     title: string;
     paragraphs: string[];
     primaryCta: string;
-    linkedinLabel: string;
+    socialLabels: Record<"github" | "linkedin" | "x", string>;
+    experienceTitle: string;
+    experience: {
+      organization: string;
+      role: string;
+      period: string;
+      description: string;
+      type: "employment" | "own-product";
+    }[];
   };
   faq: {
     title: string;

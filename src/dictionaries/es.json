@@ -101,12 +101,6 @@
   "projects": {
     "title": "Productos propios.",
     "intro": "Construyo productos que resuelven problemas concretos.",
-    "featuredProduct": {
-      "name": "Marfen",
-      "context": "own-product",
-      "status": "live",
-      "label": "Producto propio · En producción"
-    },
     "labels": {
       "contexts": {
         "own-product": "Producto propio",
@@ -167,11 +161,32 @@
   "about": {
     "title": "Ingeniería con mirada de producto.",
     "paragraphs": [
-      "Soy Marco Galván, desarrollador de software en Dam Squad. Mi trayectoria incluye desarrollo web y móvil, sistemas SaaS e ingeniería de producto.",
-      "También construyo Marfen, un producto propio. En este sitio comparto decisiones técnicas y aprendizajes de construir productos."
+      "Soy Marco Galván, Full Stack Software Engineer en Dam Squad desde noviembre de 2025. Mi experiencia incluye arquitectura de software, backend, desarrollo web y móvil, integraciones y construcción de productos.",
+      "También construyo Marfen, mi producto personal para la gestión de comercios."
     ],
     "primaryCta": "Pedime mi CV por email",
-    "linkedinLabel": "Ver LinkedIn"
+    "socialLabels": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "x": "X"
+    },
+    "experienceTitle": "En qué estoy trabajando",
+    "experience": [
+      {
+        "organization": "Dam Squad",
+        "role": "Full Stack Software Engineer",
+        "period": "Desde noviembre de 2025",
+        "description": "Mi empleo actual.",
+        "type": "employment"
+      },
+      {
+        "organization": "Marfen",
+        "role": "Producto personal",
+        "period": "En producción",
+        "description": "Construyo un producto de gestión para comercios.",
+        "type": "own-product"
+      }
+    ]
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -232,7 +247,7 @@
     "navigationLabel": "Navegación del pie de página"
   },
   "home": {
-    "heroContext": "Trabajo como desarrollador de software en Dam Squad y construyo Marfen, mi producto de gestión para comercios.",
+    "heroContext": "Actualmente trabajo como Full Stack Software Engineer en Dam Squad y construyo Marfen, mi producto personal.",
     "navLabel": "Navegación principal",
     "connect": "Conectemos",
     "marfen": {

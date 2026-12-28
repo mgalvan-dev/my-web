@@ -7,6 +7,7 @@ import ServiceGraphics from "./service-graphics.astro";
 import Split from "./split.astro";
 import HeroArches from "./hero-arches.astro";
 import { getRoute, getTranslation } from "../../data/routes.mjs";
+import { getProduct } from "../../data/products";
 import { CONTACT_EMAIL, PERSONAL_ROLE, SOCIAL_LINKS } from "../../consts";
 
 interface Props { dictionary: Dictionary; lang: Locale }
@@ -14,6 +15,8 @@ const { dictionary: d, lang } = Astro.props;
 const es = lang === "es";
 const { hero, navigation, projects, process, about } = d;
 const { marfen, engineering, articles, navLabel, connect, cvSubject } = d.home;
+const marfenProduct = getProduct("marfen");
+const marfenInfo = marfenProduct.locales[lang];
 const navLinks = [
   { href: "#projects", label: navigation.products },
   { href: "#articles", label: navigation.articles },
@@ -23,18 +26,20 @@ const graphics = ["web", "software", "automation", "ai"] as const;
 const homeRoute = getRoute("home", lang);
 const home = homeRoute.path;
 const translation = getTranslation(homeRoute, es ? "en" : "es");
-const caseHref = getRoute("marfen", lang).path;
+const caseHref = marfenProduct.caseStudyPath?.[lang] ?? getRoute("marfen", lang).path;
 const cvMail = `${CONTACT_EMAIL}?subject=${encodeURIComponent(cvSubject)}`;
 const lensFor = (natural: [number, number], region: [number, number, number]) => {
   const [width, height] = natural;
   const [x, y, w] = region;
   return `--lw:${((width / w) * 100).toFixed(2)}%;--lx:${((-x / width) * 100).toFixed(2)}%;--ly:${((-y / height) * 100).toFixed(2)}%`;
 };
-const shots = [
-  { base: "/studio/marfen-pos", natural: [2880, 1800] as [number, number], region: 880, lens: lensFor([2880, 1800], [2040, 150, 880]) },
-  { base: "/studio/marfen-inventory", natural: [2880, 2114] as [number, number], region: 1100, lens: lensFor([2880, 2114], [560, 540, 1100]) },
-  { base: "/studio/marfen-report", natural: [2880, 1800] as [number, number], region: 1100, lens: lensFor([2880, 1800], [600, 540, 1100]) },
-];
+const lensRegions: [number, number, number][] = [[2040, 150, 880], [560, 540, 1100], [600, 540, 1100]];
+const shots = marfenInfo.images.screenshots.map((image, index) => ({
+  ...image,
+  natural: [image.width, image.height] as [number, number],
+  region: lensRegions[index][2],
+  lens: lensFor([image.width, image.height], lensRegions[index]),
+}));
 const shotSizes = "(min-width: 1000px) 62vw, 100vw";
 const srcset = (base: string) => `${base}-720.webp 720w, ${base}-1440.webp 1440w, ${base}.webp 2880w`;
 const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1 ${i * 100 + 88} 68V100Z`).join("");
@@ -85,33 +90,34 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
         <h2 id="work-title" data-split><Split text={projects.title} /></h2>
         <div class="work__meta" data-reveal>
           <p>{projects.intro}</p>
-          <p class="status"><span class="dot" aria-hidden="true"></span><span>{projects.featuredProduct.label}</span></p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>{projects.labels.contexts["own-product"]} · {projects.labels.statuses[marfenProduct.status]}</span></p>
         </div>
       </div>
       <article id="products" class="work__track" data-track>
         <div class="shell stage" data-stage>
           <div class="stage__txt">
-            <h3 data-split data-vt="title"><Split text="Marfen." /></h3>
-            <p class="work__desc" data-reveal>{marfen.description}</p>
+            <p class="eyebrow" data-reveal>{marfenInfo.category}</p>
+            <h3 data-split data-vt="title"><Split text={`${marfenInfo.title}.`} /></h3>
+            <p class="work__desc" data-reveal>{marfenInfo.description}</p>
             <ol class="steps" aria-label={marfen.stepsLabel}>
               {marfen.steps.map(({ title, text }, i) => <li><button class="step" type="button" data-step={i} aria-current={i === 0 ? "step" : undefined}><span class="step__n" aria-hidden="true">0{i + 1}</span><span class="step__t">{title}</span><span class="step__c">{text}</span></button></li>)}
             </ol>
             <div class="work__links" data-reveal>
-              <a class="lnk lnk--out" href={caseHref} data-analytics-event="product_click" data-analytics-placement="case_study">{marfen.caseLabel} <span aria-hidden="true">↗</span></a>
-              <a class="lnk lnk--out" href="https://marfen.com.ar/" data-analytics-event="product_click" data-analytics-placement="marfen_site">{marfen.siteLabel} <span aria-hidden="true">↗</span></a>
+              <a class="lnk lnk--out" href={caseHref} data-analytics-event="product_click" data-analytics-placement="case_study">{marfenInfo.links.caseStudyLabel} <span aria-hidden="true">↗</span></a>
+              <a class="lnk lnk--out" href={marfenProduct.website} data-analytics-event="product_click" data-analytics-placement="marfen_site">{marfenInfo.links.websiteLabel} <span aria-hidden="true">↗</span></a>
               <a class="cta-skip" href="#services">{marfen.skipLabel} <span aria-hidden="true">↓</span></a>
             </div>
             <p class="notice">{marfen.synthetic}</p>
           </div>
           <div class="shots" data-shots data-step="0">
-            <img class="peek" src="/studio/marfen-report-1440.webp" srcset={`/studio/marfen-report-720.webp 720w, /studio/marfen-report-1440.webp 1440w`} sizes={shotSizes} alt="" aria-hidden="true" width="1440" height="900" loading="lazy" decoding="async" />
+            <img class="peek" src={`${marfenInfo.images.screenshots[2].base}-1440.webp`} srcset={srcset(marfenInfo.images.screenshots[2].base)} sizes={shotSizes} alt="" aria-hidden="true" width={marfenInfo.images.screenshots[2].width} height={marfenInfo.images.screenshots[2].height} loading="lazy" decoding="async" />
             {shots.map((shot, i) => (
               <figure class={i === 0 ? "shot is-on" : "shot"}>
-                <img src={`${shot.base}-1440.webp`} srcset={srcset(shot.base)} sizes={shotSizes} alt={marfen.steps[i].alt} width={shot.natural[0]} height={shot.natural[1]} loading="lazy" decoding="async" data-stage-img data-vt={i === 0 ? "shot" : undefined} />
+                <img src={`${shot.base}-1440.webp`} srcset={srcset(shot.base)} sizes={shotSizes} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" data-stage-img data-vt={i === 0 ? "shot" : undefined} />
                 <figcaption>{marfen.steps[i].text}</figcaption>
               </figure>
             ))}
-            <figure class="mob"><img src="/studio/marfen-mobile-390.webp" srcset="/studio/marfen-mobile-390.webp 390w, /studio/marfen-mobile.webp 780w" sizes="(min-width: 1000px) 164px, 150px" alt={marfen.mobileAlt} width="780" height="1688" loading="lazy" decoding="async" data-stage-img /></figure>
+            <figure class="mob"><img src={marfenInfo.images.mobile.src} srcset={marfenInfo.images.mobile.srcset} sizes="(min-width: 1000px) 164px, 150px" alt={marfenInfo.images.mobile.alt} width={marfenInfo.images.mobile.width} height={marfenInfo.images.mobile.height} loading="lazy" decoding="async" data-stage-img /></figure>
             <div class="lens" aria-hidden="true" data-lens>
               {shots.map((shot, i) => <span class={i === 0 ? "lens__i is-on" : "lens__i"} style={shot.lens}><img src={`${shot.base}-1440.webp`} srcset={`${shot.base}-1440.webp 1440w, ${shot.base}.webp 2880w`} sizes={`(min-resolution: 1.5dppx) ${Math.round((shot.natural[0] / shot.region) * 520)}px, 1000px`} alt="" width={shot.natural[0]} height={shot.natural[1]} loading="lazy" decoding="async" data-stage-img /></span>)}
               <span class="lens__tag">{marfen.lensLabel}</span>
@@ -172,12 +178,28 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
         <h2 id="who-title" data-split><Split text={about.title} /></h2>
         {about.paragraphs.map((paragraph) => <p class="who__p" data-reveal>{paragraph}</p>)}
         <div class="who__name" data-reveal><strong>Marco Galván</strong><span lang="en">{PERSONAL_ROLE}</span></div>
-        <div class="socials" data-reveal><a class="lnk lnk--out" href={cvMail}>{about.primaryCta} <span aria-hidden="true">↗</span></a><a class="lnk lnk--out" href={SOCIAL_LINKS.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><a class="lnk lnk--out" href={SOCIAL_LINKS.github}>GitHub <span aria-hidden="true">↗</span></a><a class="lnk lnk--out" href={SOCIAL_LINKS.x}>X <span aria-hidden="true">↗</span></a></div>
+        <div class="who__experience" data-reveal>
+          <h3>{about.experienceTitle}</h3>
+          <dl>
+            {about.experience.map((item) => (
+              <div class="who__experience-item">
+                <dt><strong>{item.organization}</strong><span>{item.role}</span></dt>
+                <dd>{item.description}<small>{item.period}</small></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="socials" data-reveal>
+          <a class="lnk lnk--out" href={cvMail}>{about.primaryCta} <span aria-hidden="true">↗</span></a>
+          <a class="lnk lnk--out" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">{about.socialLabels.linkedin} <span aria-hidden="true">↗</span></a>
+          <a class="lnk lnk--out" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">{about.socialLabels.github} <span aria-hidden="true">↗</span></a>
+          <a class="lnk lnk--out" href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer">{about.socialLabels.x} <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
     <section class="shell faq" id="articles" aria-labelledby="articles-title">
-      <div id="faq"><h2 id="articles-title">{articles.title}</h2><a class="lnk lnk--out" href={caseHref}>{marfen.caseLabel} <span aria-hidden="true">↗</span></a></div>
+      <div id="faq"><h2 id="articles-title">{articles.title}</h2><a class="lnk lnk--out" href={caseHref}>{marfenInfo.links.caseStudyLabel} <span aria-hidden="true">↗</span></a></div>
       <div class="faq__list">{articles.items.map(({ title, text }) => <details><summary>{title}</summary><p>{text}</p></details>)}</div>
     </section>
 

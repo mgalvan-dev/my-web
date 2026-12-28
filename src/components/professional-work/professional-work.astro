@@ -1,14 +1,19 @@
 ---
 import type { Dictionary } from "../../models/dictionary.model";
 import ProductCard from "../product-card/product-card.astro";
+import { getProduct } from "../../data/products";
 import styles from "./professional-work.module.css";
+import type { Locale } from "../../models/dictionary.model";
 
 interface Props {
     dictionary: Dictionary["projects"];
+    lang: Locale;
 }
 
-const { dictionary } = Astro.props;
-const { featuredProduct, labels } = dictionary;
+const { dictionary, lang } = Astro.props;
+const featuredProduct = getProduct("marfen");
+const featuredProductLocale = featuredProduct.locales[lang];
+const { labels } = dictionary;
 ---
 
 <section id="projects" class={styles.section} aria-labelledby="projects-title">
@@ -19,10 +24,10 @@ const { featuredProduct, labels } = dictionary;
 
     <p class={styles.product_link}>
         <span class={styles.product_context}>
-            {labels.contexts[featuredProduct.context]} · {labels.statuses[featuredProduct.status]}
+            {labels.contexts[featuredProduct.ownership]} · {labels.statuses[featuredProduct.status]}
         </span>
-        <span class={styles.product_name}>{featuredProduct.name}</span>
-        <a class={styles.product_anchor} href="#products">{featuredProduct.label}</a>
+        <span class={styles.product_name}>{featuredProductLocale.title}</span>
+        <a class={styles.product_anchor} href={featuredProduct.caseStudyPath?.[lang] ?? "#products"}>{featuredProductLocale.links.caseStudyLabel}</a>
     </p>
 
     <div class={styles.grid}>
