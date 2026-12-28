@@ -18,9 +18,12 @@ after(async () => {
   await server?.stop();
 });
 
-const openPage = async (path, width = 1280, height = 900) => {
+const openPage = async (path, width = 1280, height = 900, theme = "dark") => {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
+  if (theme === "light") {
+    await context.addInitScript(() => localStorage.setItem("mgalvan-theme", "light"));
+  }
   const page = await context.newPage();
   await page.goto(server.baseUrl + path, { waitUntil: "networkidle" });
   return { page, context };
@@ -159,12 +162,17 @@ test("footer language and X links have non-overlapping targets and visible keybo
 for (const route of PUBLIC_ROUTES) {
   for (const width of widths) {
     test(`text and control contrast meet WCAG AA on ${route.path} at ${width}px`, async () => {
-      const { page, context } = await openPage(route.path, width);
-      const result = await page.evaluate(measureContrast);
-      assert.ok(result.checked > 25, `only ${result.checked} text elements were checked`);
-      assert.deepEqual(result.failures, []);
-      assert.deepEqual(result.controlFailures, []);
-      await context.close();
+      await Promise.all(["dark", "light"].map(async (theme) => {
+        const { page, context } = await openPage(route.path, width, 900, theme);
+        try {
+          const result = await page.evaluate(measureContrast);
+          assert.ok(result.checked > 25, `only ${result.checked} text elements were checked`);
+          assert.deepEqual(result.failures, [], theme + ": " + result.failures.join(", "));
+          assert.deepEqual(result.controlFailures, [], theme + ": " + result.controlFailures.join(", "));
+        } finally {
+          await context.close();
+        }
+      }));
     });
   }
 }

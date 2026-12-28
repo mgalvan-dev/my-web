@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
 import "../../styles/arcos.css";
 import { marfenCase } from "../../data/marfen-case";
 import { getRoute, getTranslation } from "../../data/routes.mjs";
@@ -71,7 +72,7 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
             <a href={`${home}#projects`}>{labels.products}</a>
             {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={labels.language}>{es ? "EN" : "ES"}</a>}
             <a class="nav-cta" href={`${home}#contact`} data-analytics-event="contact_cta_click" data-analytics-placement="case_nav">{content.contactCta} <span aria-hidden="true">↗</span></a>
-        </nav>
+        <ThemeToggle {lang} /></nav>
     </header>
 
     <main id="main">

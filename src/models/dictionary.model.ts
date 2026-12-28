@@ -179,6 +179,7 @@ export interface Dictionary {
     navigationLabel: string;
   };
   home: {
+    heroContext: string;
     navLabel: string;
     connect: string;
     marfen: {

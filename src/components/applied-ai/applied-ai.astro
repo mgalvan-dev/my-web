@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
 import "../../styles/arcos.css";
 import "./applied-ai.css";
 import AiVisual from "./ai-visual.astro";
@@ -20,7 +21,7 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
   <a class="skip" href="#main">{t.skip}</a>
   <header class="hdr shell">
     <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
-    <nav class="cnav ai-nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></nav>
+    <nav class="cnav ai-nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><ThemeToggle {lang} /></nav>
   </header>
   <main id="main">
     <section class="ai-hero shell" aria-labelledby="ai-title">

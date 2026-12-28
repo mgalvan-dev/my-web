@@ -18,7 +18,7 @@
 .pt-situations li { display: grid; grid-template-columns: 42px 1fr; gap: 18px; align-items: start; border-top: 1px solid #6b8270; padding: 22px 0; }
 .pt-situations span, .pt-number, .pt-principles__grid span, .pt-stage__steps li > span { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
 .pt-challenge .pt-situations span { color: #91b497; }
-.pt-number, .pt-stage__steps li > span { color: var(--green-d); }
+.pt-number, .pt-stage__steps li > span { color: var(--site-accent); }
 .pt-situations p { font-size: clamp(19px, 1.9vw, 28px); line-height: 1.22; letter-spacing: -.035em; }
 .pt-modes { padding-block: 120px 100px; }
 .pt-modes h2 { max-width: 20ch; margin: 30px 0 64px; }
@@ -35,21 +35,21 @@
 .pt-flow__head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 8vw; align-items: end; }
 .pt-flow__head .eyebrow { grid-column: 1 / -1; }
 .pt-flow__head h2 { max-width: 12ch; }
-.pt-flow__head p:last-child { max-width: 48ch; color: #2d3a31; }
+.pt-flow__head p:last-child { max-width: 48ch; color: var(--site-text-muted); }
 .pt-stage { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(30px, 5vw, 80px); margin-top: 64px; align-items: start; }
 .pt-stage__scene { margin: 0; }
-.partnerships .pt-stage__tag { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--green-d); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.partnerships .pt-stage__tag { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--site-accent); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .pt-stage__scene .pt-visual { max-height: calc(100svh - 170px); margin-inline: auto; }
 .pt-stage__steps { list-style: none; padding: 0; margin: 0; }
 .pt-stage__steps li { display: grid; grid-template-columns: 48px 1fr; gap: 18px; border-top: 1px solid #b4c8b5; padding: 24px 0; }
 .pt-stage__steps h3 { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.045em; line-height: 1.1; margin-bottom: 8px; }
-.pt-stage__steps p { color: #3c4a40; max-width: 40ch; }
-.partnerships .pt-stage__caption { margin-top: 34px; color: #3c4a40; font-size: 13px; line-height: 1.5; }
+.pt-stage__steps p { color: var(--site-text-muted); max-width: 40ch; }
+.partnerships .pt-stage__caption { margin-top: 34px; color: var(--site-text-muted); font-size: 13px; line-height: 1.5; }
 .pt-stage.is-live .pt-stage__scene { position: sticky; top: clamp(16px, 7svh, 64px); }
 .pt-stage.is-live .pt-stage__steps { padding-top: 30svh; }
 .pt-stage.is-live .pt-stage__steps li { min-height: clamp(180px, 32svh, 320px); align-content: center; transition: border-color .4s ease; }
-.pt-stage.is-live .pt-stage__steps li.is-active { border-top-color: var(--forest); box-shadow: 0 -1px 0 var(--forest); }
-.pt-stage.is-live .pt-stage__steps li.is-active > span { color: var(--forest); }
+.pt-stage.is-live .pt-stage__steps li.is-active { border-top-color: var(--site-accent); box-shadow: 0 -1px 0 var(--forest); }
+.pt-stage.is-live .pt-stage__steps li.is-active > span { color: var(--site-accent); }
 .pt-proof { padding-block: 120px 100px; }
 .pt-proof__head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 8vw; align-items: end; margin-bottom: 64px; }
 .pt-proof__head .eyebrow { grid-column: 1 / -1; }
@@ -59,7 +59,7 @@
 .pt-proof__cards article { display: flex; flex-direction: column; align-items: flex-start; }
 .pt-proof__cards h3 { font-size: clamp(28px, 3vw, 44px); letter-spacing: -.055em; line-height: 1.05; margin: 4px 0 12px; }
 .partnerships .pt-proof__cards article > p:not(.pt-proof__tag) { max-width: 46ch; color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
-.partnerships .pt-proof__tag { margin-top: 22px; color: var(--green-d); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.partnerships .pt-proof__tag { margin-top: 22px; color: var(--site-accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .pt-browser { width: 100%; margin: 0; border: 1px solid #78977e; border-radius: 12px; overflow: hidden; background: #f6f4ee; box-shadow: 0 30px 50px -36px rgba(21, 35, 27, .55); }
 .pt-browser__bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #e9e6dd; border-bottom: 1px solid #cfd3c9; }
 .pt-browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: #b9c1b5; }

@@ -200,9 +200,9 @@ test("motion is token-driven, reduced-motion aware, passive and never hides cont
 });
 
 test("the sticky Marfen chapter keeps native scroll, a short track and an escape to services", () => {
-  const trackRule = arcos.match(/\.stage-on \.work__track \{ height: (\d+)vh; \}/);
+  const trackRule = arcos.match(/\.stage-on \.work__track \{ height: (\d+)svh; \}/);
   assert.ok(trackRule, "sticky track height is declared");
-  assert.ok(Number(trackRule[1]) >= 230 && Number(trackRule[1]) <= 260, `track ${trackRule[1]}vh`);
+  assert.ok(Number(trackRule[1]) >= 215 && Number(trackRule[1]) <= 230, `track ${trackRule[1]}vh`);
   assert.match(arcos, /\.stage-on \.stage \{ position: sticky;/);
   assert.match(studio, /class="cta-skip" href="#services"/);
   assert.match(motionScript, /syncStage/);

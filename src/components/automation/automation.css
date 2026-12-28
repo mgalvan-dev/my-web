@@ -12,7 +12,7 @@
 .auto-challenge ul { padding: 0; margin: 0; list-style: none; }
 .auto-challenge li { display: grid; grid-template-columns: 42px 1fr; gap: 18px; border-top: 1px solid #6b8270; padding: 22px 0; font-size: clamp(20px, 2vw, 30px); line-height: 1.2; letter-spacing: -.04em; }
 .auto-challenge li span, .auto-number, .auto-process li > span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
-.auto-number { color: var(--forest); }
+.auto-number { color: var(--site-accent); }
 .auto-capabilities { padding-block: 120px; }
 .auto-capabilities h2 { max-width: 14ch; margin: 30px 0 64px; }
 .auto-capabilities__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }

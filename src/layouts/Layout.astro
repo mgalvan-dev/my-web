@@ -2,6 +2,7 @@
 import "@fontsource/geist-sans/400.css";
 import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-sans/700.css";
+import "../styles/theme.css";
 import "../styles/motion.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -154,8 +155,16 @@ const structuredData = {
             name="robots"
             content={robotsContent}
         />
-        <meta name="theme-color" content="#f6f4ee" />
+        <meta name="theme-color" content="#090d0b" />
         <script is:inline>
+            try {
+                if (localStorage.getItem("mgalvan-theme") === "light") {
+                    document.documentElement.dataset.theme = "light";
+                    document.querySelector('meta[name="theme-color"]').content = "#f6f4ee";
+                }
+            } catch {
+                // The default theme also works with storage disabled.
+            }
             document.documentElement.classList.add("js");
             setTimeout(function () {
                 if (!document.documentElement.hasAttribute("data-motion")) document.documentElement.classList.add("rev-all");
@@ -221,25 +230,14 @@ const structuredData = {
         <slot />
         <script>
             import "../scripts/footer-reveal";
+            import "../scripts/theme";
         </script>
     </body>
 </html>
 
 <style is:global>
     :root {
-        background-color: #f6f4ee;
-        color: #191e1b;
-        color-scheme: light;
         font-family: "Geist Sans", sans-serif;
-        --site-bg: #f6f4ee;
-        --site-surface: #f6f4ee;
-        --site-surface-raised: #ebece4;
-        --site-text: #191e1b;
-        --site-text-muted: #505951;
-        --site-border: #c9d0c7;
-        --site-border-strong: #98a79b;
-        --site-border-input: #5f7063;
-        --site-accent: #365f42;
         --site-container: 1120px;
         --site-radius-sm: 0.65rem;
         --site-radius-md: 1rem;

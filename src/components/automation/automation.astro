@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
 import "../../styles/arcos.css";
 import "./automation.css";
 import { automation } from "../../data/automation";
@@ -21,7 +22,7 @@ const capabilityVisuals = ["process", "integration", "sync", "ai"] as const;
       <a href={home}>{t.home}</a>
       {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}
       <a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a>
-    </nav>
+    <ThemeToggle {lang} /></nav>
   </header>
   <main id="main">
     <section class="auto-hero shell" aria-labelledby="auto-title">

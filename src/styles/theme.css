@@ -1,0 +1,64 @@
+@font-face {
+    font-family: "Geist Mono";
+    src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --paper: #090d0b;
+    --paper2: #101612;
+    --forest: #101a14;
+    --mist: #171f19;
+    --line: #29362d;
+    --green: #557c60;
+    --green-d: #365f42;
+    --sage: #a9c6a6;
+    --ink: #edf2ee;
+    --muted: #a1afa5;
+    --site-text-subtle: #7e8e83;
+    --site-bg: var(--paper);
+    --site-surface: var(--paper2);
+    --site-surface-raised: var(--mist);
+    --site-text: var(--ink);
+    --site-text-muted: var(--muted);
+    --site-border: var(--line);
+    --site-border-strong: #526b5a;
+    --site-border-input: #647a6c;
+    --site-accent: var(--sage);
+    --site-focus: var(--sage);
+    --site-field: var(--paper);
+    --site-contact: #142019;
+    --site-arch-line: #34493c;
+    --site-action-hover: #d9e7d9;
+    --site-mono: "Geist Mono", ui-monospace, monospace;
+    --site-label: 0.75rem;
+    --site-copy: 1rem;
+    --site-lead: clamp(1rem, 1.35vw, 1.1875rem);
+    color: var(--site-text);
+    background: var(--site-bg);
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    --paper: #f6f4ee;
+    --paper2: #ebece4;
+    --forest: #15231b;
+    --mist: #d9e7d9;
+    --line: #c9d0c7;
+    --ink: #191e1b;
+    --muted: #505951;
+    --site-text-subtle: #505951;
+    --site-surface: var(--paper);
+    --site-surface-raised: var(--paper2);
+    --site-border-strong: #98a79b;
+    --site-border-input: #5f7063;
+    --site-accent: var(--green-d);
+    --site-focus: var(--green-d);
+    --site-field: #fff;
+    --site-contact: var(--mist);
+    --site-arch-line: transparent;
+    --site-action-hover: var(--green-d);
+    color-scheme: light;
+}

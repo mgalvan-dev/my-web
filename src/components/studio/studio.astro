@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
 import "../../styles/arcos.css";
 import type { Dictionary, Locale } from "../../models/dictionary.model";
 import ContactCta from "../contact-cta/contact-cta.astro";
@@ -43,7 +44,7 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
   <div class="progress" aria-hidden="true" data-progress></div>
   <header class="hdr shell" id="top">
     <a class="brand" href={home} aria-label="Marco Galván · mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>Marco Galván</small></span></a>
-    <nav aria-label={navLabel}>
+    <nav class="home-nav" aria-label={navLabel}>
       <details class="menu" open>
         <summary>{navigation.menuLabel}</summary>
         <div class="menu__links">
@@ -51,16 +52,20 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
         </div>
       </details>
       <script is:inline>if (matchMedia("(max-width: 760px)").matches) document.currentScript.previousElementSibling.removeAttribute("open");</script>
+      <ThemeToggle {lang} />
     </nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero__in">
         <div class="hero__copy">
-          <p class="eyebrow" data-hero style="--d:0ms"><span class="dot" aria-hidden="true"></span><span>{hero.eyebrow} · <span lang="en">{PERSONAL_ROLE}</span></span></p>
+          <div class="hero__identity" data-hero style="--d:0ms">
+            <p class="hero__name">{hero.eyebrow}</p>
+            <p class="eyebrow" lang="en"><span class="dot" aria-hidden="true"></span>{PERSONAL_ROLE}</p>
+          </div>
           <h1 id="hero-title"><Split text={hero.title} /></h1>
           <div class="hero__row" data-hero style="--d:650ms">
-            <p>{hero.description}</p>
+            <div class="hero__intro"><p>{hero.description}</p><p>{d.home.heroContext}</p></div>
             <div class="actions">
               <a class="btn" href="#projects" data-analytics-event="product_click" data-analytics-placement="hero">{hero.primaryCta} <span aria-hidden="true">↓</span></a>
               <a class="lnk" href="#articles">{hero.secondaryCta} <span aria-hidden="true">↓</span></a>

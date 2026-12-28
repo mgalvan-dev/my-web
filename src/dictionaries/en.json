@@ -232,6 +232,7 @@
     "navigationLabel": "Footer navigation"
   },
   "home": {
+    "heroContext": "I work as a software developer at Dam Squad and build Marfen, my own retail management product.",
     "navLabel": "Main navigation",
     "connect": "Connect",
     "marfen": {

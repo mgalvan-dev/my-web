@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
 import "../../styles/arcos.css";
 import "./custom-software.css";
 import SoftwareVisual from "./software-visual.astro";
@@ -23,7 +24,7 @@ const contact = `${home}?service=software#contact`;
       <a href={marfen}>{content.navWork}</a>
       {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={content.switchLabel}>{translation.lang.toUpperCase()}</a>}
       <a class="nav-cta" href={contact}>{content.action} <span aria-hidden="true">↗</span></a>
-    </nav>
+    <ThemeToggle {lang} /></nav>
   </header>
   <main id="main">
     <section class="software-hero shell" aria-labelledby="software-title">
