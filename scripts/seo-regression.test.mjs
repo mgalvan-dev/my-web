@@ -133,14 +133,16 @@ test("duplicate index.html URLs redirect permanently to their canonical form", a
   assert.ok(redirects.some(({ source, destination, permanent }) => source === "/:path*/index.html" && destination === "/:path*/" && permanent));
 });
 
-test("internal links connect the home, published articles and the localized Marfen case", () => {
+test("internal links connect the home, published articles and the localized Marfen case", async () => {
+  const siteFooter = await read("src/components/site-chrome/SiteFooter.astro");
   assert.match(studio, /href=\{caseHref\} data-analytics-event="product_click" data-analytics-placement="case_study"/);
   assert.match(dictionaries.es.home.marfen.caseLabel, /Ver caso de estudio de Marfen/);
   assert.match(dictionaries.en.home.marfen.caseLabel, /View the Marfen case study/);
   assert.match(studio, /id="articles"[\s\S]*href=\{blogPath\(lang\)\}/);
   assert.match(studio, /getPublishedArticles\(lang\)/);
-  assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
+  assert.match(siteFooter, /\["projects", navigation\.products\]/);
+  assert.match(siteFooter, /\["articles", navigation\.articles\]/);
 });
 
 test("commercial intent is measured with approved events and never with personal data", async () => {
@@ -148,7 +150,7 @@ test("commercial intent is measured with approved events and never with personal
     [studio, "product_click", "case_study"],
     [studio, "product_click", "marfen_site"],
     [studioCase, "product_click", "marfen_site_case"],
-    [studioCase, "contact_cta_click", "case_nav"],
+    [await read("src/components/site-chrome/SiteHeader.astro"), "contact_cta_click", "nav"],
     [studioCase, "contact_cta_click", "case_cta"],
   ];
   for (const [source, name, placement] of placements) {

@@ -1,29 +1,17 @@
 ---
-import ThemeToggle from "../theme-toggle/theme-toggle.astro";
-import "../../styles/arcos.css";
 import "./automation.css";
 import { automation } from "../../data/automation";
-import { getRoute, getTranslation } from "../../data/routes.mjs";
+import { getRoute } from "../../data/routes.mjs";
 import AutomationVisual from "./automation-visual.astro";
 
 interface Props { lang: "en" | "es" }
 const { lang } = Astro.props;
 const t = automation[lang];
 const home = getRoute("home", lang).path;
-const translation = getTranslation(getRoute("automation", lang), lang === "es" ? "en" : "es");
 const contact = `${home}?service=automation#contact`;
 const capabilityVisuals = ["process", "integration", "sync", "ai"] as const;
 ---
 <div class="ar auto">
-  <a class="skip" href="#main">{t.skip}</a>
-  <header class="hdr shell">
-    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
-    <nav class="cnav auto__nav" aria-label={t.nav}>
-      <a href={home}>{t.home}</a>
-      {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}
-      <a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a>
-    <ThemeToggle {lang} /></nav>
-  </header>
   <main id="main">
     <section class="auto-hero shell" aria-labelledby="auto-title">
       <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{t.eyebrow}</p><h1 id="auto-title">{t.title}</h1><p class="auto-lead">{t.intro}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div>
@@ -64,7 +52,6 @@ const capabilityVisuals = ["process", "integration", "sync", "ai"] as const;
     <section class="auto-faq shell" aria-labelledby="auto-faq-title"><h2 id="auto-faq-title">{t.faqTitle}</h2><div>{t.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
     <section class="auto-close" aria-labelledby="auto-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="auto-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div></section>
   </main>
-  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
 </div>
 <script>
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {

@@ -1,0 +1,78 @@
+---
+import type { Dictionary, Locale } from "../../models/dictionary.model";
+import ThemeToggle from "../theme-toggle/theme-toggle.astro";
+import enJson from "../../dictionaries/en.json";
+import esJson from "../../dictionaries/es.json";
+
+interface AlternateLanguage { lang: string; href: string }
+
+interface Props {
+  lang: Locale;
+  page?: "home" | "case" | "blog" | "article";
+  alternates?: AlternateLanguage[];
+  contactService?: string;
+}
+
+const { lang, page, alternates = [], contactService } = Astro.props;
+const dictionary = (lang === "es" ? esJson : enJson) as Dictionary;
+const { navigation, home } = dictionary;
+const es = lang === "es";
+const homePath = es ? "/es/" : "/";
+const translation = alternates.find((item) => item.lang !== lang && ["en", "es"].includes(item.lang));
+const languageHref = translation?.href ?? (es ? "/" : "/es/");
+const isHome = Astro.url.pathname === homePath;
+const sectionHref = (id: string) => isHome ? `#${id}` : `${homePath}#${id}`;
+const contactHref = contactService ? `${homePath}?service=${encodeURIComponent(contactService)}#contact` : sectionHref("contact");
+const navLinks = [
+  { id: "projects", href: sectionHref("projects"), label: navigation.products, active: page === "case" },
+  { id: "articles", href: sectionHref("articles"), label: navigation.articles, active: page === "blog" || page === "article" },
+  { id: "about", href: sectionHref("about"), label: navigation.about, active: false },
+];
+---
+
+<a class="skip" href="#main">{navigation.skipLink}</a>
+<header class="hdr shell" id="top">
+  <a class="brand" href={homePath} aria-label="Marco Galván · mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>Marco Galván</small></span></a>
+  <nav class="home-nav" aria-label={home.navLabel}>
+    <details class="menu" data-site-navigation open>
+      <summary>{navigation.menuLabel}</summary>
+      <div class="menu__links">
+        {navLinks.map(({ href, label, active }) => <a href={href} aria-current={active ? "location" : undefined}>{label}</a>)}
+        <a class="nav-cta" href={contactHref} data-analytics-event="contact_cta_click" data-analytics-placement="nav">{navigation.contact} <span aria-hidden="true">↗</span></a>
+        <a class="lang" href={languageHref} hreflang={translation?.lang ?? (es ? "en" : "es")} lang={translation?.lang ?? (es ? "en" : "es")} data-language-switch aria-label={navigation.languageLabel}>{es ? "EN" : "ES"}</a>
+      </div>
+    </details>
+    <ThemeToggle {lang} />
+  </nav>
+</header>
+
+<script is:inline>
+  const menu = document.querySelector("[data-site-navigation]");
+  const mobileViewport = window.matchMedia("(max-width: 760px)");
+
+  if (menu instanceof HTMLDetailsElement) {
+    const syncMenuState = () => { menu.open = !mobileViewport.matches; };
+    syncMenuState();
+    mobileViewport.addEventListener("change", syncMenuState);
+    menu.addEventListener("click", (event) => {
+      if (!mobileViewport.matches || !(event.target instanceof Element)) return;
+      if (event.target.closest('.menu__links a[href*="#"]')) menu.open = false;
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !mobileViewport.matches || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (mobileViewport.matches && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[data-language-switch]');
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const id = window.location.hash.slice(1);
+    if (id && document.getElementById(id) && link.pathname === (document.documentElement.lang === "es" ? "/" : "/es/")) link.hash = id;
+  });
+</script>

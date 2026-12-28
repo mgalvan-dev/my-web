@@ -37,3 +37,15 @@ export function getAlternates(route, inventory = routes) {
 export function getTranslation(route, lang) {
   return routes.find((item) => item.id === route.id && item.lang === lang && item.published && item.indexable === route.indexable);
 }
+
+export function getContactService(path) {
+  const route = routes.find((item) => item.path === path && item.published);
+  const serviceByRoute = {
+    "custom-software": "software",
+    "automation": "automation",
+    "applied-ai": "ai",
+    "web-development": "web",
+    "partnership": "partnership",
+  };
+  return route ? serviceByRoute[route.id] : undefined;
+}

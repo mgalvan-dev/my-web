@@ -99,17 +99,20 @@ test("the inventory has sixteen indexable pages and two non-indexable CVs", () =
 test("the page reuses the shared footer behaviour and the existing contact form", async () => {
   const component = await read("src/components/partnerships/partnerships.astro");
   assert.match(component, /\?service=partnership#contact/);
-  assert.match(component, /<footer class="foot">/);
+  assert.doesNotMatch(component, /<footer class="foot">|<header class="hdr/);
   assert.doesNotMatch(component, /footer-reveal|IntersectionObserver\([^)]*foot/);
   assert.doesNotMatch(component, /<form|_actions/);
   const layout = await read("src/layouts/Layout.astro");
+  assert.match(layout, /<SiteHeader lang=\{lang\}/);
+  assert.match(layout, /<SiteFooter lang=\{lang\}/);
   assert.match(layout, /import "\.\.\/scripts\/footer-reveal"/);
 });
 
 test("the home offers professional contact without promoting the partnerships landing", async () => {
   const studio = await read("src/components/studio/studio.astro");
   assert.doesNotMatch(studio, /getRoute\("partnership"|\/partnerships\/|\/colaboraciones\//);
-  assert.match(studio, /href="#contact"/);
+  const header = await read("src/components/site-chrome/SiteHeader.astro");
+  assert.match(header, /sectionHref\("contact"\)/);
 });
 
 test("vercel.json sends baseline security headers for every path and keeps the robots rules", async () => {

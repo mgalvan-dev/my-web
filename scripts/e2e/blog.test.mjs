@@ -51,13 +51,27 @@ test("blog stays empty without publications and renders translated Markdown/MDX 
       for (const [width, height] of [[390, 844], [1440, 960]]) {
         for (const theme of ["dark", "light"]) {
           const context = await browser.newContext({ viewport: { width, height } });
-          await context.addInitScript((savedTheme) => localStorage.setItem("mgalvan-theme", savedTheme), theme);
+          await context.addInitScript((savedTheme) => {
+            if (sessionStorage.getItem("__qaThemeInitialized")) return;
+            localStorage.setItem("mgalvan-theme", savedTheme);
+            sessionStorage.setItem("__qaThemeInitialized", "true");
+          }, theme);
           const page = await context.newPage();
           page.on("pageerror", (error) => errors.push(error.message));
           await page.goto(server.baseUrl + indexPath, { waitUntil: "networkidle" });
           assert.equal(await page.locator("html").getAttribute("lang"), locale);
           assert.equal(await page.locator("html").evaluate((element) => getComputedStyle(element).colorScheme), theme);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${locale} index ${width}px`);
+          assert.equal(await page.locator("header.hdr .brand .mark").count(), 1);
+          assert.equal(await page.locator("footer.foot .foot__w").count(), 1);
+          assert.equal(await page.locator("[data-theme-toggle]").count(), 1);
+          assert.equal(await page.locator(".skip").getAttribute("href"), "#main");
+          assert.equal(await page.locator('.menu__links a[aria-current="location"]').count(), 1);
+          assert.equal(await page.locator('.menu__links a[aria-current="location"]').getAttribute("href"), locale === "es" ? "/es/#articles" : "/#articles");
+          for (const [section, id] of [["products", "projects"], ["about", "about"], ["contact", "contact"]]) {
+            const expectedHome = locale === "es" ? "/es/" : "/";
+            assert.equal(await page.locator(`.menu__links a[href="${expectedHome}#${id}"]`).count(), 1, `${locale} ${section} route`);
+          }
 
           await page.goto(server.baseUrl + articlePath, { waitUntil: "networkidle" });
           assert.equal(await page.locator("html").getAttribute("lang"), locale);
@@ -79,6 +93,22 @@ test("blog stays empty without publications and renders translated Markdown/MDX 
           assert.equal(await page.locator('link[hreflang="es"]').count(), 1);
           assert.ok((await page.locator("script[type='application/ld+json']").innerText()).includes('"BlogPosting"'));
           if (locale === "en") assert.match(await page.locator(".blog-prose").innerText(), /test-only/);
+          assert.equal(await page.locator("header.hdr .brand .mark").count(), 1);
+          assert.equal(await page.locator("footer.foot .foot__w").count(), 1);
+          assert.equal(await page.locator('.menu__links a[aria-current="location"]').getAttribute("href"), locale === "es" ? "/es/#articles" : "/#articles");
+
+          if (width === 390) {
+            const themeToggle = page.locator("[data-theme-toggle]");
+            await themeToggle.click();
+            const changedTheme = theme === "dark" ? "light" : "dark";
+            assert.equal(await page.evaluate(() => localStorage.getItem("mgalvan-theme")), changedTheme);
+            await page.locator(".menu summary").click();
+            await page.locator(`.menu__links a[href="${locale === "es" ? "/es/" : "/"}#projects"]`).click();
+            await page.waitForURL(`**${locale === "es" ? "/es/" : "/"}#projects`);
+            await page.waitForFunction((expected) => getComputedStyle(document.documentElement).colorScheme === expected, changedTheme);
+            assert.equal(await page.locator("html").evaluate((element) => getComputedStyle(element).colorScheme), changedTheme);
+            assert.equal(await page.locator("header.hdr .brand .mark").count(), 1);
+          }
           await context.close();
         }
       }

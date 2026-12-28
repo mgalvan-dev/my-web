@@ -1,25 +1,17 @@
 ---
-import ThemeToggle from "../theme-toggle/theme-toggle.astro";
-import "../../styles/arcos.css";
 import "./web-development.css";
 import { webDevelopment } from "../../data/web-development";
-import { getRoute, getTranslation } from "../../data/routes.mjs";
+import { getRoute } from "../../data/routes.mjs";
 interface Props { lang: "en" | "es" }
 const { lang } = Astro.props;
 const t = webDevelopment[lang];
 const home = getRoute("home", lang).path;
 const software = getRoute("custom-software", lang).path;
-const translation = getTranslation(getRoute("web-development", lang), lang === "es" ? "en" : "es");
 const contact = `${home}?service=web#contact`;
 const evidence = { desktop: { width: 1280, height: 3200 }, mobile: { width: 585, height: 5064 } };
 const evidenceHost = lang === "es" ? "mgalvan.dev/es" : "mgalvan.dev";
 ---
 <div class="ar web-service">
-  <a class="skip" href="#main">{t.skip}</a>
-  <header class="hdr shell">
-    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
-    <nav class="cnav web-service__nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><ThemeToggle {lang} /></nav>
-  </header>
   <main id="main">
     <section class="web-hero shell" aria-labelledby="web-title">
       <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>{t.eyebrow}</p><h1 id="web-title">{t.title}</h1><p class="web-lead">{t.intro}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div>
@@ -87,7 +79,6 @@ const evidenceHost = lang === "es" ? "mgalvan.dev/es" : "mgalvan.dev";
     <section class="web-faq shell" aria-labelledby="web-faq-title"><h2 id="web-faq-title">{t.faqTitle}</h2><div>{t.faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
     <section class="web-close" aria-labelledby="web-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="web-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><p><a class="lnk lnk--out" href={software}>{t.softwareLink} <span aria-hidden="true">↗</span></a></p></div></section>
   </main>
-  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
 </div>
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

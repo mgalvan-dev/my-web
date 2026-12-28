@@ -89,8 +89,11 @@ test("the routes are one reciprocal indexable service identity and the contact i
 test("the page reuses the shared footer, the existing ai contact id and links to related services", async () => {
   const component = await read("src/components/applied-ai/applied-ai.astro");
   assert.match(component, /\?service=ai#contact/);
-  assert.match(component, /<footer class="foot">/);
+  assert.doesNotMatch(component, /<footer class="foot">|<header class="hdr/);
   assert.doesNotMatch(component, /footer-reveal|<form|_actions/);
+  const layout = await read("src/layouts/Layout.astro");
+  assert.match(layout, /<SiteHeader lang=\{lang\}/);
+  assert.match(layout, /<SiteFooter lang=\{lang\}/);
   assert.match(component, /getRoute\("automation", lang\)/);
   assert.match(component, /getRoute\("custom-software", lang\)/);
   assert.match(component, /getRoute\("partnership", lang\)/);

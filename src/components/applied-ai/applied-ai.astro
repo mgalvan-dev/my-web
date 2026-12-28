@@ -1,10 +1,8 @@
 ---
-import ThemeToggle from "../theme-toggle/theme-toggle.astro";
-import "../../styles/arcos.css";
 import "./applied-ai.css";
 import AiVisual from "./ai-visual.astro";
 import { appliedAi } from "../../data/applied-ai";
-import { getRoute, getTranslation } from "../../data/routes.mjs";
+import { getRoute } from "../../data/routes.mjs";
 
 interface Props { lang: "en" | "es" }
 const { lang } = Astro.props;
@@ -12,17 +10,11 @@ const t = appliedAi[lang];
 const home = getRoute("home", lang).path;
 const marfen = getRoute("marfen", lang).path;
 const relatedHrefs = [getRoute("automation", lang).path, getRoute("custom-software", lang).path, getRoute("partnership", lang).path];
-const translation = getTranslation(getRoute("applied-ai", lang), lang === "es" ? "en" : "es");
 const contact = `${home}?service=ai#contact`;
 const capKinds = ["c1", "c2", "c3", "c4"] as const;
 const num = (i: number) => String(i + 1).padStart(2, "0");
 ---
 <div class="ar applied-ai">
-  <a class="skip" href="#main">{t.skip}</a>
-  <header class="hdr shell">
-    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
-    <nav class="cnav ai-nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><ThemeToggle {lang} /></nav>
-  </header>
   <main id="main">
     <section class="ai-hero shell" aria-labelledby="ai-title">
       <div class="ai-hero__copy">
@@ -97,7 +89,6 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
     <section class="ai-close" aria-labelledby="ai-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="ai-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div></section>
   </main>
-  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
 </div>
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

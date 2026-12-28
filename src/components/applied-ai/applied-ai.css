@@ -1,4 +1,3 @@
-.ai-nav a { min-width: 44px; }
 .applied-ai h2 { font-size: clamp(38px, 4.6vw, 72px); line-height: 1; letter-spacing: -.065em; }
 .ai-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); align-items: center; min-height: min(760px, calc(100svh - 96px)); gap: 4vw; padding-block: 60px 100px; }
 .ai-hero__copy { position: relative; z-index: 2; }

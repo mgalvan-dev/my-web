@@ -507,7 +507,7 @@ describe("navigation", () => {
       { path: "/partnerships/", home: "/", lang: "en" },
       { path: "/es/colaboraciones/", home: "/es/", lang: "es" },
     ]) {
-      for (const selector of [".pt-hero a.btn", ".pt-close a.btn", ".pt-nav .nav-cta"]) {
+      for (const selector of [".pt-hero a.btn", ".pt-close a.btn", "header .nav-cta"]) {
         const { page, context } = await openPage(route.path);
         const hrefs = await page.locator(selector).evaluateAll((links) => links.map((link) => link.getAttribute("href")));
         assert.deepEqual(hrefs, [`${route.home}?service=partnership#contact`], `${route.path} ${selector}`);
@@ -687,7 +687,7 @@ describe("navigation", () => {
       { path: "/services/applied-ai/", home: "/", lang: "en" },
       { path: "/es/servicios/inteligencia-artificial-aplicada/", home: "/es/", lang: "es" },
     ]) {
-      for (const selector of [".ai-hero a.btn", ".ai-close a.btn", ".ai-nav .nav-cta"]) {
+      for (const selector of [".ai-hero a.btn", ".ai-close a.btn", "header .nav-cta"]) {
         const { page, context } = await openPage(route.path);
         const hrefs = await page.locator(selector).evaluateAll((links) => links.map((link) => link.getAttribute("href")));
         assert.deepEqual(hrefs, [`${route.home}?service=ai#contact`], `${route.path} ${selector}`);
@@ -977,7 +977,7 @@ describe("navigation", () => {
       await page.locator(`a[href="${CASE_PATHS[route.lang]}"]`).first().click();
       await page.waitForURL(new RegExp(`${CASE_PATHS[route.lang]}$`));
       assert.match(await page.locator("h1").textContent(), /^Marfen\.?$/);
-      await page.locator("footer a").last().click();
+      await page.locator('footer nav a[href$="#projects"]').click();
       await page.waitForURL(new RegExp(`${route.path}#projects$`));
       await context.close();
     }

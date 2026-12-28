@@ -7,8 +7,12 @@ import "../styles/motion.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import AnalyticsEvents from "../components/analytics/analytics-events.astro";
+import SiteHeader from "../components/site-chrome/SiteHeader.astro";
+import SiteFooter from "../components/site-chrome/SiteFooter.astro";
+import "../styles/arcos.css";
 import { CONTACT_EMAIL_ADDRESS, PERSONAL_ROLE, SITE_URL, SOCIAL_LINKS } from "../consts";
 import { getProduct } from "../data/products";
+import { getContactService } from "../data/routes.mjs";
 
 interface AlternateLanguage {
     lang: string;
@@ -56,6 +60,7 @@ const {
 }: Props = Astro.props;
 
 const { title, description, ogImageAlt } = metadata;
+const contactService = getContactService(Astro.url.pathname);
 const stagingBuild = process.env.VERCEL_ENV === "preview";
 const robotsContent = stagingBuild
     ? "noindex, nofollow, noarchive"
@@ -264,7 +269,9 @@ const structuredData = {
     </head>
 
     <body>
+        <SiteHeader lang={lang} page={page} alternates={alternates} contactService={contactService} />
         <slot />
+        <SiteFooter lang={lang} alternates={alternates} />
         <script>
             import "../scripts/footer-reveal";
             import "../scripts/theme";

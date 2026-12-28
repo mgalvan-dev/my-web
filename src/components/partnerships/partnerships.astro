@@ -1,10 +1,8 @@
 ---
-import ThemeToggle from "../theme-toggle/theme-toggle.astro";
-import "../../styles/arcos.css";
 import "./partnerships.css";
 import PartnershipVisual from "./partnership-visual.astro";
 import { partnerships } from "../../data/partnerships";
-import { getRoute, getTranslation } from "../../data/routes.mjs";
+import { getRoute } from "../../data/routes.mjs";
 
 interface Props { lang: "en" | "es" }
 const { lang } = Astro.props;
@@ -12,18 +10,12 @@ const t = partnerships[lang];
 const home = getRoute("home", lang).path;
 const marfen = getRoute("marfen", lang).path;
 const serviceHrefs = [getRoute("web-development", lang).path, getRoute("custom-software", lang).path, getRoute("automation", lang).path];
-const translation = getTranslation(getRoute("partnership", lang), lang === "es" ? "en" : "es");
 const contact = `${home}?service=partnership#contact`;
 const cardHrefs = [marfen, serviceHrefs[0]];
 const modeKinds = ["m1", "m2", "m3", "m4"] as const;
 const num = (i: number) => String(i + 1).padStart(2, "0");
 ---
 <div class="ar partnerships">
-  <a class="skip" href="#main">{t.skip}</a>
-  <header class="hdr shell">
-    <a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a>
-    <nav class="cnav pt-nav" aria-label={t.nav}><a href={home}>{t.home}</a>{translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={t.switch}>{translation.lang.toUpperCase()}</a>}<a class="nav-cta" href={contact}>{t.action} <span aria-hidden="true">↗</span></a><ThemeToggle {lang} /></nav>
-  </header>
   <main id="main">
     <section class="pt-hero shell" aria-labelledby="pt-title">
       <div class="pt-hero__copy">
@@ -90,7 +82,6 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
     <section class="pt-close" aria-labelledby="pt-close-title"><div class="shell"><p class="eyebrow"><span class="dot" aria-hidden="true"></span>mgalvan.dev / {t.role}</p><h2 id="pt-close-title">{t.closing}</h2><p>{t.closingBody}</p><a class="btn" href={contact}>{t.action} <span aria-hidden="true">↗</span></a></div></section>
   </main>
-  <footer class="foot"><div class="shell"><div class="cs-foot"><a class="brand" href={home} aria-label="mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{t.role}</small></span></a><a href={home}>{t.home} <span aria-hidden="true">↗</span></a></div><span class="foot__w" aria-hidden="true">mgalvan.dev</span></div></footer>
 </div>
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,0 +1,34 @@
+---
+import type { Dictionary, Locale } from "../../models/dictionary.model";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "../../consts";
+import enJson from "../../dictionaries/en.json";
+import esJson from "../../dictionaries/es.json";
+
+interface AlternateLanguage { lang: string; href: string }
+interface Props { lang: Locale; alternates?: AlternateLanguage[] }
+const { lang, alternates = [] } = Astro.props;
+const dictionary = (lang === "es" ? esJson : enJson) as Dictionary;
+const { navigation, footer, home } = dictionary;
+const homePath = lang === "es" ? "/es/" : "/";
+const isHome = Astro.url.pathname === homePath;
+const sectionHref = (id: string) => isHome ? `#${id}` : `${homePath}#${id}`;
+const translation = alternates.find((item) => item.lang !== lang && ["en", "es"].includes(item.lang));
+const links = [
+  ["projects", navigation.products],
+  ["articles", navigation.articles],
+  ["about", navigation.about],
+  ["contact", navigation.contact],
+] as const;
+---
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot__g">
+      <div><a class="brand" href={homePath} aria-label="Marco Galván · mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>Marco Galván</small></span></a><p style="margin-top:18px">Santiago del Estero, Argentina</p></div>
+      <nav aria-label={footer.navigationLabel}><ul>{links.map(([id, label]) => <li><a href={sectionHref(id)}>{label}</a></li>)}<li><a href={translation?.href ?? (lang === "es" ? "/" : "/es/")} hreflang={translation?.lang ?? (lang === "es" ? "en" : "es")} lang={translation?.lang ?? (lang === "es" ? "en" : "es")} data-language-switch aria-label={navigation.languageLabel}>{lang === "es" ? "EN" : "ES"}</a></li></ul></nav>
+      <div><h3>{home.connect}</h3><ul><li><a href={CONTACT_EMAIL} data-analytics-event="external_contact_click" data-analytics-channel="email" data-analytics-placement="footer">Email ↗</a></li><li><a href={SOCIAL_LINKS.linkedin}>LinkedIn ↗</a></li><li><a href={SOCIAL_LINKS.github}>GitHub ↗</a></li><li><a href={SOCIAL_LINKS.x}>X ↗</a></li></ul></div>
+      <div><p>© mgalvan.dev<br />{footer.copyright}</p></div>
+    </div>
+    <span class="foot__w" aria-hidden="true">mgalvan.dev</span>
+  </div>
+</footer>

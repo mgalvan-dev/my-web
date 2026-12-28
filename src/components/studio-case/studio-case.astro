@@ -1,9 +1,7 @@
 ---
-import ThemeToggle from "../theme-toggle/theme-toggle.astro";
-import "../../styles/arcos.css";
 import { marfenCase } from "../../data/marfen-case";
 import { getProduct } from "../../data/products";
-import { getRoute, getTranslation } from "../../data/routes.mjs";
+import { getRoute } from "../../data/routes.mjs";
 
 interface Props {
     lang: "en" | "es";
@@ -13,17 +11,11 @@ const { lang } = Astro.props;
 const content = marfenCase[lang];
 const product = getProduct("marfen");
 const productLocale = product.locales[lang];
-const es = lang === "es";
 const home = getRoute("home", lang).path;
-const translation = getTranslation(getRoute("marfen", lang), es ? "en" : "es");
+const es = lang === "es";
 const shotSrcset = (base: string) => `${base}-720.webp 720w, ${base}-1440.webp 1440w, ${base}.webp 2880w`;
 const labels = es
     ? {
-        skip: "Ir al contenido",
-        nav: "Navegación principal",
-        home: "Inicio",
-        products: "Productos",
-        language: "Read this case study in English",
         context: "El contexto",
         solution: "La solución",
         experience: "El producto en uso",
@@ -39,11 +31,6 @@ const labels = es
         contact: "¿Querés conversar sobre ingeniería o producto?",
     }
     : {
-        skip: "Skip to content",
-        nav: "Main navigation",
-        home: "Home",
-        products: "Products",
-        language: "Leer este caso de estudio en español",
         context: "The context",
         solution: "The solution",
         experience: "The product in use",
@@ -64,20 +51,7 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
 ---
 
 <div class="ar" data-site>
-    <a class="skip" href="#main">{labels.skip}</a>
     <div class="progress" aria-hidden="true" data-progress></div>
-    <header class="hdr shell">
-        <a class="brand" href={home} aria-label="Marco Galván · mgalvan.dev">
-            <span class="mark" aria-hidden="true"></span>
-            <span>mgalvan<i>.</i>dev<small>{role}</small></span>
-        </a>
-        <nav class="cnav" aria-label={labels.nav}>
-            <a href={home}>{labels.home}</a>
-            <a href={`${home}#projects`}>{labels.products}</a>
-            {translation && <a class="lang" href={translation.path} hreflang={translation.lang} lang={translation.lang} aria-label={labels.language}>{es ? "EN" : "ES"}</a>}
-            <a class="nav-cta" href={`${home}#contact`} data-analytics-event="contact_cta_click" data-analytics-placement="case_nav">{content.contactCta} <span aria-hidden="true">↗</span></a>
-        <ThemeToggle {lang} /></nav>
-    </header>
 
     <main id="main">
         <section class="cs-hero shell">
@@ -167,15 +141,6 @@ const halfSizes = "(min-width: 1000px) 56vw, 100vw";
         </section>
     </main>
 
-    <footer class="foot">
-        <div class="shell">
-            <div class="cs-foot">
-                <a class="brand" href={home} aria-label="Marco Galván · mgalvan.dev"><span class="mark" aria-hidden="true"></span><span>mgalvan<i>.</i>dev<small>{role}</small></span></a>
-                <a href={`${home}#projects`}>{content.backCta} <span aria-hidden="true">↗</span></a>
-            </div>
-            <span class="foot__w" aria-hidden="true">mgalvan.dev</span>
-        </div>
-    </footer>
 </div>
 
 <script>

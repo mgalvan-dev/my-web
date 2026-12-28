@@ -170,7 +170,13 @@ test("the rendered home calls to action declare their placement", async () => {
     [
       "src/components/studio/studio.astro",
       ["product_click", "hero"],
+    ],
+    [
+      "src/components/site-chrome/SiteHeader.astro",
       ["contact_cta_click", "nav"],
+    ],
+    [
+      "src/components/site-chrome/SiteFooter.astro",
       ["external_contact_click", "footer"],
     ],
     [

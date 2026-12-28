@@ -3,7 +3,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 import { CASE_PATHS } from "./fixtures/studio-contract.mjs";
-import { getRoute, getAlternates } from "../src/data/routes.mjs";
+import { getRoute, getAlternates, getContactService } from "../src/data/routes.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -27,6 +27,8 @@ const arcos = await read("src/styles/arcos.css");
 const motionCss = await read("src/styles/motion.css");
 const motionScript = await read("src/scripts/motion.ts");
 const studioCase = await read("src/components/studio-case/studio-case.astro");
+const siteHeader = await read("src/components/site-chrome/SiteHeader.astro");
+const siteFooter = await read("src/components/site-chrome/SiteFooter.astro");
 const products = await read("src/data/products.ts");
 const contact = await read("src/components/contact-cta/contact-cta.astro");
 
@@ -46,7 +48,7 @@ test("both homes render the shared Studio component inside the localized layout"
 });
 
 test("the home exposes the historical anchors plus the contact target", () => {
-  assert.match(studio, /href="#main"/);
+  assert.match(siteHeader, /href="#main"/);
   assert.match(studio, /<main id="main">/);
   for (const id of ["projects", "products", "services", "outcomes", "process", "about", "articles", "faq"]) {
     assert.match(studio, new RegExp(`id="${id}"`), id);
@@ -71,13 +73,30 @@ test("only the hero renders an h1 and the case study keeps one top-level heading
 });
 
 test("header and footer share personal section links and preserve language switching", () => {
-  assert.deepEqual([...studio.matchAll(/\{ href: "(#[^"]+)", label: navigation\.([^ ]+) \}/g)].map(([, href, label]) => [href, label]),
-    [["#projects", "products"], ["#articles", "articles"], ["#about", "about"]]);
-  assert.equal((studio.match(/navLinks\.map\(/g) ?? []).length, 2);
-  assert.match(studio, /href="#contact"[^>]*data-analytics-placement="nav"/);
-  assert.match(studio, /href=\{translation\.path\} hreflang=\{translation\.lang\} data-language-switch/);
-  assert.match(studio, /document\.getElementById\(id\)/);
-  assert.match(studio, /link\.hash = id/);
+  assert.deepEqual([...siteHeader.matchAll(/id: "(projects|articles|about)", href: sectionHref\("[^\"]+"\), label: navigation\.([^,]+),/g)].map(([, id, label]) => [id, label]),
+    [["projects", "products"], ["articles", "articles"], ["about", "about"]]);
+  assert.match(siteHeader, /sectionHref\("contact"\)[\s\S]*data-analytics-placement="nav"/);
+  assert.match(siteHeader, /href=\{languageHref\} hreflang=\{translation\?\.lang/);
+  assert.match(siteHeader, /document\.getElementById\(id\)/);
+  assert.match(siteHeader, /link\.hash = id/);
+  assert.match(siteFooter, /href=\{sectionHref\(id\)\}/);
+  assert.match(siteFooter, /footer\.navigationLabel/);
+});
+
+test("the shared header retains historical service contact intent from each localized route", () => {
+  const expected = {
+    "custom-software": "software",
+    automation: "automation",
+    "applied-ai": "ai",
+    "web-development": "web",
+    partnership: "partnership",
+  };
+  for (const [routeId, service] of Object.entries(expected)) {
+    for (const locale of ["en", "es"]) {
+      assert.equal(getContactService(getRoute(routeId, locale).path), service);
+    }
+  }
+  assert.equal(getContactService("/work/marfen/"), undefined);
 });
 
 test("the engineering selector retains its animated graphics and accessible controls", () => {
@@ -117,8 +136,7 @@ test("both case routes declare reciprocal asymmetric alternates and the shared c
     assert.doesNotMatch(route, /\/es\/work\/marfen\//);
     assert.doesNotMatch(route, /"\/trabajos\/marfen\/"/);
   }
-  assert.match(studioCase, /href=\{translation\.path\}/);
-  assert.match(studioCase, /href=\{`\$\{home\}#projects`\}/);
+  assert.match(siteHeader, /active: page === "case"/);
   assert.match(studioCase, /href=\{`\$\{home\}#contact`\}/);
   assert.match(studioCase, /href=\{product\.website\}/);
   assert.match(studioCase, /productLocale\.images\.screenshots\[0\]\.base/);
@@ -220,7 +238,7 @@ test("responsive navigation and layouts keep narrow fallbacks and touch targets"
   assert.match(arcos, /@media \(max-width: 480px\)/);
   assert.match(arcos, /\.menu__links a \{[^}]*min-height: 44px/);
   assert.match(arcos, /\.foot a:not\(\.brand\) \{[^}]*min-height: 44px/);
-  assert.match(studio, /matchMedia\("\(max-width: 760px\)"\)/);
+  assert.match(siteHeader, /matchMedia\("\(max-width: 760px\)"\)/);
   assert.match(arcos, /\.svc__btn \{[^}]*min-height: 96px/);
 });
 
