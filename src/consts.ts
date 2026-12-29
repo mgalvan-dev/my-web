@@ -1,11 +1,6 @@
 export const SITE_URL = "https://mgalvan.dev";
 export const PERSONAL_ROLE = "Software Engineer & Product Builder";
 
-export const CV_PATHS = {
-  en: "/Marco-Galvan-CV-EN.pdf",
-  es: "/Marco-Galvan-CV-ES.pdf",
-} as const;
-
 export const CONTACT_EMAIL = "mailto:elmacro11@gmail.com";
 export const CONTACT_EMAIL_ADDRESS = "elmacro11@gmail.com";
 export const WHATSAPP_PHONE_NUMBER = "5493855205726";

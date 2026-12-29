@@ -149,22 +149,9 @@ Recomendaciones para la migración:
 
 ## 6. Auditoría de privacidad y vigencia de CV
 
-**No se modificaron ni retiraron los documentos.** Se revisó el texto extraído de ambos PDFs y sus fuentes src/data/cv/{en,es}.ts; las rutas HTML usan src/pages/cv/{en,es}.astro y src/layouts/CVLayout.astro.
+La revisión previa encontró información personal y detalles de trayectoria/proyectos que requerían aprobación. Por privacidad, esta copia vigente del informe ya no reproduce nombres de terceros ni el texto específico de esos documentos. Marco aprobó retirar los cuatro artefactos públicos el 29/12/2026. La copia privada de trabajo y las fuentes exactas están fuera del workspace y no se versionan.
 
-Hallazgos para aprobación:
-
-- El encabezado público usa el nombre completo “Marco Antonio Galván Fernandez” (PDF y fuente EN/ES); evaluar si la forma reducida “Marco Galván” es suficiente para CV público.
-- Los dos formatos exponen email de contacto, localidad, perfiles públicos y enlaces. Confirmar que el email directo siga siendo el canal deseado y que la localidad sea necesaria.
-- Se nombran clientes/proyectos vinculados a empleadores: Amparo Seguros, Red SOS, UR POV, Iúnigo, San Cristóbal Seguros, Telefónica España y Clínica Universitaria Reina Fabiola. El CV presenta tareas y tecnologías específicas, incluidas migraciones/versiones de Expo y Payload CMS, productos y plataformas de empleadores. Puede ser información pública, pero requiere autorización y revisión de confidencialidad, especialmente lo atribuido a Dam Squad y sus clientes.
-- La fuente sitúa el inicio en Dam Squad en septiembre de 2025. La dirección aprobada en el contexto de la Fase 2 indica noviembre de 2025. Resolver la fecha antes de publicar una nueva versión.
-- La descripción inglesa “nearly five years” y su equivalente español “casi cinco años” están desactualizados al 29/12/2026 tomando como inicio la experiencia listada en noviembre de 2021.
-- Se solapan en el CV los periodos de Capsule Codes (sep 2025–jun 2026) y Dam Squad (sep 2025–actualidad). Aclarar si la superposición fue real, contractual/part-time o si hay fecha incorrecta; no asumir.
-- “Invoice App” y “Estudialo AI” siguen presentados como proyectos destacados. Validar vigencia/estado, titularidad, enlaces y que la descripción pública todavía sea correcta.
-- El title inglés muestra “Marco Antonio Galván Fernandez”; el español “Marco Galván”. La diferencia puede ser intencional, pero debe confirmarse junto con el nombre de encabezado.
-- Ambos HTML/PDF contienen contenidos equivalentes en estructura; las formulaciones son traducciones, no copias literales. Revisar la exactitud bilingüe y que PDF generado corresponda a la fuente antes de republicar.
-- El OG de las páginas CV todavía identifica al estudio. Aunque estén noindex, los enlaces a CV pueden circular en redes y vistas previas.
-
-**Propuesta pendiente de aprobación:** congelar los cuatro artefactos actuales mientras se confirma cada punto; después producir una versión pública minimizada por idioma, retirar nombres/clientes y detalles técnicos no autorizados, actualizar fechas y proyectos, regenerar los PDFs desde las fuentes aprobadas y validar igualdad entre HTML y PDF. Si no se aprueba publicación de CV actualizado, conservarlos sin cambios hasta una decisión expresa.
+El retiro del deployment actual no borra el historial de Git, los deployments de Vercel anteriores ni copias externas o cachés. El estado y las limitaciones de esa exposición residual quedan registrados en la sección 14.8. No se reescribe historial ni se eliminan deployments históricos.
 
 ## 7. Rendimiento, accesibilidad y regresiones potenciales
 
@@ -288,7 +275,7 @@ El 410 se declara mediante rutas exactas en `vercel.json`; los archivos Astro, c
 
 ### 14.3 Indexación editorial y SEO retenido
 
-Se conservan las homes, los dos casos de Marfen, índices/blog, feeds RSS, CV y normalizaciones. Cada índice de blog se marca noindex y se excluye del sitemap hasta que ese idioma tenga al menos un artículo publicado; la condición se deriva del contenido con `draft: false`. Hreflang de índices solo aparece si ambos idiomas tienen contenido publicado. Los feeds solo incorporan artículos publicados. Los CV HTML y PDF permanecen byte por byte sin cambios y continúan pendientes de revisión/aprobación específica.
+Se conservan las homes, los dos casos de Marfen, índices/blog, feeds RSS, CV y normalizaciones. Cada índice de blog se marca noindex y se excluye del sitemap hasta que ese idioma tenga al menos un artículo publicado; la condición se deriva del contenido con `draft: false`. Hreflang de índices solo aparece si ambos idiomas tienen contenido publicado. Los feeds solo incorporan artículos publicados. En el estado de esta auditoría aún se mantenían los CV HTML/PDF; tras la aprobación explícita del 29/12/2026, sus rutas y archivos públicos se retiraron con HTTP 410. Ver sección 14.8.
 
 Las referencias residuales a la identidad Software Studio se eliminan de páginas, diccionarios, datos de rutas y tarjeta social predeterminada. Se mantiene la tarjeta antigua únicamente donde la consume el layout público del CV, por la excepción explícita de preservar los documentos y su representación hasta la aprobación correspondiente. Se conserva la narración de Marco como `Person`, Marfen como producto, y Dam Squad exclusivamente como empleo actual.
 
@@ -333,3 +320,21 @@ Son datos de laboratorio de un build local; no se comparan como serie con medici
 - El alias `dev.mgalvan.dev` quedó asignado a ese deployment. Las diez rutas aprobadas respondieron HTTP 410; una ruta aleatoria desconocida respondió 404 (la variante sin slash aplica la normalización 308 existente y termina en 404). Homes, Marfen, blog, RSS, sitemap y robots respondieron 200.
 - Homes, Marfen, blog y feeds del dominio de desarrollo conservan `X-Robots-Tag: noindex, nofollow, noarchive`. Las homes y los casos canónicos mantienen URLs de producción; los índices de blog sin contenido tienen canonical propio y no emiten hreflang.
 - Producción sigue asociada a `main` en `f6a406ef65b43349be121cea55ffb3701f3fb7d4`; no se modificó ni promovió. El dominio dev registra asociación de branch `develop` en Vercel, pero el alias comprobado resuelve al deployment Preview del commit indicado; no se modificó DNS ni esa asociación de configuración.
+
+
+### 14.8 Retiro de CV aprobado
+
+Marco aprobó que el CV pase a ser un documento privado. Antes de retirar los artefactos, se guardó una copia local de los dos PDFs, los datos y páginas Astro, componentes/layout/estilos y el script de exportación en `/home/marco/private/mgalvan-cv-private-2026-12-29`, fuera del workspace. El directorio tiene permisos `0700` y los archivos se conservaron sin alterar fechas ni contenido. Esa carpeta no está versionada ni se copia al build.
+
+Las rutas `/cv/en/`, `/cv/es/`, `/Marco-Galvan-CV-EN.pdf` y `/Marco-Galvan-CV-ES.pdf` se responden con HTTP 410 mediante reglas exactas de Vercel. Se retiraron del árbol actual las páginas, datos, componentes, estilos, PDFs, script de exportación, scripts de pruebas específicos, scripts de empaquetado y enlaces públicos. La CTA de la presentación ahora dirige al contacto; LinkedIn, GitHub y X permanecen.
+
+También se retiró de `public/social/` la tarjeta antigua que se usaba exclusivamente en los layouts del CV. El retrato WebP del sitio permanece porque también forma parte de la presentación personal de la home; no contiene por sí solo el documento ni sus datos estructurados.
+
+**Límites de retirada:**
+
+- El historial de Git conserva blobs de las fuentes y PDFs en commits anteriores. Este cambio no los purga y no se ejecutó `git filter-repo`, rebase ni force-push.
+- Los deployments históricos de Vercel pueden seguir ofreciendo las rutas y archivos en sus hostnames inmutables. No se eliminaron deployments históricos.
+- No se invalidaron cachés externos ni se puede afirmar que Google/Bing, proxies o terceros hayan purgado copias previamente descargadas. Las URL públicas actuales responden 410; la reevaluación del índice depende del siguiente rastreo.
+- `docs/` conserva documentación histórica de los CV y de lanzamientos anteriores. No se despliega como contenido público del sitio; la documentación vigente omite los detalles personales y nombres de terceros. El historial de esos documentos también permanece en Git.
+
+La verificación final debe confirmar ausencia de páginas/PDF de CV en `dist/client` y `.vercel/output/static`, ausencia del asset social antiguo, cuatro respuestas HTTP 410 en Preview, una ruta desconocida 404 y que producción conserve su deployment anterior.

@@ -7,9 +7,8 @@ const readSource = (path) =>
 const readAsset = (path) =>
   readFile(new URL(`../public/${path}`, import.meta.url));
 
-test("the four versioned social images are optimized 1200 by 630 PNGs", async () => {
+test("the three current social images are optimized 1200 by 630 PNGs", async () => {
   const assets = [
-    "social/og-software-studio-v2.png",
     "social/og-marco-galvan-v1.png",
     "social/og-marfen-es-v1.png",
     "social/og-marfen-en-v1.png",
@@ -26,18 +25,11 @@ test("the four versioned social images are optimized 1200 by 630 PNGs", async ()
   }
 });
 
-test("the home switches to the personal PNG while both layouts declare dimensions", async () => {
-  const [homeLayout, cvLayout] = await Promise.all([
-    readSource("src/layouts/Layout.astro"),
-    readSource("src/layouts/CVLayout.astro"),
-  ]);
-
+test("the shared layout uses the personal image with explicit dimensions", async () => {
+  const homeLayout = await readSource("src/layouts/Layout.astro");
   assert.match(homeLayout, /ogImage = "\/social\/og-marco-galvan-v1\.png"/);
-  assert.match(cvLayout, /social\/og-software-studio-v2\.png/);
-  for (const source of [homeLayout, cvLayout]) {
-    assert.match(source, /property="og:image:width"\s+content="1200"/);
-    assert.match(source, /property="og:image:height"\s+content="630"/);
-  }
+  assert.match(homeLayout, /property="og:image:width"\s+content="1200"/);
+  assert.match(homeLayout, /property="og:image:height"\s+content="630"/);
 });
 
 test("the approved Marfen images are localized and remain route-specific", async () => {

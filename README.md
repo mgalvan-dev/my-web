@@ -12,28 +12,25 @@ The site is a static bilingual Astro project with a Vercel Action for contact. S
 | `/es/` | Spanish Home |
 | `/work/marfen/` | English Marfen case study |
 | `/es/trabajos/marfen/` | Spanish Marfen case study |
-| `/cv/en/` | English CV |
-| `/cv/es/` | Spanish CV |
 | `/en`, `/en/` | Permanent redirect to `/` |
 
 Both homes share the same anchors in both languages:
 
 `Hero → #projects / #products → #services (engineering) → #process → #about → #articles → #contact`
 
-Navigation follows Products, Notes, About me, and Contact. The language switch keeps the current home section when possible and opens the equivalent localized Marfen case from the case page. The service and partnership routes remain published. The home offers CV requests by email, and the existing CV pages and PDFs remain available by direct URL. Phase 2 must review the privacy and currency of the public CV content in both HTML and PDF before those routes are promoted.
+Navigation follows Products, Notes, About me, and Contact. The language switch keeps the current home section when possible and opens the equivalent localized Marfen case from the case page. Historical service and collaboration URLs return HTTP 410. CV documents are private and are shared directly when appropriate; no public CV route or download remains.
 
 ## Architecture
 
 ```text
 /
-├── public/                    # favicons, profile.jpg, og-image.{svg,png}, robots.txt, CV PDFs, logos
+├── public/                    # favicons, profile.jpg, social cards, robots.txt and logos
 ├── scripts/
 │   ├── fixtures/                 # content and contract test fixtures
 │   ├── *.test.mjs                  # Node contract and unit tests (pnpm test)
 │   ├── e2e/                        # Playwright browser tests against astro dev (pnpm test:e2e)
 │   ├── qa/                         # responsive captures and lab metrics (pnpm qa:screens, qa:lab)
 │   ├── verify-services-v1-seo-output.mjs
-│   └── export-cv.mjs
 ├── src/
 │   ├── actions/
 │   │   ├── index.ts           # contact Astro Action (Resend)
@@ -41,13 +38,12 @@ Navigation follows Products, Notes, About me, and Contact. The language switch k
 │   ├── components/            # personal home, case study and shared contact
 │   ├── data/
 │   │   ├── routes.mjs            # published route and translation registry
-│   │   ├── cv/                # CV-only source data
 │   │   ├── marfen-case.ts     # bilingual Marfen case study
 │   │   └── service-ids.mjs    # contact topics and legacy service IDs
 │   ├── dictionaries/          # localized metadata and contact content
-│   ├── layouts/               # Home and CV layouts (tokens, SEO, analytics)
+│   ├── layouts/               # Shared site layout (tokens, SEO, analytics)
 │   ├── models/                # dictionary contract
-│   └── pages/                 # bilingual homes, Marfen case studies and CVs
+│   └── pages/                 # bilingual homes, Marfen case studies and blog
 └── package.json
 ```
 
@@ -106,7 +102,6 @@ Run `nvm use` before running the project commands. Use pnpm `11.24.0`, pinned in
 | `pnpm verify:seo` | Validate generated metadata, canonical, hreflang, JSON-LD, sitemap, robots and the Vercel static/Action boundary |
 | `pnpm qa:screens <url> <dir>` | Capture `/` and `/es/` at seven widths and report overflow, anchors, headings and touch targets |
 | `pnpm qa:lab <url> <dir> [runs]` | Measure throttled mobile FCP, LCP, CLS, TBT and transfer size |
-| `pnpm export:cv` | Generate printable CV PDF variants |
 
 Release validation (build from a clean output; `dist/` and `.vercel/output/` are generated and ignored):
 

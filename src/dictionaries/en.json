@@ -105,7 +105,7 @@
       "I’m Marco Galván, a Full Stack Software Engineer at Dam Squad since November 2025. My experience includes software architecture, backend systems, web and mobile development, integrations, and product building.",
       "I also build Marfen, my own retail management product."
     ],
-    "primaryCta": "Request my CV by email",
+    "primaryCta": "Contact me",
     "socialLabels": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
@@ -249,8 +249,7 @@
       "emptyTitle": "Technical notes in progress.",
       "emptyText": "Published articles will appear here.",
       "readMore": "Browse all articles"
-    },
-    "cvSubject": "CV request · mgalvan.dev"
+    }
   },
   "blog": {
     "indexTitle": "Technical articles",

@@ -1,5 +1,5 @@
 export type RouteLocale = "en" | "es";
-export type PageType = "home" | "case" | "cv" | "blog";
+export type PageType = "home" | "case" | "blog";
 export interface PublicRoute {
   id: string;
   lang: RouteLocale;

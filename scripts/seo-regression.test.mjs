@@ -88,8 +88,7 @@ test("Open Graph and Twitter share the approved institutional and localized case
   assert.match(dictionaries.en.metadata.ogImageAlt, /Marco Galván.*concentric arches/);
   assert.match(dictionaries.es.metadata.ogImageAlt, /Marco Galván.*arcos concéntricos/);
   for (const file of [
-    "public/social/og-software-studio-v2.png",
-    "public/social/og-marco-galvan-v1.png",
+        "public/social/og-marco-galvan-v1.png",
     "public/social/og-marfen-es-v1.png",
     "public/social/og-marfen-en-v1.png",
   ]) {
@@ -101,20 +100,18 @@ test("Open Graph and Twitter share the approved institutional and localized case
   }
 });
 
-test("indexing is only suppressed for staging builds, CV pages and PDFs", async () => {
+test("indexing is suppressed for Preview and the empty blog indexes", async () => {
   assert.match(layout, /process\.env\.VERCEL_ENV === "preview"/);
   assert.match(layout, /"index, follow, max-image-preview:large"/);
-  const cvLayout = await read("src/layouts/CVLayout.astro");
-  assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
   const config = await read("astro.config.mjs");
   assert.match(config, /blogIndexHasPublishedArticles/);
   const vercel = await readJson("vercel.json");
   const stagingRule = vercel.headers.filter(({ has }) => has);
   assert.equal(stagingRule.length, 1);
   assert.deepEqual(stagingRule[0].has, [{ type: "host", value: "dev.mgalvan.dev" }]);
-  for (const pdf of ["/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf"]) {
-    const rule = vercel.headers.find(({ source }) => source === pdf);
-    assert.deepEqual(rule?.headers, [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
+  assert.deepEqual(vercel.headers.filter(({ has }) => !has).map(({ source }) => source), ["/(.*)"]);
+  for (const path of ["/cv/en/", "/cv/es/", "/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf"]) {
+    assert.ok(vercel.routes.some(({ src, status }) => status === 410 && new RegExp(src).test(path)), path);
   }
 });
 

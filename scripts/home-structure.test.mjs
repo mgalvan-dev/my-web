@@ -84,7 +84,7 @@ test("header and footer share personal section links and preserve language switc
 });
 
 test("the route registry contains only retained public pages and editorial indexes", () => {
-  assert.deepEqual(routes.map(({ path }) => path), ["/", "/es/", "/blog/", "/es/blog/", "/work/marfen/", "/es/trabajos/marfen/", "/cv/en/", "/cv/es/"]);
+  assert.deepEqual(routes.map(({ path }) => path), ["/", "/es/", "/blog/", "/es/blog/", "/work/marfen/", "/es/trabajos/marfen/"]);
   assert.ok(routes.filter(({ id }) => id === "blog").every(({ indexable }) => indexable === false));
 });
 
@@ -135,22 +135,11 @@ test("both case routes declare reciprocal asymmetric alternates and the shared c
   assert.match(studioCase, /aria-label=\{labels\.experience\}/);
 });
 
-test("CV routes stay available and the home offers a private CV request", async () => {
-  for (const source of [studio, studioCase]) {
-    assert.doesNotMatch(source, /cvUrl|CV_PATHS|resumeLabel|\/cv\//);
-  }
-  assert.match(studio, /href=\{cvMail\}>\{about\.primaryCta\}/);
-  const consts = await read("src/consts.ts");
-  assert.ok(consts.includes('en: "/Marco-Galvan-CV-EN.pdf"'));
-  assert.ok(consts.includes('es: "/Marco-Galvan-CV-ES.pdf"'));
-  assert.match(await read("src/pages/cv/en.astro"), /<CVLayout\b/);
-  assert.match(await read("src/pages/cv/es.astro"), /<CVLayout\b/);
-  const cvLayout = await read("src/layouts/CVLayout.astro");
-  assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
-  const config = await read("astro.config.mjs");
-  assert.match(config, /blogIndexHasPublishedArticles/);
-  assert.equal(getRoute("cv", "en").indexable, false);
-  assert.equal(getRoute("cv", "es").indexable, false);
+test("the About section links to contact and keeps professional profiles", () => {
+  assert.match(studio, /href="#contact"[^>]*data-analytics-placement="about"/);
+  assert.match(studio, /href=\{SOCIAL_LINKS\.linkedin\}/);
+  assert.match(studio, /href=\{SOCIAL_LINKS\.github\}/);
+  assert.match(studio, /href=\{SOCIAL_LINKS\.x\}/);
 });
 
 test("Astro stays static with the Vercel Action boundary, redirects and a bounded Action body", async () => {
@@ -247,9 +236,8 @@ test("staging is noindexed through the host header and the preview build, produc
   assert.equal(staging.source, "/(.*)");
   assert.deepEqual(staging.headers, [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]);
   const production = vercelConfig.headers.filter(({ has }) => !has);
-  assert.deepEqual(production.map(({ source }) => source), ["/Marco-Galvan-CV-EN.pdf", "/Marco-Galvan-CV-ES.pdf", "/(.*)"]);
-  assert.deepEqual(production.at(-1).headers.map(({ key }) => key), ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]);
-  assert.ok(production.slice(0, 2).every(({ headers }) => headers.some(({ key, value }) => key === "X-Robots-Tag" && value === "noindex, nofollow, noarchive")));
+  assert.deepEqual(production.map(({ source }) => source), ["/(.*)"]);
+  assert.deepEqual(production[0].headers.map(({ key }) => key), ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]);
   const layout = await read("src/layouts/Layout.astro");
   assert.match(layout, /process\.env\.VERCEL_ENV === "preview"/);
   assert.match(layout, /"noindex, nofollow, noarchive"/);

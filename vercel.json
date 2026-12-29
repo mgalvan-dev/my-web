@@ -9,27 +9,13 @@
     { "src": "^/services/applied-ai/$", "status": 410 },
     { "src": "^/es/servicios/inteligencia-artificial-aplicada/$", "status": 410 },
     { "src": "^/partnerships/$", "status": 410 },
-    { "src": "^/es/colaboraciones/$", "status": 410 }
+    { "src": "^/es/colaboraciones/$", "status": 410 },
+    { "src": "^/cv/en/$", "status": 410 },
+    { "src": "^/cv/es/$", "status": 410 },
+    { "src": "^/Marco-Galvan-CV-EN\\.pdf$", "status": 410 },
+    { "src": "^/Marco-Galvan-CV-ES\\.pdf$", "status": 410 }
   ],
   "headers": [
-    {
-      "source": "/Marco-Galvan-CV-EN.pdf",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/Marco-Galvan-CV-ES.pdf",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
     {
       "source": "/(.*)",
       "has": [

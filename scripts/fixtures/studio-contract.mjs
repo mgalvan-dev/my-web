@@ -8,11 +8,6 @@ export const CASE_ROUTES = [
   { id: "case-es", path: "/es/trabajos/marfen/", file: "es/trabajos/marfen/index.html", lang: "es" },
 ];
 
-export const CV_ROUTES = [
-  { id: "cv-en", path: "/cv/en/", file: "cv/en/index.html", lang: "en" },
-  { id: "cv-es", path: "/cv/es/", file: "cv/es/index.html", lang: "es" },
-];
-
 export const BLOG_ROUTES = [
   { id: "blog-en", path: "/blog/", file: "blog/index.html", lang: "en" },
   { id: "blog-es", path: "/es/blog/", file: "es/blog/index.html", lang: "es" },

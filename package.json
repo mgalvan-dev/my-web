@@ -16,9 +16,6 @@
     "qa:screens": "node scripts/qa/capture-screens.mjs",
     "qa:lab": "node scripts/qa/lab-metrics.mjs",
     "preview": "astro preview",
-    "export:cv:en": "node scripts/export-cv.mjs en",
-    "export:cv:es": "node scripts/export-cv.mjs es",
-    "export:cv": "node scripts/export-cv.mjs",
     "astro": "astro"
   },
   "dependencies": {

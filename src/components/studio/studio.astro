@@ -7,13 +7,13 @@ import HeroArches from "./hero-arches.astro";
 import { getProduct } from "../../data/products";
 import { getRoute } from "../../data/routes.mjs";
 import { articleText, blogCategories, blogPath, getPublishedArticles, readingMinutes } from "../../data/blog";
-import { CONTACT_EMAIL, PERSONAL_ROLE, SOCIAL_LINKS } from "../../consts";
+import { PERSONAL_ROLE, SOCIAL_LINKS } from "../../consts";
 
 interface Props { dictionary: Dictionary; lang: Locale }
 const { dictionary: d, lang } = Astro.props;
 const es = lang === "es";
 const { hero, navigation, projects, process, about } = d;
-const { marfen, engineering, articles, cvSubject } = d.home;
+const { marfen, engineering, articles } = d.home;
 const marfenProduct = getProduct("marfen");
 const marfenInfo = marfenProduct.locales[lang];
 const localizedArticles = await getPublishedArticles(lang);
@@ -22,7 +22,6 @@ const recentArticles = localizedArticles.length > 0 || lang === "es"
   : (await getPublishedArticles("es")).slice(0, 3);
 const graphics = ["web", "software", "automation", "ai"] as const;
 const caseHref = marfenProduct.caseStudyPath?.[lang] ?? getRoute("marfen", lang).path;
-const cvMail = `${CONTACT_EMAIL}?subject=${encodeURIComponent(cvSubject)}`;
 const lensFor = (natural: [number, number], region: [number, number, number]) => {
   const [width, height] = natural;
   const [x, y, w] = region;
@@ -171,7 +170,7 @@ const bridgeHoles = [0, 1, 2, 3].map((i) => `M${i * 100 + 12} 100V68A38 38 0 0 1
           </dl>
         </div>
         <div class="socials" data-reveal>
-          <a class="lnk lnk--out" href={cvMail}>{about.primaryCta} <span aria-hidden="true">↗</span></a>
+          <a class="lnk lnk--out" href="#contact" data-analytics-event="contact_cta_click" data-analytics-placement="about">{about.primaryCta} <span aria-hidden="true">↘</span></a>
           <a class="lnk lnk--out" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">{about.socialLabels.linkedin} <span aria-hidden="true">↗</span></a>
           <a class="lnk lnk--out" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">{about.socialLabels.github} <span aria-hidden="true">↗</span></a>
           <a class="lnk lnk--out" href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer">{about.socialLabels.x} <span aria-hidden="true">↗</span></a>

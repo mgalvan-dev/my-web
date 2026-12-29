@@ -35,8 +35,8 @@ test("collects JSON-LD types declared as strings or string arrays", () => {
 const { socialImageFailures, socialMetadataFailures } = await import(
   "./verify-services-v1-seo-output.mjs"
 );
-const validImage = await readFile(new URL("../public/social/og-software-studio-v2.png", import.meta.url));
-const validImageUrl = "https://mgalvan.dev/social/og-software-studio-v2.png";
+const validImage = await readFile(new URL("../public/social/og-marco-galvan-v1.png", import.meta.url));
+const validImageUrl = "https://mgalvan.dev/social/og-marco-galvan-v1.png";
 const validPage = { ogImage: validImageUrl };
 const validMetadata = `
   <meta property="og:image" content="${validImageUrl}">
@@ -68,7 +68,7 @@ for (const [offset, dimension, size] of [[16, "width", 1200], [20, "height", 630
 }
 
 for (const [name, value, replacement] of [
-  ["og:image", validImageUrl, "/social/og-software-studio-v2.png"],
+  ["og:image", validImageUrl, "/social/og-marco-galvan-v1.png"],
   ["og:image:width", "1200", "1199"],
   ["og:image:height", "630", "629"],
   ["twitter:card", "summary_large_image", "summary"],

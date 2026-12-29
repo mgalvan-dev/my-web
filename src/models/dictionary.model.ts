@@ -187,7 +187,6 @@ export interface Dictionary {
       emptyText: string;
       readMore: string;
     };
-    cvSubject: string;
   };
   blog: {
     indexTitle: string;

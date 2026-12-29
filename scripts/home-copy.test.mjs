@@ -84,7 +84,7 @@ test("the biography separates current employment from Marfen and the editorial s
     assert.equal(about.experience[1].organization, "Marfen");
     assert.equal(about.experience[1].type, "own-product");
     assert.match(about.paragraphs[1], /Marfen/);
-    assert.match(about.primaryCta, /CV/);
+    assert.match(about.primaryCta, /Contact me|Hablemos/);
     assert.deepEqual(Object.keys(about.socialLabels), ["github", "linkedin", "x"]);
     assert.match(home.articles.emptyTitle, /en preparación|in progress/i);
     assert.ok(home.articles.emptyText);

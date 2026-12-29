@@ -7,7 +7,6 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE_ORIGIN = "https://mgalvan.dev";
 const OG_IMAGES = {
   personal: `${SITE_ORIGIN}/social/og-marco-galvan-v1.png`,
-  institutional: `${SITE_ORIGIN}/social/og-software-studio-v2.png`,
   marfenEs: `${SITE_ORIGIN}/social/og-marfen-es-v1.png`,
   marfenEn: `${SITE_ORIGIN}/social/og-marfen-en-v1.png`,
 };
@@ -100,43 +99,8 @@ const CASE_PAGES = {
   },
 };
 
-const CV_PAGES = {
-  "/cv/en/": {
-    file: "cv/en/index.html",
-    lang: "en",
-    ogType: "profile",
-    title: "Marco Antonio Galván Fernandez — Software Developer",
-    description:
-      "Software Developer with nearly five years of experience building web, mobile and SaaS products for startups, agencies and businesses. Experienced across product engineering, software architecture and the full development lifecycle, delivering software that solves real business problems.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio",
-    canonical: `${SITE_ORIGIN}/cv/en/`,
-    alternates: {
-      en: `${SITE_ORIGIN}/cv/en/`,
-      es: `${SITE_ORIGIN}/cv/es/`,
-      "x-default": `${SITE_ORIGIN}/cv/en/`,
-    },
-  },
-  "/cv/es/": {
-    file: "cv/es/index.html",
-    lang: "es",
-    ogType: "profile",
-    title: "Marco Galván — CV de Desarrollador de Software",
-    description:
-      "CV en español de Marco Galván, Desarrollador de Software con experiencia construyendo productos web, móviles, SaaS y soluciones con inteligencia artificial.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software",
-    canonical: `${SITE_ORIGIN}/cv/es/`,
-    alternates: {
-      en: `${SITE_ORIGIN}/cv/en/`,
-      es: `${SITE_ORIGIN}/cv/es/`,
-      "x-default": `${SITE_ORIGIN}/cv/en/`,
-    },
-  },
-};
-
 for (const entry of routes.filter((route) => route.published)) {
-  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "blog" ? BLOG_PAGES : entry.type === "case" ? CASE_PAGES : entry.type === "cv" ? CV_PAGES : null;
+  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "blog" ? BLOG_PAGES : entry.type === "case" ? CASE_PAGES : null;
   if (!pages) continue;
   const page = pages[entry.path];
   if (!page) continue;
@@ -258,7 +222,7 @@ async function listFiles(directory) {
 }
 
 async function hasRequiredPages(staticRoot) {
-  const pages = [...Object.values(HOME_PAGES), ...Object.values(BLOG_PAGES), ...Object.values(CASE_PAGES), ...Object.values(CV_PAGES)];
+  const pages = [...Object.values(HOME_PAGES), ...Object.values(BLOG_PAGES), ...Object.values(CASE_PAGES)];
   for (const page of pages) {
     if (!(await isFile(join(staticRoot, page.file)))) return false;
   }
@@ -441,7 +405,6 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
 
 async function verifySocialImage(staticRoot) {
   const images = [
-    "social/og-software-studio-v2.png",
     "social/og-marco-galvan-v1.png",
     "social/og-marfen-es-v1.png",
     "social/og-marfen-en-v1.png",
@@ -454,7 +417,7 @@ async function verifySocialImage(staticRoot) {
       check(false, `${relative(ROOT, staticRoot)}: unable to read ${imagePath} (${error.code ?? error.message})`);
     }
   }
-  check(images.length === 4, "exactly four versioned social images must be verified");
+  check(images.length === 3, "exactly three versioned personal/product social images must be verified");
 }
 
 async function discoverBlogArticleRoutes(staticRoot) {
@@ -689,8 +652,16 @@ function routeFromStaticHtml(staticRoot, path) {
 
 async function verifyStaticRouteBoundary(staticRoots) {
   for (const staticRoot of staticRoots) {
+    const files = await listFiles(staticRoot);
+    for (const path of files) {
+      check(!/\.pdf$/i.test(path), `${relative(ROOT, staticRoot)}: private PDF leaked into deployment output`);
+      if (path.endsWith(".html")) {
+        const route = routeFromStaticHtml(staticRoot, path);
+        check(!/^\/cv\//i.test(route), `${relative(ROOT, staticRoot)}: private CV HTML route leaked into deployment output: ${route}`);
+      }
+    }
     const blogArticles = new Set((await discoverBlogArticleRoutes(staticRoot)).map(({ path }) => path));
-    for (const path of await listFiles(staticRoot)) {
+    for (const path of files) {
       if (!path.endsWith(".html")) continue;
       const route = routeFromStaticHtml(staticRoot, path);
       check(REQUIRED_ROUTES.has(route) || blogArticles.has(route), `${relative(ROOT, staticRoot)}: out-of-scope HTML route ${route}`);
@@ -712,12 +683,10 @@ async function verifySourceRenderingBoundary() {
     const source = await readText(path, "source runtime boundary");
     if (source === null) continue;
     const label = relative(ROOT, path);
-    if (path !== join(ROOT, "src", "layouts", "CVLayout.astro")) {
-      check(
-        !/software studio|software-studio|estudio de software (?:a medida|independiente)|independent software consulting|estudio independiente/i.test(source),
-        `${label}: outdated studio identity remains outside the approved CV`,
-      );
-    }
+    check(
+      !/software studio|software-studio|estudio de software (?:a medida|independiente)|independent software consulting|estudio independiente/i.test(source),
+      `${label}: outdated studio identity remains in public source`,
+    );
     check(
       !/server:defer|<ServerIsland\b|<astro-server-island\b/i.test(source),
       `${label}: Server Island marker found in source`,
@@ -832,7 +801,7 @@ async function main() {
       if (!staticRoots.includes(candidate)) staticRoots.push(candidate);
     }
   }
-  check(staticRoots.length > 0, "no static output root contains all Home and CV page artifacts");
+  check(staticRoots.length > 0, "no static output root contains all retained page artifacts");
 
   if (staticRoots.length > 0) {
     const primaryRoot = staticRoots.find((path) => path.endsWith(join(".vercel", "output", "static"))) ?? staticRoots[0];
@@ -850,9 +819,6 @@ async function main() {
     for (const [route, page] of Object.entries(CASE_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
-    for (const [route, page] of Object.entries(CV_PAGES)) {
-      await verifyPage(primaryRoot, route, page);
-    }
     for (const staticRoot of staticRoots) {
       await verifySitemapAndRobots(staticRoot);
       await verifySocialImage(staticRoot);
@@ -864,7 +830,7 @@ async function main() {
   await verifyAdapterBoundary(staticRoots);
 
   if (failures.length > 0) {
-    console.error("Services V1 SEO verification failed:");
+    console.error("SEO artifact verification failed:");
     for (const failure of failures) console.error(`- ${failure}`);
     process.exitCode = 1;
     return;
@@ -872,7 +838,7 @@ async function main() {
 
   console.log("Static site and SEO verification passed.");
   console.log(`- static page roots: ${staticRoots.map((path) => relative(ROOT, path)).join(", ")}`);
-  console.log("- verified Home/blog/CV metadata, canonical, hreflang, JSON-LD, RSS, sitemap, and robots");
+  console.log("- verified home/blog metadata, canonical, hreflang, JSON-LD, RSS, sitemap, and robots");
   console.log("- verified route-specific versioned PNG social images and 1200 × 630 dimensions");
   console.log("- verified /en redirect and static /es/ without page server fallback");
   console.log("- verified Vercel adapter boundary: static filesystem pages plus internal Actions runtime");
