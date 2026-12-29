@@ -28,6 +28,6 @@ No usar un deployment anterior a `a448c6230458e92f97e54df8961c5d8683d5f51d` como
 
 ## Estado de lanzamiento
 
-El build `VERCEL_ENV=production pnpm build` y `pnpm verify:seo` pasan. `pnpm check` termina sin errores (dos hints existentes en un prototipo de documentación); las suites tienen 114 pruebas unitarias y 56 E2E, ambas completas. La validación HTTP posterior a mover el alias dev queda pendiente hasta terminar el push y el despliegue Preview.
+El build `VERCEL_ENV=production pnpm build` y `pnpm verify:seo` pasan. `pnpm check` termina sin errores (dos hints existentes en un prototipo de documentación); las suites tienen 114 pruebas unitarias y 56 E2E, ambas completas. El deployment Preview `dpl_Fc2ZrQDPL5oBxeqZZipMhr35Zm83` quedó Ready para el commit `25b3aea8788542fdaabc64159131756eb75d28c3` y se asignó a `dev.mgalvan.dev`. En ese alias se verificaron 200 para home, homes localizadas, índices blog, RSS, sitemap y ambas imágenes heredadas; 410 para las catorce rutas retiradas, incluidas las cuatro URL de CV; y 404 para una ruta aleatoria y el slug reservado al fixture. Los feeds están vacíos y el sitemap contiene 14 URLs, sin artículos, CV ni landings comerciales. El deployment de producción sigue en el commit `f6a406ef65b43349be121cea55ffb3701f3fb7d4` de `main`.
 
 **Veredicto:** GO para publicar la rama en `dev.mgalvan.dev` después de validar el alias, las cuatro URL de CV en 410 y las rutas públicas. NO GO para producción mientras no se pueda confirmar el límite de frecuencia activo en Vercel Firewall. `main` y producción no se modifican.
