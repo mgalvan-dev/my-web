@@ -317,10 +317,19 @@ Son datos de laboratorio de un build local; no se comparan como serie con medici
 
 ### 14.6 Checklist de la rama y Preview
 
-- [ ] Suites completas: unitarias, type check, build, SEO y E2E.
-- [ ] `git diff --check` limpio; CV HTML/PDF inalterados.
-- [ ] Baseline de laboratorio almacenado fuera del repositorio y resumido arriba.
-- [ ] Las diez URLs dan HTTP 410 y una ruta aleatoria no registrada da 404.
-- [ ] `/`, `/es/`, Marfen, blog e RSS responden según disponibilidad; Preview conserva `X-Robots-Tag: noindex`.
-- [ ] Sitemap solo contiene rutas indexables y entradas de blog habilitadas por contenido publicado; canonicals apuntan a producción y hreflang no referencia traducciones vacías.
-- [ ] Preview corresponde al SHA de la rama y `dev.mgalvan.dev` no altera el deployment de producción.
+- [x] Suites completas: unitarias, type check, build, SEO y E2E.
+- [x] `git diff --check` limpio; CV HTML/PDF inalterados.
+- [x] Baseline de laboratorio almacenado fuera del repositorio y resumido arriba.
+- [x] Las diez URLs dan HTTP 410 y una ruta aleatoria no registrada da 404.
+- [x] `/`, `/es/`, Marfen, blog e RSS responden según disponibilidad; Preview conserva `X-Robots-Tag: noindex`.
+- [x] Sitemap solo contiene rutas indexables y entradas de blog habilitadas por contenido publicado; canonicals apuntan a producción y hreflang no referencia traducciones vacías.
+- [x] Preview corresponde al SHA de la rama y `dev.mgalvan.dev` no altera el deployment de producción.
+
+
+### 14.7 Resultado comprobado de Preview
+
+- Preview Ready de Vercel: `https://my-5ef983z06-marco-galvans-projects.vercel.app/`; alias de auditoría `https://dev.mgalvan.dev/`.
+- Commit fuente de la implementación: `135b1b979e8c97850ae94d544dc1271b39385d38` en `feat/personal-brand-2027-phase-4`.
+- El alias `dev.mgalvan.dev` quedó asignado a ese deployment. Las diez rutas aprobadas respondieron HTTP 410; una ruta aleatoria desconocida respondió 404 (la variante sin slash aplica la normalización 308 existente y termina en 404). Homes, Marfen, blog, RSS, sitemap y robots respondieron 200.
+- Homes, Marfen, blog y feeds del dominio de desarrollo conservan `X-Robots-Tag: noindex, nofollow, noarchive`. Las homes y los casos canónicos mantienen URLs de producción; los índices de blog sin contenido tienen canonical propio y no emiten hreflang.
+- Producción sigue asociada a `main` en `f6a406ef65b43349be121cea55ffb3701f3fb7d4`; no se modificó ni promovió. El dominio dev registra asociación de branch `develop` en Vercel, pero el alias comprobado resuelve al deployment Preview del commit indicado; no se modificó DNS ni esa asociación de configuración.
