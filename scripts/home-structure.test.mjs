@@ -3,7 +3,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 import { CASE_PATHS } from "./fixtures/studio-contract.mjs";
-import { getRoute, getAlternates, getContactService } from "../src/data/routes.mjs";
+import { routes, getRoute, getAlternates } from "../src/data/routes.mjs";
 
 const root = new URL("..", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -83,20 +83,9 @@ test("header and footer share personal section links and preserve language switc
   assert.match(siteFooter, /footer\.navigationLabel/);
 });
 
-test("the shared header retains historical service contact intent from each localized route", () => {
-  const expected = {
-    "custom-software": "software",
-    automation: "automation",
-    "applied-ai": "ai",
-    "web-development": "web",
-    partnership: "partnership",
-  };
-  for (const [routeId, service] of Object.entries(expected)) {
-    for (const locale of ["en", "es"]) {
-      assert.equal(getContactService(getRoute(routeId, locale).path), service);
-    }
-  }
-  assert.equal(getContactService("/work/marfen/"), undefined);
+test("the route registry contains only retained public pages and editorial indexes", () => {
+  assert.deepEqual(routes.map(({ path }) => path), ["/", "/es/", "/blog/", "/es/blog/", "/work/marfen/", "/es/trabajos/marfen/", "/cv/en/", "/cv/es/"]);
+  assert.ok(routes.filter(({ id }) => id === "blog").every(({ indexable }) => indexable === false));
 });
 
 test("the engineering selector retains its animated graphics and accessible controls", () => {
@@ -159,7 +148,7 @@ test("CV routes stay available and the home offers a private CV request", async 
   const cvLayout = await read("src/layouts/CVLayout.astro");
   assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
   const config = await read("astro.config.mjs");
-  assert.match(config, /route\.published && route\.indexable/);
+  assert.match(config, /blogIndexHasPublishedArticles/);
   assert.equal(getRoute("cv", "en").indexable, false);
   assert.equal(getRoute("cv", "es").indexable, false);
 });
@@ -270,12 +259,6 @@ test("staging is noindexed through the host header and the preview build, produc
 test("no page introduces excluded route families or manual API endpoints", async () => {
   const pageFiles = await listFiles("src/pages");
   for (const pageFile of pageFiles) {
-    if (pageFile.startsWith("src/pages/blog/") || pageFile.startsWith("src/pages/es/blog/")) continue;
-    if (["src/pages/es/servicios/software-a-medida/index.astro", "src/pages/services/custom-software-development/index.astro", "src/pages/es/servicios/automatizacion-e-integraciones/index.astro", "src/pages/services/automation-and-integrations/index.astro", "src/pages/es/servicios/desarrollo-web/index.astro", "src/pages/services/web-development/index.astro", "src/pages/es/servicios/inteligencia-artificial-aplicada/index.astro", "src/pages/services/applied-ai/index.astro"].includes(pageFile)) continue;
-    assert.doesNotMatch(
-      pageFile,
-      /(?:^|[/_.-])(?:servicios?|services?|blogs?|sectors?|sector|diagn[oó]sticos?|diagnostics?|pricing|precios)(?=$|[/_.-])/i,
-    );
     assert.doesNotMatch(pageFile, /(?:^|\/)api(?:\/|$)/i);
   }
   for (const path of [

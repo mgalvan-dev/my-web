@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { SERVICE_LABELS, VALIDATION_MESSAGES } from "../src/actions/contact-input.mjs";
-import { CONTACT_SERVICE_IDS, CONTACT_TOPIC_IDS, SERVICE_IDS } from "../src/data/service-ids.mjs";
+import { CONTACT_TOPIC_LABELS, VALIDATION_MESSAGES } from "../src/actions/contact-input.mjs";
+import { CONTACT_TOPIC_IDS } from "../src/data/contact-topics.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"));
 const [english, spanish] = await Promise.all([
@@ -51,22 +51,15 @@ test("every visible dictionary string has content", () => {
   }
 });
 
-test("the services catalog follows the shared service ids in the approved order", () => {
-  assert.deepEqual(SERVICE_IDS, ["web", "automation", "software", "ai", "maintenance", "partnership"]);
-  for (const dictionary of [english, spanish]) {
-    assert.deepEqual(dictionary.services.items.map(({ id }) => id), SERVICE_IDS);
-  }
-});
-
 test("server validation messages and email labels match the localized dictionaries", () => {
   for (const [locale, dictionary] of [["en", english], ["es", spanish]]) {
     for (const [field, message] of Object.entries(dictionary.contact.form.validation)) {
       assert.equal(VALIDATION_MESSAGES[locale][field], message, `${locale}.${field}`);
     }
-    for (const service of dictionary.services.items) {
-      assert.equal(SERVICE_LABELS[service.id][locale], service.title, `${locale}.${service.id}`);
+    assert.equal(CONTACT_TOPIC_LABELS.unsure[locale], dictionary.contact.form.unsureOption);
+    for (const topic of CONTACT_TOPIC_IDS) {
+      assert.ok(CONTACT_TOPIC_LABELS[topic][locale].trim(), `${locale}.${topic}`);
     }
-    assert.equal(SERVICE_LABELS.unsure[locale], dictionary.contact.form.unsureOption);
   }
 });
 
@@ -75,14 +68,9 @@ test("language switch labels start with the visible language code", () => {
   assert.match(spanish.navigation.languageLabel, /^EN\b/);
 });
 
-test("the service id type declarations match the runtime lists", async () => {
-  const declarations = await readFile(new URL("../src/data/service-ids.d.mts", import.meta.url), "utf8");
-  const declared = (name) => {
-    const tuple = new RegExp(`${name}: readonly \\[([^\\]]+)\\]`).exec(declarations)?.[1] ?? "";
-    return [...tuple.matchAll(/"([^"]+)"/g)].map(([, id]) => id);
-  };
-  assert.deepEqual(declared("SERVICE_IDS"), [...SERVICE_IDS]);
-  assert.deepEqual(declared("CONTACT_TOPIC_IDS"), [...CONTACT_TOPIC_IDS]);
-  assert.deepEqual(CONTACT_SERVICE_IDS, [...SERVICE_IDS, ...CONTACT_TOPIC_IDS]);
-  assert.match(declarations, /CONTACT_SERVICE_IDS: readonly \[\.\.\.typeof SERVICE_IDS, \.\.\.typeof CONTACT_TOPIC_IDS\]/);
+test("the contact topic type declarations match the runtime list", async () => {
+  const declarations = await readFile(new URL("../src/data/contact-topics.d.mts", import.meta.url), "utf8");
+  const tuple = /CONTACT_TOPIC_IDS: readonly \[([^\]]+)\]/.exec(declarations)?.[1] ?? "";
+  const declared = [...tuple.matchAll(/"([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(declared, [...CONTACT_TOPIC_IDS]);
 });

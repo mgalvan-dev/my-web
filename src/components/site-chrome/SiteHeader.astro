@@ -10,10 +10,9 @@ interface Props {
   lang: Locale;
   page?: "home" | "case" | "blog" | "article";
   alternates?: AlternateLanguage[];
-  contactService?: string;
 }
 
-const { lang, page, alternates = [], contactService } = Astro.props;
+const { lang, page, alternates = [] } = Astro.props;
 const dictionary = (lang === "es" ? esJson : enJson) as Dictionary;
 const { navigation, home } = dictionary;
 const es = lang === "es";
@@ -22,7 +21,6 @@ const translation = alternates.find((item) => item.lang !== lang && ["en", "es"]
 const languageHref = translation?.href ?? (es ? "/" : "/es/");
 const isHome = Astro.url.pathname === homePath;
 const sectionHref = (id: string) => isHome ? `#${id}` : `${homePath}#${id}`;
-const contactHref = contactService ? `${homePath}?service=${encodeURIComponent(contactService)}#contact` : sectionHref("contact");
 const navLinks = [
   { id: "projects", href: sectionHref("projects"), label: navigation.products, active: page === "case" },
   { id: "articles", href: sectionHref("articles"), label: navigation.articles, active: page === "blog" || page === "article" },
@@ -38,7 +36,7 @@ const navLinks = [
       <summary>{navigation.menuLabel}</summary>
       <div class="menu__links">
         {navLinks.map(({ href, label, active }) => <a href={href} aria-current={active ? "location" : undefined}>{label}</a>)}
-        <a class="nav-cta" href={contactHref} data-analytics-event="contact_cta_click" data-analytics-placement="nav">{navigation.contact} <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href={sectionHref("contact")} data-analytics-event="contact_cta_click" data-analytics-placement="nav">{navigation.contact} <span aria-hidden="true">↗</span></a>
         <a class="lang" href={languageHref} hreflang={translation?.lang ?? (es ? "en" : "es")} lang={translation?.lang ?? (es ? "en" : "es")} data-language-switch aria-label={navigation.languageLabel}>{es ? "EN" : "ES"}</a>
       </div>
     </details>

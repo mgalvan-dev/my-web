@@ -1,7 +1,7 @@
 ---
-import { CONTACT_LIMITS, SERVICE_LABELS } from "../../actions/contact-input.mjs";
+import { CONTACT_LIMITS, CONTACT_TOPIC_LABELS } from "../../actions/contact-input.mjs";
 import { CONTACT_EMAIL, CONTACT_EMAIL_ADDRESS, getWhatsAppUrl } from "../../consts";
-import { CONTACT_TOPIC_IDS, SERVICE_IDS } from "../../data/service-ids.mjs";
+import { CONTACT_TOPIC_IDS } from "../../data/contact-topics.mjs";
 import type { Dictionary, Locale } from "../../models/dictionary.model";
 import styles from "./contact-cta.module.css";
 
@@ -121,12 +121,9 @@ const [alternativeBefore, alternativeAfter = ""] = form.errorAlternative.split("
                     >
                         <option value="">{form.serviceEmptyOption}</option>
                         {CONTACT_TOPIC_IDS.map((topic) => (
-                            <option value={topic}>{SERVICE_LABELS[topic][lang]}</option>
+                            <option value={topic}>{CONTACT_TOPIC_LABELS[topic][lang]}</option>
                         ))}
                     </select>
-                    <template data-legacy-contact-topics>
-                        {SERVICE_IDS.map((id) => <option value={id}>{SERVICE_LABELS[id][lang]}</option>)}
-                    </template>
                     <p id="service-error" class={styles.field_error} data-field-error="service"></p>
                 </div>
 
@@ -313,12 +310,7 @@ const [alternativeBefore, alternativeAfter = ""] = form.errorAlternative.split("
         const serviceSelect = getControl(form, "service");
         const selectTopic = (id: string | null | undefined) => {
             if (!id || !(serviceSelect instanceof HTMLSelectElement)) return;
-            if (![...serviceSelect.options].some((option) => option.value === id)) {
-                const legacy = form.querySelector<HTMLTemplateElement>("[data-legacy-contact-topics]");
-                const option = [...(legacy?.content.querySelectorAll("option") ?? [])].find((option) => option.value === id);
-                if (!option) return;
-                serviceSelect.append(option.cloneNode(true));
-            }
+            if (![...serviceSelect.options].some((option) => option.value === id)) return;
             serviceSelect.value = id;
             clearFieldError(form, "service");
         };

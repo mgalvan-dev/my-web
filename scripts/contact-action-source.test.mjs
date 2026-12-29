@@ -193,12 +193,12 @@ test("submissions go through the Action and only succeed after the server confir
   assert.doesNotMatch(source, /(?:window\.)?location(?:\.href)?\s*=|location\.(?:assign|replace)\(|navigate\(|\btrack\s*\(/);
 });
 
-test("legacy contact links can select only an allowed matching option", async () => {
+test("contact links can select only an option that still exists", async () => {
   const source = await read("src/components/contact-cta/contact-cta.astro");
   assert.match(source, /closest<HTMLElement>\("\[data-service\]"\)\?\.dataset\.service/);
   assert.match(source, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
-  assert.match(source, /<template data-legacy-contact-topics>/);
-  assert.match(source, /if \(!option\) return;/);
+  assert.doesNotMatch(source, /data-legacy-contact-topics/);
+  assert.match(source, /if \(!\[\.\.\.serviceSelect\.options\]\.some\(\(option\) => option\.value === id\)\) return;/);
   assert.match(source, /serviceSelect\.value = id/);
 });
 

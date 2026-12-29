@@ -28,7 +28,6 @@ const ID = "3f1c2a7e-8b4d-4c1a-9e2f-6d5b4a3c2b1a";
 test("the taxonomy contains exactly the approved logical events", () => {
   assert.deepEqual(ANALYTICS_EVENTS, [
     "contact_cta_click",
-    "service_cta_click",
     "product_click",
     "external_contact_click",
     "contact_submit_success",
@@ -36,25 +35,25 @@ test("the taxonomy contains exactly the approved logical events", () => {
   ]);
 });
 
-test("click events only carry locale, placement, service and channel", () => {
+test("click events only carry locale, placement, topic and channel", () => {
   assert.deepEqual(
     buildClickEvent(
       {
-        analyticsEvent: "service_cta_click",
-        analyticsPlacement: "service_card",
-        analyticsServiceId: "automation",
+        analyticsEvent: "contact_cta_click",
+        analyticsPlacement: "nav",
+        analyticsServiceId: "networking",
         analyticsChannel: "email",
         analyticsEmail: "ada@example.com",
-        service: "automation",
+        service: "networking",
       },
       "es",
     ),
     {
-      name: "service_cta_click",
+      name: "contact_cta_click",
       properties: {
         locale: "es",
-        placement: "service_card",
-        service_id: "automation",
+        placement: "nav",
+        service_id: "networking",
         channel: "email",
       },
     },
@@ -94,14 +93,14 @@ test("unknown or submission events cannot be triggered by clicks", () => {
 test("a confirmed submission is reported once, with its service when chosen", () => {
   const report = createContactResultReporter("en");
   assert.deepEqual(
-    report({ status: "success", submissionId: ID, serviceId: "web" }),
+    report({ status: "success", submissionId: ID, serviceId: "opportunity" }),
     {
       name: "contact_submit_success",
-      properties: { locale: "en", service_id: "web" },
+      properties: { locale: "en", service_id: "opportunity" },
     },
   );
   assert.equal(
-    report({ status: "success", submissionId: ID, serviceId: "web" }),
+    report({ status: "success", submissionId: ID, serviceId: "opportunity" }),
     null,
   );
   assert.deepEqual(
@@ -123,7 +122,7 @@ test("failed submissions are reported without form content", () => {
   const failure = {
     status: "error",
     submissionId: ID,
-    serviceId: "web",
+    serviceId: "opportunity",
     message: "Hola",
   };
   assert.deepEqual(report(failure), {
@@ -152,7 +151,7 @@ test("every instrumented element uses an approved click event", async () => {
   assert.ok(instrumented.length > 0);
   for (const [path, name] of instrumented) {
     assert.ok(
-      ANALYTICS_EVENTS.includes(name) && !name.startsWith("contact_submit_"),
+      ANALYTICS_EVENTS.includes(name) && !name.startsWith("contact_submit_") && name !== "service_cta_click",
       `${path}: ${name}`,
     );
   }

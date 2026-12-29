@@ -2,13 +2,21 @@
 import BlogShell from "../../components/blog/BlogShell.astro";
 import BlogIndex from "../../components/blog/BlogIndex.astro";
 import { getPublishedArticles } from "../../data/blog";
-import { getAlternates, getRoute } from "../../data/routes.mjs";
+import { getRoute } from "../../data/routes.mjs";
 import en from "../../dictionaries/en.json";
 
 const articles = await getPublishedArticles("en");
+const spanishArticles = await getPublishedArticles("es");
 const route = getRoute("blog", "en");
+const alternates = articles.length > 0 && spanishArticles.length > 0
+  ? [
+      { lang: "en", href: "/blog/" },
+      { lang: "es", href: "/es/blog/" },
+      { lang: "x-default", href: "/blog/" },
+    ]
+  : [];
 ---
 
-<BlogShell lang="en" metadata={{ title: en.blog.indexTitle + " | mgalvan.dev", description: en.blog.indexDescription, ogImageAlt: "Marco Galván technical articles" }} canonicalPath={route.path} alternates={getAlternates(route)}>
+<BlogShell lang="en" metadata={{ title: en.blog.indexTitle + " | mgalvan.dev", description: en.blog.indexDescription, ogImageAlt: "Marco Galván technical articles" }} canonicalPath={route.path} alternates={alternates} noindex={articles.length === 0}>
   <BlogIndex lang="en" articles={articles} copy={en.blog} />
 </BlogShell>

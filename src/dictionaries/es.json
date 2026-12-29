@@ -5,7 +5,6 @@
     "ogImageAlt": "Marco Galván, Software Engineer & Product Builder, sobre fondo verde con arcos concéntricos"
   },
   "navigation": {
-    "services": "Servicios",
     "projects": "Trabajo",
     "products": "Productos",
     "about": "Sobre mí",
@@ -39,64 +38,6 @@
         "description": "La continuidad se acuerda con alcance y condiciones definidos."
       }
     ]
-  },
-  "services": {
-    "title": "Soluciones para lo que sigue.",
-    "labels": {
-      "signal": "Cuándo aplica",
-      "example": "Enfoque"
-    },
-    "items": [
-      {
-        "id": "web",
-        "title": "Desarrollo web",
-        "description": "Sitios, landing pages y plataformas que presentan tu empresa y facilitan el contacto con tus clientes.",
-        "signal": "Tu empresa necesita presentar su oferta y facilitar el contacto.",
-        "example": "Sitio institucional o landing page.",
-        "cta": "Consultar por este servicio"
-      },
-      {
-        "id": "automation",
-        "title": "Automatización e integraciones",
-        "description": "Conectamos herramientas y automatizamos tareas para reducir el trabajo manual repetitivo.",
-        "signal": "Tu equipo repite tareas manuales entre herramientas.",
-        "example": "Integración de sistemas y flujos.",
-        "cta": "Consultar por este servicio"
-      },
-      {
-        "id": "software",
-        "title": "Software a medida",
-        "description": "Sistemas de gestión, plataformas digitales, herramientas internas y aplicaciones web y móviles a la medida de tu negocio.",
-        "signal": "Tus procesos necesitan una herramienta construida a medida.",
-        "example": "Sistema de gestión o portal.",
-        "cta": "Consultar por este servicio"
-      },
-      {
-        "id": "ai",
-        "title": "Inteligencia artificial aplicada",
-        "description": "Diseñamos e implementamos soluciones de inteligencia artificial para resolver necesidades concretas de tu negocio.",
-        "signal": "Hay una necesidad concreta que puede resolverse con IA.",
-        "example": "Asistente o clasificación de información.",
-        "cta": "Consultar por este servicio"
-      },
-      {
-        "id": "maintenance",
-        "title": "Mantenimiento y evolución",
-        "description": "Mantenimiento, infraestructura y evolución con alcance y condiciones acordados.",
-        "signal": "Tu solución necesita continuidad.",
-        "example": "Soporte y mejoras acordadas.",
-        "cta": "Consultar por este servicio"
-      },
-      {
-        "id": "partnership",
-        "title": "Colaboraciones tecnológicas",
-        "description": "Colaboramos con agencias, estudios y consultoras aportando capacidades técnicas para proyectos definidos.",
-        "signal": "Tu agencia, estudio o consultora necesita un socio técnico para un proyecto.",
-        "example": "Desarrollo, integraciones o evolución dentro de un alcance acordado.",
-        "cta": "Consultar por una colaboración"
-      }
-    ],
-    "cta": "Consultar por un proyecto"
   },
   "projects": {
     "title": "Productos propios.",

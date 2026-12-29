@@ -32,7 +32,7 @@ test("the home switches to the personal PNG while both layouts declare dimension
     readSource("src/layouts/CVLayout.astro"),
   ]);
 
-  assert.match(homeLayout, /page === "home" \? "\/social\/og-marco-galvan-v1\.png"/);
+  assert.match(homeLayout, /ogImage = "\/social\/og-marco-galvan-v1\.png"/);
   assert.match(cvLayout, /social\/og-software-studio-v2\.png/);
   for (const source of [homeLayout, cvLayout]) {
     assert.match(source, /property="og:image:width"\s+content="1200"/);

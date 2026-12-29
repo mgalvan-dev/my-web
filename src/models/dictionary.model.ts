@@ -1,23 +1,12 @@
-import type { CONTACT_SERVICE_IDS, SERVICE_IDS } from "../data/service-ids.mjs";
+import type { CONTACT_TOPIC_IDS } from "../data/contact-topics.mjs";
 
 export type Locale = "en" | "es";
 
-export type ServiceId = (typeof SERVICE_IDS)[number];
-
-export type ContactServiceId = (typeof CONTACT_SERVICE_IDS)[number];
+export type ContactTopicId = (typeof CONTACT_TOPIC_IDS)[number];
 
 export interface OutcomeItem {
   title: string;
   description: string;
-}
-
-export interface ServiceItem {
-  id: ServiceId;
-  title: string;
-  description: string;
-  signal: string;
-  example: string;
-  cta: string;
 }
 
 export interface ProcessStep {
@@ -100,7 +89,6 @@ export interface Dictionary {
     ogImageAlt: string;
   };
   navigation: {
-    services: string;
     projects: string;
     products: string;
     articles: string;
@@ -121,15 +109,6 @@ export interface Dictionary {
   outcomes: {
     title: string;
     items: OutcomeItem[];
-  };
-  services: {
-    title: string;
-    labels: {
-      signal: string;
-      example: string;
-    };
-    items: ServiceItem[];
-    cta: string;
   };
   projects: {
     title: string;

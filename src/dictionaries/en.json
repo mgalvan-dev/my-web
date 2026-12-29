@@ -5,7 +5,6 @@
     "ogImageAlt": "Marco Galván, Software Engineer & Product Builder, on a green background with concentric arches"
   },
   "navigation": {
-    "services": "Services",
     "projects": "Work",
     "products": "Products",
     "about": "About me",
@@ -40,64 +39,6 @@
       }
     ]
   },
-  "services": {
-    "title": "Solutions for what's next.",
-    "labels": {
-      "signal": "When it applies",
-      "example": "Approach"
-    },
-    "items": [
-      {
-        "id": "web",
-        "title": "Web development",
-        "description": "Websites, landing pages and platforms that present your business and make it easier for customers to get in touch.",
-        "signal": "Your business needs to present its offering and make contact easier.",
-        "example": "Business website or landing page.",
-        "cta": "Discuss this service"
-      },
-      {
-        "id": "automation",
-        "title": "Automation and integrations",
-        "description": "We connect tools and automate tasks to reduce repetitive manual work.",
-        "signal": "Your team repeats manual tasks across tools.",
-        "example": "System and workflow integration.",
-        "cta": "Discuss this service"
-      },
-      {
-        "id": "software",
-        "title": "Custom software",
-        "description": "Management systems, digital platforms, internal tools, and web and mobile applications tailored to your business.",
-        "signal": "Your processes need a purpose-built tool.",
-        "example": "Management system or portal.",
-        "cta": "Discuss this service"
-      },
-      {
-        "id": "ai",
-        "title": "Applied artificial intelligence",
-        "description": "We design and implement AI solutions to address specific business needs.",
-        "signal": "There is a specific need that AI can address.",
-        "example": "Assistant or information classification.",
-        "cta": "Discuss this service"
-      },
-      {
-        "id": "maintenance",
-        "title": "Maintenance and evolution",
-        "description": "Maintenance, infrastructure and ongoing improvements under agreed terms.",
-        "signal": "Your solution needs continuity.",
-        "example": "Agreed support and improvements.",
-        "cta": "Discuss this service"
-      },
-      {
-        "id": "partnership",
-        "title": "Development partnerships",
-        "description": "We partner with agencies, studios and consultancies, bringing technical expertise to defined projects.",
-        "signal": "Your agency, studio or consultancy needs a technical partner for a project.",
-        "example": "Development, integrations or evolution within an agreed scope.",
-        "cta": "Discuss a partnership"
-      }
-    ],
-    "cta": "Discuss a project"
-  },
   "projects": {
     "title": "My products.",
     "intro": "I build products that solve specific problems.",
@@ -117,7 +58,7 @@
   "products": {
     "title": "My products.",
     "marfen": {
-      "eyebrow": "Our product · Live",
+      "eyebrow": "My product · Live",
       "title": "Marfen",
       "body": [
         "Sales, inventory, cash management and reports together in a system for everyday retail operations.",

@@ -63,8 +63,8 @@ test("company is optional and limited to 120 characters", () => {
   assert.ok(issueFor(parse({ company: "c".repeat(121) }), "company"));
 });
 
-test("contact accepts professional topics and historical service ids, and rejects unknown values", () => {
-  for (const service of ["web", "automation", "software", "ai", "maintenance", "partnership", "networking", "opportunity", "collaboration", "product_feedback", "unsure"]) {
+test("contact accepts professional topics and rejects retired service ids and unknown values", () => {
+  for (const service of ["networking", "opportunity", "collaboration", "product_feedback", "unsure"]) {
     assert.equal(parse({ service }).data?.service, service);
   }
   for (const service of ["custom-software", "website", "automation-ai", "pricing"]) {
@@ -128,15 +128,15 @@ test("the email escapes HTML and lists only the fields that were provided", () =
       name: "Ada <Lovelace>",
       email: "ada+co@example.com",
       company: "Acme & Co",
-      service: "automation",
+      service: "collaboration",
       message: "<script>alert('x')</script> please",
     }),
   );
-  assert.equal(email.subject, "New inquiry: Automation and integrations");
+  assert.equal(email.subject, "New inquiry: Collaboration proposal");
   assert.match(email.html, /<strong>Name<\/strong><br>Ada &lt;Lovelace&gt;/);
   assert.match(email.html, /<strong>Email<\/strong><br>ada\+co@example\.com/);
   assert.match(email.html, /<strong>Company<\/strong><br>Acme &amp; Co/);
-  assert.match(email.html, /<strong>Reason for reaching out<\/strong><br>Automation and integrations/);
+  assert.match(email.html, /<strong>Reason for reaching out<\/strong><br>Collaboration proposal/);
   assert.match(email.html, /&lt;script&gt;alert\(&#39;x&#39;\)&lt;\/script&gt;/);
   assert.doesNotMatch(email.html, /<script>/);
   assert.match(email.text, /Company: Acme & Co/);
@@ -160,22 +160,21 @@ test("the idempotency key repeats for an identical retry and changes with the co
 });
 
 test("the send request replies to the lead and carries the idempotency key", () => {
-  const inquiry = contact({ service: "web" });
+  const inquiry = contact({ service: "opportunity" });
   const { payload, options } = buildSendRequest(inquiry, { from: "Web <web@example.com>", to: "inbox@example.com" });
   assert.equal(payload.from, "Web <web@example.com>");
   assert.deepEqual(payload.to, ["inbox@example.com"]);
   assert.equal(payload.replyTo, "ada@example.com");
-  assert.equal(payload.subject, "Nueva consulta: Desarrollo web");
+  assert.equal(payload.subject, "Nueva consulta: Oportunidad profesional");
   assert.equal(options.idempotencyKey, buildIdempotencyKey(inquiry));
 });
 
-test("the partnership service is accepted, labelled in both languages and keeps the other ids valid", () => {
-  assert.equal(parse({ service: "partnership" }).data?.service, "partnership");
-  const spanish = buildContactEmail({ ...validInput, service: "partnership" });
-  assert.equal(spanish.subject, "Nueva consulta: Colaboraciones tecnológicas");
-  const english = buildContactEmail({ ...validInput, locale: "en", service: "partnership" });
-  assert.equal(english.subject, "New inquiry: Development partnerships");
-  for (const service of ["web", "automation", "software", "ai", "maintenance", "unsure"]) {
-    assert.equal(parse({ service }).success, true, service);
+test("professional topics render localized labels in contact emails", () => {
+  const spanish = buildContactEmail({ ...validInput, service: "collaboration" });
+  assert.equal(spanish.subject, "Nueva consulta: Propuesta de colaboración");
+  const english = buildContactEmail({ ...validInput, locale: "en", service: "product_feedback" });
+  assert.equal(english.subject, "New inquiry: Product feedback");
+  for (const retired of ["web", "automation", "software", "ai", "maintenance", "partnership"]) {
+    assert.equal(parse({ service: retired }).success, false, retired);
   }
 });

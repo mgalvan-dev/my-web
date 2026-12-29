@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { z } from "astro/zod";
 
-import { CONTACT_SERVICE_IDS } from "../data/service-ids.mjs";
+import { CONTACT_TOPIC_IDS } from "../data/contact-topics.mjs";
 
 export const CONTACT_LIMITS = Object.freeze({
   name: Object.freeze({ min: 2, max: 100 }),
@@ -29,13 +29,7 @@ export const VALIDATION_MESSAGES = Object.freeze({
   }),
 });
 
-export const SERVICE_LABELS = Object.freeze({
-  web: Object.freeze({ es: "Desarrollo web", en: "Web development" }),
-  automation: Object.freeze({ es: "Automatización e integraciones", en: "Automation and integrations" }),
-  software: Object.freeze({ es: "Software a medida", en: "Custom software" }),
-  ai: Object.freeze({ es: "Inteligencia artificial aplicada", en: "Applied artificial intelligence" }),
-  maintenance: Object.freeze({ es: "Mantenimiento y evolución", en: "Maintenance and evolution" }),
-  partnership: Object.freeze({ es: "Colaboraciones tecnológicas", en: "Development partnerships" }),
+export const CONTACT_TOPIC_LABELS = Object.freeze({
   networking: Object.freeze({ es: "Conversación profesional", en: "Professional conversation" }),
   opportunity: Object.freeze({ es: "Oportunidad profesional", en: "Professional opportunity" }),
   collaboration: Object.freeze({ es: "Propuesta de colaboración", en: "Collaboration proposal" }),
@@ -84,7 +78,7 @@ export function findInvalidContactFields(input) {
   if (name.length < CONTACT_LIMITS.name.min || name.length > CONTACT_LIMITS.name.max) invalid.push("name");
   if (email.length > CONTACT_LIMITS.email.max || !emailFormat.safeParse(email).success) invalid.push("email");
   if (company.length > CONTACT_LIMITS.company.max) invalid.push("company");
-  if (service && !CONTACT_SERVICE_IDS.includes(service)) invalid.push("service");
+  if (service && !CONTACT_TOPIC_IDS.includes(service)) invalid.push("service");
   if (message.length < CONTACT_LIMITS.message.min || message.length > CONTACT_LIMITS.message.max) invalid.push("message");
   if (!UUID_PATTERN.test(text(input.submissionId))) invalid.push("submissionId");
 
@@ -136,7 +130,7 @@ function escapeHtml(value) {
 
 export function buildContactEmail(contact) {
   const labels = EMAIL_LABELS[contact.locale];
-  const serviceLabel = contact.service ? SERVICE_LABELS[contact.service][contact.locale] : undefined;
+  const serviceLabel = contact.service ? CONTACT_TOPIC_LABELS[contact.service][contact.locale] : undefined;
   const rows = [
     [labels.name, contact.name],
     [labels.email, contact.email],

@@ -76,7 +76,7 @@ test("Open Graph and Twitter share the approved institutional and localized case
     enCase: await read("src/pages/work/marfen/index.astro"),
     esCase: await read("src/pages/es/trabajos/marfen/index.astro"),
   };
-  assert.match(layout, /ogImage = page === "home" \? "\/social\/og-marco-galvan-v1\.png" : "\/social\/og-software-studio-v2\.png"/);
+  assert.match(layout, /ogImage = "\/social\/og-marco-galvan-v1\.png"/);
   assert.match(pages.enCase, /ogImage="\/social\/og-marfen-en-v1\.png"/);
   assert.match(pages.esCase, /ogImage="\/social\/og-marfen-es-v1\.png"/);
   assert.match(layout, /<meta name="twitter:card" content="summary_large_image"/);
@@ -107,7 +107,7 @@ test("indexing is only suppressed for staging builds, CV pages and PDFs", async 
   const cvLayout = await read("src/layouts/CVLayout.astro");
   assert.match(cvLayout, /<meta name="robots" content="noindex, follow" \/>/);
   const config = await read("astro.config.mjs");
-  assert.match(config, /route\.published && route\.indexable/);
+  assert.match(config, /blogIndexHasPublishedArticles/);
   const vercel = await readJson("vercel.json");
   const stagingRule = vercel.headers.filter(({ has }) => has);
   assert.equal(stagingRule.length, 1);

@@ -1,4 +1,16 @@
 {
+  "routes": [
+    { "src": "^/services/custom-software-development/$", "status": 410 },
+    { "src": "^/es/servicios/software-a-medida/$", "status": 410 },
+    { "src": "^/services/web-development/$", "status": 410 },
+    { "src": "^/es/servicios/desarrollo-web/$", "status": 410 },
+    { "src": "^/services/automation-and-integrations/$", "status": 410 },
+    { "src": "^/es/servicios/automatizacion-e-integraciones/$", "status": 410 },
+    { "src": "^/services/applied-ai/$", "status": 410 },
+    { "src": "^/es/servicios/inteligencia-artificial-aplicada/$", "status": 410 },
+    { "src": "^/partnerships/$", "status": 410 },
+    { "src": "^/es/colaboraciones/$", "status": 410 }
+  ],
   "headers": [
     {
       "source": "/Marco-Galvan-CV-EN.pdf",

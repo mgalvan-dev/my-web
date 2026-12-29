@@ -100,92 +100,6 @@ const CASE_PAGES = {
   },
 };
 
-const SERVICE_PAGES = {
-  "/services/web-development/": {
-    file: "services/web-development/index.html",
-    lang: "en",
-    title: "Professional Web Development for Businesses | mgalvan.dev",
-    description: "We design and build websites, landing pages and digital experiences that help businesses strengthen their online presence and create new opportunities.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
-  },
-  "/es/servicios/desarrollo-web/": {
-    file: "es/servicios/desarrollo-web/index.html",
-    lang: "es",
-    title: "Desarrollo web profesional para empresas | mgalvan.dev",
-    description: "Diseñamos y desarrollamos sitios web, landing pages y experiencias digitales para empresas que buscan mejorar su presencia online y generar oportunidades de negocio.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
-  },
-  "/services/automation-and-integrations/": {
-    file: "services/automation-and-integrations/index.html",
-    lang: "en",
-    title: "Business Process Automation & Systems Integration | mgalvan.dev",
-    description: "We automate business processes and integrate systems and APIs to reduce manual work and connect the tools your business relies on.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
-  },
-  "/es/servicios/automatizacion-e-integraciones/": {
-    file: "es/servicios/automatizacion-e-integraciones/index.html",
-    lang: "es",
-    title: "Automatización de procesos e integraciones de sistemas | mgalvan.dev",
-    description: "Automatizamos procesos empresariales e integramos sistemas y APIs para reducir tareas manuales y conectar las herramientas que utiliza tu negocio.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
-  },
-  "/services/applied-ai/": {
-    file: "services/applied-ai/index.html",
-    lang: "en",
-    title: "Applied AI Development & Integration Services | mgalvan.dev",
-    description: "We build AI agents, assistants and integrations that transform information and improve business processes, digital products and software systems.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
-  },
-  "/es/servicios/inteligencia-artificial-aplicada/": {
-    file: "es/servicios/inteligencia-artificial-aplicada/index.html",
-    lang: "es",
-    title: "Inteligencia Artificial Aplicada para Empresas | mgalvan.dev",
-    description: "Desarrollamos agentes, asistentes e integraciones de inteligencia artificial para transformar información y mejorar procesos, productos y sistemas empresariales.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
-  },
-  "/services/custom-software-development/": {
-    file: "services/custom-software-development/index.html",
-    lang: "en",
-    title: "Custom Software Development for Businesses | mgalvan.dev",
-    description: "We design and build custom software, internal tools, and web and mobile applications that help businesses simplify operations and support sustainable growth.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
-  },
-  "/es/servicios/software-a-medida/": {
-    file: "es/servicios/software-a-medida/index.html",
-    lang: "es",
-    title: "Desarrollo de software a medida para empresas | mgalvan.dev",
-    description: "Diseñamos y desarrollamos software a medida, sistemas de gestión y aplicaciones web y móviles para empresas que necesitan simplificar sus operaciones y crecer.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
-  },
-};
-
-const PARTNERSHIP_PAGES = {
-  "/partnerships/": {
-    file: "partnerships/index.html",
-    lang: "en",
-    title: "Software Development Partner for Agencies | mgalvan.dev",
-    description: "We partner with agencies, design studios and consultancies to deliver websites, mobile apps, custom software and integrations through project-based collaboration.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Software Studio, Puente mark and concentric arches",
-  },
-  "/es/colaboraciones/": {
-    file: "es/colaboraciones/index.html",
-    lang: "es",
-    title: "Socio tecnológico para agencias y estudios | mgalvan.dev",
-    description: "Colaboramos con agencias, estudios de diseño y consultoras aportando desarrollo web y móvil, ingeniería de software e integraciones para proyectos digitales.",
-    ogImage: OG_IMAGES.institutional,
-    ogImageAlt: "mgalvan.dev — Estudio de software, isotipo Puente y arcos concéntricos",
-  },
-};
-
 const CV_PAGES = {
   "/cv/en/": {
     file: "cv/en/index.html",
@@ -222,7 +136,7 @@ const CV_PAGES = {
 };
 
 for (const entry of routes.filter((route) => route.published)) {
-  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "blog" ? BLOG_PAGES : entry.type === "case" ? CASE_PAGES : entry.type === "service" ? SERVICE_PAGES : entry.type === "partnership" ? PARTNERSHIP_PAGES : entry.type === "cv" ? CV_PAGES : null;
+  const pages = entry.type === "home" ? HOME_PAGES : entry.type === "blog" ? BLOG_PAGES : entry.type === "case" ? CASE_PAGES : entry.type === "cv" ? CV_PAGES : null;
   if (!pages) continue;
   const page = pages[entry.path];
   if (!page) continue;
@@ -344,14 +258,14 @@ async function listFiles(directory) {
 }
 
 async function hasRequiredPages(staticRoot) {
-  const pages = [...Object.values(HOME_PAGES), ...Object.values(BLOG_PAGES), ...Object.values(CASE_PAGES), ...Object.values(SERVICE_PAGES), ...Object.values(PARTNERSHIP_PAGES), ...Object.values(CV_PAGES)];
+  const pages = [...Object.values(HOME_PAGES), ...Object.values(BLOG_PAGES), ...Object.values(CASE_PAGES), ...Object.values(CV_PAGES)];
   for (const page of pages) {
     if (!(await isFile(join(staticRoot, page.file)))) return false;
   }
   return true;
 }
 
-async function verifyPage(staticRoot, route, page, { indexable = false, structured = false } = {}) {
+async function verifyPage(staticRoot, route, page, { indexable = false, structured = false, alternateLocale = indexable } = {}) {
   const path = join(staticRoot, page.file);
   const html = await readText(path, `${route} artifact`);
   if (html === null) return;
@@ -430,10 +344,14 @@ async function verifyPage(staticRoot, route, page, { indexable = false, structur
     `${route}: indexable robots metadata is missing`,
   );
   check(getMeta(html, "property", "og:locale") === (page.lang === "en" ? "en_US" : "es_AR"), `${route}: og:locale is incorrect`);
-  check(
-    getMeta(html, "property", "og:locale:alternate") === (page.lang === "en" ? "es_AR" : "en_US"),
-    `${route}: alternate Open Graph locale is missing`,
-  );
+  if (alternateLocale) {
+    check(
+      getMeta(html, "property", "og:locale:alternate") === (page.lang === "en" ? "es_AR" : "en_US"),
+      `${route}: alternate Open Graph locale is missing`,
+    );
+  } else {
+    check(getMeta(html, "property", "og:locale:alternate") === undefined, `${route}: unpaired blog locale must not advertise an alternate`);
+  }
 
   if (!structured) return;
 
@@ -549,11 +467,16 @@ async function discoverBlogArticleRoutes(staticRoot) {
 }
 
 async function verifyBlogArtifacts(staticRoot) {
+  const articles = await discoverBlogArticleRoutes(staticRoot);
+  const publishedLocales = new Set(articles.map(({ path }) => path.startsWith("/es/") ? "es" : "en"));
   for (const [route, page] of Object.entries(BLOG_PAGES)) {
-    await verifyPage(staticRoot, route, page, { indexable: true });
+    const indexable = publishedLocales.has(page.lang);
+    await verifyPage(staticRoot, route, page, { indexable, alternateLocale: publishedLocales.has("en") && publishedLocales.has("es") });
     const html = await readText(join(staticRoot, page.file), `${route} blog collection metadata`);
     if (html === null) continue;
-    check(getAlternateLinks(html).has("x-default"), `${route}: blog index x-default is missing`);
+    const alternates = getAlternateLinks(html);
+    if (publishedLocales.has("en") && publishedLocales.has("es")) check(alternates.has("x-default"), `${route}: blog index x-default is missing`);
+    else check(alternates.size === 0, `${route}: empty/unpaired blog index must not emit hreflang`);
     check(/type="application\/rss\+xml"/.test(html), `${route}: RSS discovery link is missing`);
     const graphScript = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
     let graph;
@@ -561,7 +484,6 @@ async function verifyBlogArtifacts(staticRoot) {
     check(graph?.["@graph"]?.some((item) => item?.["@type"] === "CollectionPage"), `${route}: CollectionPage JSON-LD is missing`);
   }
 
-  const articles = await discoverBlogArticleRoutes(staticRoot);
   check(!articles.some(({ path }) => path.includes("editorial-schema-fixture")), `${relative(ROOT, staticRoot)}: draft fixture became a public route`);
   const articleByPath = new Map(articles.map((article) => [article.path, article]));
   for (const { path: route, file } of articles) {
@@ -724,8 +646,10 @@ async function verifySitemapAndRobots(staticRoot) {
   }
 
   const blogArticles = await discoverBlogArticleRoutes(staticRoot);
+  const publishedLocales = new Set(blogArticles.map(({ path }) => path.startsWith("/es/") ? "es" : "en"));
   const requiredSitemapUrls = [
     ...routes.filter((route) => route.published && route.indexable).map((route) => new URL(route.path, SITE_ORIGIN).href),
+    ...routes.filter((route) => route.id === "blog" && publishedLocales.has(route.lang)).map((route) => new URL(route.path, SITE_ORIGIN).href),
     ...blogArticles.map(({ path }) => new URL(path, SITE_ORIGIN).href),
   ];
   for (const url of requiredSitemapUrls) {
@@ -788,10 +712,12 @@ async function verifySourceRenderingBoundary() {
     const source = await readText(path, "source runtime boundary");
     if (source === null) continue;
     const label = relative(ROOT, path);
-    check(
-      !/independent software studio|independent software consulting|estudio independiente|estudio de software independiente/i.test(source),
-      `${label}: outdated independent-studio identity remains in public source`,
-    );
+    if (path !== join(ROOT, "src", "layouts", "CVLayout.astro")) {
+      check(
+        !/software studio|software-studio|estudio de software (?:a medida|independiente)|independent software consulting|estudio independiente/i.test(source),
+        `${label}: outdated studio identity remains outside the approved CV`,
+      );
+    }
     check(
       !/server:defer|<ServerIsland\b|<astro-server-island\b/i.test(source),
       `${label}: Server Island marker found in source`,
@@ -920,17 +846,8 @@ async function main() {
     for (const [route, page] of Object.entries(HOME_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
-    for (const [route, page] of Object.entries(BLOG_PAGES)) {
-      await verifyPage(primaryRoot, route, page, { indexable: true });
-    }
     for (const staticRoot of staticRoots) await verifyBlogArtifacts(staticRoot);
     for (const [route, page] of Object.entries(CASE_PAGES)) {
-      await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
-    }
-    for (const [route, page] of Object.entries(SERVICE_PAGES)) {
-      await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
-    }
-    for (const [route, page] of Object.entries(PARTNERSHIP_PAGES)) {
       await verifyPage(primaryRoot, route, page, { indexable: true, structured: true });
     }
     for (const [route, page] of Object.entries(CV_PAGES)) {

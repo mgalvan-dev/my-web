@@ -1,8 +1,7 @@
-import { CONTACT_SERVICE_IDS } from "../../data/service-ids.mjs";
+import { CONTACT_TOPIC_IDS } from "../../data/contact-topics.mjs";
 
 export const ANALYTICS_EVENTS = Object.freeze([
   "contact_cta_click",
-  "service_cta_click",
   "product_click",
   "external_contact_click",
   "contact_submit_success",
@@ -23,7 +22,7 @@ const LOCALES = new Set(["en", "es"]);
 const baseProperties = (locale) => (LOCALES.has(locale) ? { locale } : {});
 
 const serviceProperty = (serviceId) =>
-  CONTACT_SERVICE_IDS.includes(serviceId) ? { service_id: serviceId } : {};
+  CONTACT_TOPIC_IDS.includes(serviceId) ? { service_id: serviceId } : {};
 
 export function buildClickEvent(dataset, locale) {
   const name = dataset?.analyticsEvent;

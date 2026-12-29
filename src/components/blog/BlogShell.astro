@@ -13,15 +13,15 @@ interface Props {
   page?: "blog" | "article";
   ogImage?: string;
   article?: { publishedTime: string; modifiedTime?: string; section: string; tags: string[] };
+  noindex?: boolean;
 }
 
-const { lang, metadata, canonicalPath, alternates = [], page = "blog", ogImage = "/social/og-marco-galvan-v1.png", article } = Astro.props;
+const { lang, metadata, canonicalPath, alternates = [], page = "blog", ogImage = "/social/og-marco-galvan-v1.png", article, noindex = false } = Astro.props;
 ---
 
 <Layout
   lang={lang}
   metadata={metadata}
-  role={lang === "es" ? "Ingeniero de software" : "Software engineer"}
   canonicalPath={canonicalPath}
   alternates={alternates}
   page={page}
@@ -29,6 +29,7 @@ const { lang, metadata, canonicalPath, alternates = [], page = "blog", ogImage =
   ogImage={ogImage}
   article={article}
   feedPath={lang === "es" ? "/es/blog/rss.xml" : "/blog/rss.xml"}
+  noindex={noindex}
 >
   <main id="main" class="blog-main"><slot /></main>
 </Layout>
