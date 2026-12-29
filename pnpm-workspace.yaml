@@ -3,3 +3,7 @@ allowBuilds:
   sharp: true
 minimumReleaseAgeExclude:
   - astro@6.4.8
+overrides:
+  path-to-regexp@6: 6.3.0
+  undici@8: 8.12.2
+  zod@<4.6.6: 4.6.7

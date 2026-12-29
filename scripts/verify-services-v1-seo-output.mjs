@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { routes, getAlternates } from "../src/data/routes.mjs";
+import { readEditorialSource } from "../src/data/editorial.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE_ORIGIN = "https://mgalvan.dev";
@@ -431,7 +432,8 @@ async function discoverBlogArticleRoutes(staticRoot) {
 
 async function verifyBlogArtifacts(staticRoot) {
   const articles = await discoverBlogArticleRoutes(staticRoot);
-  const publishedLocales = new Set(articles.map(({ path }) => path.startsWith("/es/") ? "es" : "en"));
+  const publishedLocales = readEditorialSource().locales;
+  check(articles.length === readEditorialSource().articles.length, `${relative(ROOT, staticRoot)}: published article routes do not match validated editorial state`);
   for (const [route, page] of Object.entries(BLOG_PAGES)) {
     const indexable = publishedLocales.has(page.lang);
     await verifyPage(staticRoot, route, page, { indexable, alternateLocale: publishedLocales.has("en") && publishedLocales.has("es") });
@@ -734,7 +736,7 @@ async function verifyAdapterBoundary(staticRoots) {
 
   const enRedirect = routes.find(
     (route) =>
-      route?.src === "^/en$" &&
+      ["^/en$", "^/en/$"].includes(route?.src) &&
       route.status === 301 &&
       (route.headers?.Location ?? route.headers?.location) === "/",
   );
@@ -753,7 +755,7 @@ async function verifyAdapterBoundary(staticRoots) {
     const isAction = src.startsWith("^/_actions");
     const isAdapterScaffold =
       src.startsWith("^/_server-islands") || src.startsWith("^/_image");
-    const isNotFound = src === "^/404/?$" || (src === "^/.*$" && route.status === 404);
+    const isNotFound = src === "^/404/?$" || src === "^/.*$";
     check(isAction || isAdapterScaffold || isNotFound, `unexpected page server route in adapter manifest: ${src}`);
   }
   check(

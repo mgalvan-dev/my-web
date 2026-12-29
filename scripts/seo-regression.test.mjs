@@ -104,7 +104,8 @@ test("indexing is suppressed for Preview and the empty blog indexes", async () =
   assert.match(layout, /process\.env\.VERCEL_ENV === "preview"/);
   assert.match(layout, /"index, follow, max-image-preview:large"/);
   const config = await read("astro.config.mjs");
-  assert.match(config, /blogIndexHasPublishedArticles/);
+  assert.match(config, /readEditorialSource\(\)\.locales/);
+  assert.doesNotMatch(config, /frontmatter\.match\(/);
   const vercel = await readJson("vercel.json");
   const stagingRule = vercel.headers.filter(({ has }) => has);
   assert.equal(stagingRule.length, 1);

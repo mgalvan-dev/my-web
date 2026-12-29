@@ -1,0 +1,33 @@
+# Auditoría final de Fase 4
+
+Fecha: 2026-12-29. Rama: `feat/personal-brand-2027-phase-4`. Base auditada: `a448c6230458e92f97e54df8961c5d8683d5f51d`.
+
+## Hallazgos y resolución
+
+| Hallazgo | Resolución | Evidencia / riesgo residual | Veredicto |
+| --- | --- | --- | --- |
+| El primer artículo podía no habilitar las rutas e índices del blog por la lectura regex del frontmatter en `astro.config.mjs`. | Se centralizó el esquema Zod, el parser YAML y el cálculo del estado editorial. Astro, las rutas, listados, feeds, sitemap y el verificador consumen el mismo estado. Se retiró el fixture que estaba en `src/content/blog`. | Suite editorial cubre vacío, solo ES, solo EN, ambos idiomas, traducción publicada, traducción ausente y borradores; las pruebas temporales viven en el directorio del sistema. La validación final debe incluir el build SEO de producción local. | Resuelto |
+| Las URL heredadas `/og-image.svg` y `/og-image.png` conservaban identidad comercial residual. | El SVG ahora usa el nombre y rol personal aprobados. El PNG conserva la URL y usa la imagen social aprobada de Marco. Las referencias actuales a Software Studio no aparecen en fuentes públicas. | Se mantienen las tarjetas actuales de Marco y Marfen sin cambios. | Resuelto |
+| `pnpm audit --prod` reportaba 68 avisos. | Actualizaciones dentro de rangos compatibles: Astro `7.4.7 → 7.5.3`, adapter Vercel `11.0.10 → 11.0.22` y Resend `6.27.0 → 6.51.2`. Overrides acotados y compatibles para `path-to-regexp 6.3.0`, `undici 8.12.2` y Zod `4.6.7`. | El registro actualizado devuelve 37 avisos: 28 high, 8 moderate y 1 critical. El artefacto real `_render.func` solo incluye `resend@6.51.2`, `zod@4.6.7` y sus dependencias (`postal-mime`, `standardwebhooks`, `fast-sha256`, `@stablelib/base64`). No incluye los paquetes restantes avisados. `cross-spawn` es Windows-specific y se usa en CLI/OIDC de empaquetado; `tar` se usa en `@vercel/nft` durante empaquetado; `js-yaml`, `source-map-js`, `css-what` y `domutils` pertenecen al procesamiento/build de Astro y no aparecen en la función desplegada. Se dejaron esos avisos fuera de la función sin forzar majors de tooling. `path-to-regexp`, `undici` y Zod, que sí estaban en el grafo de dependencias de producción, quedaron en versiones corregidas. | Resuelto para el artefacto de runtime; se registran 37 avisos de build/tooling fuera de él |
+| El formulario tiene controles de entrada, honeypot e idempotencia, pero el código de la Action no implementa límites de frecuencia por IP. | No se añadió un contador local en memoria porque no sería fiable con instancias serverless. La solución compatible es una regla de rate limit en Vercel Firewall sobre `/_actions/contact/`, fuera del código del formulario. | El reporte de release anterior registra una regla en producción. En esta auditoría, la lectura de configuración Firewall fue denegada por Vercel con `404 not_found`; el CLI local no está instalado. No se cambió configuración remota ni se pudo confirmar el estado actual. La capa de protección efectiva en producción queda sin verificación independiente. | NO GO hasta confirmar la regla activa o aprobar una alternativa operativa sin coste |
+| El retiro de CV necesita sobrevivir al rollback y al runtime Docker/Nginx. | Se mantienen las cuatro reglas exactas 410 de Vercel y se añadieron equivalentes Nginx. El fallback Nginx ahora devuelve 404 en URLs inexistentes. | Vercel conserva normalizaciones y headers definidos en `vercel.json`; Nginx no las reproduce todas. Diferencias documentadas abajo. | Resuelto en configuración versionada |
+
+## Rollback que conserva privacidad
+
+No usar un deployment anterior a `a448c6230458e92f97e54df8961c5d8683d5f51d` como rollback automático: esos artefactos pueden volver a publicar el HTML o los PDF del CV, además de las landings comerciales retiradas. Mantener como referencia el último deployment que incluye las cuatro reglas CV 410 y las reglas comerciales 410. Para revertir una regresión, desplegar primero un hotfix desde el árbol actual que mantenga esas reglas, verificar las cuatro respuestas 410 y luego reintroducir únicamente el cambio funcional necesario. Una promoción o rollback a otro artefacto requiere inspeccionar antes su `vercel.json` efectivo y su salida estática. No se modifica `main`.
+
+## Exposición residual, registrada por superficie
+
+- **Historial público de Git:** GitHub informa que `mgalvan-dev/my-web` es público. El historial conserva los commits `60d327f` y `ab08933` que incorporaron documentos de CV; el commit actual quitó los archivos del árbol, pero no de los objetos históricos. No se cambió visibilidad ni se reescribió historia.
+- **Deployments históricos:** Vercel conserva deployments Ready de commits anteriores a la retirada, incluidos los de la Fase 3. Sus hostnames inmutables pueden conservar los CV y landings. No se eliminaron ni modificaron deployments históricos. El rollback descrito arriba evita seleccionarlos por defecto.
+- **Cachés externas y copias:** proxies, navegadores, buscadores, descargas y terceros pueden conservar respuestas obtenidas antes del 410. No se purgaron cachés ni se puede confirmar la eliminación de copias fuera del control del proyecto. Las URLs actuales solo comunican retirada cuando el request llega al deployment nuevo.
+
+## Docker/Nginx frente al contrato HTTP de Vercel
+
+`vercel.json` define estados 410 exactos, redirecciones 301 para normalización y `X-Robots-Tag: noindex, nofollow, noarchive` solo para el host `dev.mgalvan.dev`, además de headers de seguridad. Nginx aplica los 410 aprobados, headers de seguridad y un 404 real para rutas desconocidas; no replica las redirecciones de slash/`index.html`, ni el header condicionado al host de dev. Nginx sirve el sitio estático y no contiene el runtime de Astro Actions, por lo que el formulario de contacto no envía correo en ese contenedor. Un build Docker no debe usarse como prueba del contrato Action o de los headers/redirects de Vercel.
+
+## Estado de lanzamiento
+
+El build `VERCEL_ENV=production pnpm build` y `pnpm verify:seo` pasan. `pnpm check` termina sin errores (dos hints existentes en un prototipo de documentación); las suites tienen 114 pruebas unitarias y 56 E2E, ambas completas. La validación HTTP posterior a mover el alias dev queda pendiente hasta terminar el push y el despliegue Preview.
+
+**Veredicto:** GO para publicar la rama en `dev.mgalvan.dev` después de validar el alias, las cuatro URL de CV en 410 y las rutas públicas. NO GO para producción mientras no se pueda confirmar el límite de frecuencia activo en Vercel Firewall. `main` y producción no se modifican.

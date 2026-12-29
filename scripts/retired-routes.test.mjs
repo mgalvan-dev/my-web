@@ -19,6 +19,7 @@ const retired = [
   "/Marco-Galvan-CV-ES.pdf",
 ];
 const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+const nginx = await readFile(new URL("../nginx.conf", import.meta.url), "utf8");
 const route410s = config.routes.filter(({ status }) => status === 410);
 
 test("exactly the fourteen approved commercial and CV URLs return HTTP 410 without redirects", () => {
@@ -37,4 +38,11 @@ test("exactly the fourteen approved commercial and CV URLs return HTTP 410 witho
 test("unknown route handling remains owned by Astro/Vercel fallback", () => {
   assert.equal(config.routes.length, retired.length);
   assert.equal(config.redirects.some(({ source }) => source.includes(":path*")), true, "only existing URL normalization wildcard remains");
+});
+
+test("Docker/Nginx also retires the approved URLs and returns a real 404 for unknown paths", () => {
+  for (const path of retired) {
+    assert.match(nginx, new RegExp(`location = ${path.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")} \\{ return 410; \\}`), path);
+  }
+  assert.match(nginx, /try_files \$uri \$uri\/ \$uri\/index\.html =404;/);
 });

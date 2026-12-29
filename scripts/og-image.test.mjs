@@ -25,6 +25,16 @@ test("the three current social images are optimized 1200 by 630 PNGs", async () 
   }
 });
 
+test("legacy social image URLs retain personal-brand resources", async () => {
+  const png = await readFile(new URL("../public/og-image.png", import.meta.url));
+  assert.deepEqual(png.subarray(0, 8), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  const svg = await readSource("public/og-image.svg");
+  assert.match(svg, /Marco Galv[aá]n/iu);
+  assert.doesNotMatch(svg, /Software Studio/i);
+});
+
 test("the shared layout uses the personal image with explicit dimensions", async () => {
   const homeLayout = await readSource("src/layouts/Layout.astro");
   assert.match(homeLayout, /ogImage = "\/social\/og-marco-galvan-v1\.png"/);

@@ -1,8 +1,11 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { Locale } from "../models/dictionary.model";
+import { getEditorialState } from "./editorial.mjs";
 
 export type BlogArticle = CollectionEntry<"blog">;
 export type BlogCategory = BlogArticle["data"]["category"];
+
+export { getArticleTranslation, getEditorialState } from "./editorial.mjs";
 
 export const blogCategories: Record<BlogCategory, Record<Locale, string>> = {
   "software-engineering": { es: "Ingeniería de software", en: "Software engineering" },
@@ -17,18 +20,10 @@ export const blogPath = (locale: Locale, slug?: string) => {
 };
 
 export async function getPublishedArticles(locale?: Locale): Promise<BlogArticle[]> {
-  const entries = await getCollection("blog", ({ data }) => !data.draft && (!locale || data.locale === locale));
-  return entries.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
-}
-
-export function getArticleTranslation(article: BlogArticle, entries: BlogArticle[]) {
-  if (!article.data.translationKey) return undefined;
-  return entries.find((entry) =>
-    entry.id !== article.id &&
-    !entry.data.draft &&
-    entry.data.translationKey === article.data.translationKey &&
-    entry.data.locale !== article.data.locale,
-  );
+  const entries = await getCollection("blog");
+  return getEditorialState(entries).articles
+    .filter(({ data }) => !locale || data.locale === locale)
+    .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 }
 
 export function readingMinutes(body: string, locale: Locale) {

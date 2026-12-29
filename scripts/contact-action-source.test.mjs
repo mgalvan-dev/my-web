@@ -208,11 +208,11 @@ test("WhatsApp uses the confirmed commercial number", async () => {
   assert.match(consts, /wa\.me\/\$\{WHATSAPP_PHONE_NUMBER\}\?text=\$\{encodeURIComponent\(message\)\}/);
 });
 
-test("no client framework or extra mail dependency is introduced", async () => {
+test("no client framework or extra mail delivery dependency is introduced", async () => {
   const manifest = JSON.parse(await read("package.json"));
   assert.ok(manifest.dependencies.astro.startsWith("^7."));
   assert.ok(manifest.dependencies.resend);
-  for (const forbidden of ["zod", "react", "react-dom", "preact", "@astrojs/react", "react-email", "nodemailer"]) {
+  for (const forbidden of ["react", "react-dom", "preact", "@astrojs/react", "react-email", "nodemailer"]) {
     assert.equal(manifest.dependencies[forbidden], undefined, forbidden);
   }
 });
